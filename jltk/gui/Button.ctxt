@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=Button
+comment0.text=\r\n\ Button\r\n\ \r\n\ events\:\ clicked\r\n\ \r\n\ @author\ M.Schulte\ \ \ \ \r\n\ @version\ 17.05.2022\r\n
+comment1.params=pLeft\ pTop\ pWidth\ pHeight\ pText
+comment1.target=Button(double,\ double,\ double,\ double,\ java.lang.String)
+comment1.text=\r\n\ Creates\ the\ Button\r\n\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ button\r\n\ @param\ pHeight\ The\ height\ of\ the\ button\r\n\ @param\ pText\ The\ label\ of\ the\ button\r\n
+comment2.params=pWindow\ pLeft\ pTop\ pWidth\ pHeight\ pText
+comment2.target=Button(jltk.Window,\ double,\ double,\ double,\ double,\ java.lang.String)
+comment2.text=\r\n\ Creates\ the\ Button\r\n\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ button\r\n\ @param\ pHeight\ The\ height\ of\ the\ button\r\n\ @param\ pWindow\ The\ window,\ the\ button\ should\ be\ placed\r\n\ @param\ pText\ The\ label\ of\ the\ button\r\n
+comment3.params=pMethodName
+comment3.target=void\ setOnButtonClicked(java.lang.String)
+comment3.text=\r\n\ Set\ the\ name\ of\ the\ method,\ which\ will\ be\ invoked,\r\n\ if\ the\ button\ is\ clicked.\r\n
+numComments=4

@@ -1,0 +1,9 @@
+#BlueJ class context
+comment0.target=Misc
+comment0.text=\r\n\ Miscellaneous\ static\ helper\ functions\r\n\ \r\n\ @author\ M.\ Schulte\r\n\ @version\ 02.06.2022\r\n
+comment1.params=
+comment1.target=Misc()
+comment2.params=
+comment2.target=void\ printAvailableFontNames()
+comment2.text=\r\n\ Print\ all\ available\ fonts\ on\ your\ system.\r\n\r\n
+numComments=3

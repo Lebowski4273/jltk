@@ -1,0 +1,5 @@
+jltk (JAVA learning toolkit): Released under the GNU GPL v3 
+
+Please see the file LICENSE.txt in the for the full
+license text.
+

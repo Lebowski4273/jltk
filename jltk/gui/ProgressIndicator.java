@@ -1,0 +1,75 @@
+package jltk.gui;
+/*
+This file is part of jltk (java learning toolkit). 
+Copyright (C) 2022 Martin Schulte
+
+This program is free software; you can redistribute it and/or 
+modify it under the terms of the GNU General Public License 
+as published by the Free Software Foundation; either version 2 
+of the License, or (at your option) any later version. 
+
+This program is distributed in the hope that it will be useful, 
+but WITHOUT ANY WARRANTY; without even the implied warranty of 
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the 
+GNU General Public License for more details. 
+
+You should have received a copy of the GNU General Public License 
+along with this program; if not, write to the Free Software 
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA. 
+
+This file is subject to the Classpath exception as provided in the  
+LICENSE.txt file that accompanied this code.
+ */
+import jltk.*;
+
+/**
+ * A circular control which is used for indicating progress. 
+ * 
+ * @author M. Schulte
+ * @version 24.05.2022
+ */
+public class ProgressIndicator extends Control
+{
+    protected javafx.scene.control.ProgressIndicator fxProgressIndicator;
+
+    /**
+     * Creates the progress indicator on the specified postion. 
+     *
+     * @param pLeft The horizontal coordinate
+     * @param pTop The vertical coordinate
+     * @param pWidth The width of the progress indicator
+     * @param pHeight The height of the progress indicator
+     */
+    public ProgressIndicator(double pLeft, double pTop, double pWidth, double pHeight)
+    {
+        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight);
+    }
+    
+
+  
+
+    /**
+     * Creates the progress indicator at the specified position
+     *
+     * @param pWindow The window, the progress indicator should be placed
+     * @param pLeft The horizontal coordinate
+     * @param pTop The vertical coordinate
+     * @param pWidth The width of the progress indicator
+     * @param pHeight The height of the progress indicator
+     * @param pWindow The window, the progress indicator should be placed
+     */
+    public ProgressIndicator(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight)
+    {
+        this.fxProgressIndicator = new javafx.scene.control.ProgressIndicator();
+        this.init(pLeft, pTop, pWidth, pHeight, pWindow, this.fxProgressIndicator);
+    }
+    
+    
+    /**public void stop(){
+         this.fxProgressIndicator.setProgress(-1);
+    }
+    
+    public void start(){
+        this.fxProgressIndicator.setProgress(1);
+    }**/
+}
