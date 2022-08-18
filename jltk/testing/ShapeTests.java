@@ -1,4 +1,4 @@
-package jltk.Tests;
+package jltk.testing;
 import jltk.App;
 import jltk.shape.*;
 

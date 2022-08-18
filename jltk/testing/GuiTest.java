@@ -1,4 +1,5 @@
-package jltk;
+package jltk.testing;
+import jltk.*;
 
 /**
  * Beschreiben Sie hier die Klasse Test.
@@ -29,11 +30,12 @@ public class GuiTest extends App
     jltk.gui.ProgressIndicator pgi;
     jltk.gui.ProgressBar pgb;
     jltk.gui.Table tbl;
+    jltk.gui.Image img, img2;
 
     public GuiTest()
     {
-        super(600,600);
-        window2 = new jltk.Window(300,500);
+        super(600,800);
+        window2 = new jltk.Window(500,500);
         // Combobox
         c = new jltk.gui.ComboBox(20,60,120,25);
         c.append("Hallo Welt");
@@ -71,6 +73,7 @@ public class GuiTest extends App
         rbtn.setOnDeselected("a2");
 
         lbl = new jltk.gui.Label(window2,20,170,200,25,"Ich bin ein Label");
+        System.out.println("lbl: "+lbl.getWidth()+"-"+lbl.getHeight());
         lbl.setFontColor("blue");
         lbl.setTextAlignment("");
         jltk.gui.Label lbl1 = new jltk.gui.Label(window2,20,200,200,25,"Ich bin kein Label");
@@ -89,9 +92,8 @@ public class GuiTest extends App
         txt = new jltk.gui.TextField(20,250,200,25,"Hallo");
         txt.setOnSelectionChanged("textFieldAction");
         txt.disableEdit();
-        
+
         pwd = new jltk.gui.PasswordField(20,280,200,25,"");
-        
 
         txA = new jltk.gui.TextArea(250,250,200,100);
         String[] arr = {"a","b","c","d"};
@@ -108,38 +110,54 @@ public class GuiTest extends App
         lst.setOnItemSelected("listViewAction");
         lst.setOnItemEdited("abc");
         lst.select(3);
-        
+
         pgi = new jltk.gui.ProgressIndicator(300,70,30,30);
-        
+
         pgb = new jltk.gui.ProgressBar(300,110,100,30,50,100);
-        
+
+    
+        // img = new jltk.gui.Image(400,310,100,300,"191601.png");
+        // img.setOnImageClicked("imageClicked");
+        // img2 = new jltk.gui.Image(400,650,100,"191601.png");
+        // img2.setOnImageClicked("image2Clicked");
+        //System.out.println("img: "+img.getWidth()+"-"+img.getHeight()+"  img2: "+img2.getWidth()+"-"+img2.getHeight());
     }
-    
-    
+
+    public void image2Clicked(){
+        this.img2.setImage("img2.png");
+        this.img.show();
+    }
+
+    public void imageClicked(){
+        this.img.hide();
+    }
+
     public void pgbSetValue(double pValue ){
         System.out.print(""+pgb.getValue());
         pgb.setValue(pValue);
         System.out.println(":"+pgb.getValue());
     }
-    
+
     public void pgbDecrement(int pValue){
         pgb.decrement(pValue);
     }
-    
+
     public void pgbIncrement(int pValue){
         pgb.increment(pValue);
     }
 
-    
     public void listViewSelect(int pIndex){
         lst.select(pIndex);
     }
+
     public void listDeselect(int pIndex){
         lst.deselect(pIndex);
     }
+
     public void listDeselectAll(){
         lst.deselectAll();
     }
+
     public boolean listIsSelected(int pIndex){
         return lst.isSelected(pIndex);
     }
@@ -162,7 +180,7 @@ public class GuiTest extends App
         String lSelectedItem = lst.getSelectedItem();
         System.out.println("getSelectedItem: "+lSelectedItem);
         String[] lAllItems = lst.getAllItems();
-         System.out.println("getAllItems");
+        System.out.println("getAllItems");
         for(String s : lAllItems){
             System.out.print(s+";");
         }

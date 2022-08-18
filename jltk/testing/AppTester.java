@@ -1,4 +1,5 @@
-package jltk;
+package jltk.testing;
+import jltk.*;
 
 /**
  * Beschreiben Sie hier die Klasse AppTester.

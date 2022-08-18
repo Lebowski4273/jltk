@@ -24,7 +24,7 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * Button
+ * Button can be clicked. You can specify a method which schould be exectute, if the button is clicked.
  * 
  * events: clicked
  * 

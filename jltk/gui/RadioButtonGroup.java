@@ -22,8 +22,8 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * A RadioButtonGroup can contain multiple RadioButton. In a radioButtonGroup only one 
- * Radio button can be selected.
+ * A radio button group can contain multiple radio buttons. In a radio button group only one 
+ * radio button can be selected.
  * 
  * events: <i>none</i>
  * 

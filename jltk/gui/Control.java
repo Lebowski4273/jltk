@@ -49,6 +49,7 @@ public abstract class Control extends Component
 {
     protected javafx.scene.control.Control fxControl; // The corresponing node/component from Javafx
     protected javafx.scene.paint.Color color;
+    private double width, height;
     /**
      * Basic initialisation, like setting postion and size, add the Element to the window. 
      * For some reason this cannot be solved using a constructor, because in subclasses the javaFX
@@ -79,6 +80,7 @@ public abstract class Control extends Component
      */
     public void setWidth(double pWidth){
         this.fxControl.setPrefWidth(pWidth);
+        this.width= pWidth;
     }
 
     /**
@@ -88,6 +90,7 @@ public abstract class Control extends Component
      */
     public void setHeight(double pHeight){
         this.fxControl.setPrefHeight(pHeight);
+        this.height = pHeight;
     }
 
     /**
@@ -110,6 +113,8 @@ public abstract class Control extends Component
     public void setSize(double pWidth, double pHeight)
     {
         this.fxControl.setPrefSize(pWidth, pHeight);
+        this.width = pWidth;
+        this.height = pHeight;
     }
 
     /**
@@ -201,7 +206,8 @@ public abstract class Control extends Component
      */
     public double getHeight()
     {
-        return this.fxControl.getHeight();
+        //return this.fxControl.getHeight();
+        return this.height;
     }
 
     /**
@@ -210,7 +216,8 @@ public abstract class Control extends Component
      */
     public double getWidth()
     {
-        return this.fxControl.getWidth();
+       // return this.fxControl.getWidth();
+       return this.width;
     }
 
     /**

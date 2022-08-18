@@ -1,5 +1,5 @@
-package jltk;
-
+package jltk.testing;
+import jltk.*;
 public class TabellenTest extends App
 {
     jltk.gui.Table tbl;
