@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=RadioButton
-comment0.text=\n\ RadioButtons\ create\ a\ series\ of\ items\ where\ only\ one\ item\ can\ be\ selected.\ \n\ Only\ one\ radio\ button\ can\ be\ selected\ if\ you\ place\ it\ into\ a\ RadioButtonGroup\n\ \n\ events\:\ clicked,\ selcted,\ deselected\n\ \n\ @author\ M.Schulte\ \ \ \ \n\ @version\ 18.05.2022\n
+comment0.text=\n\ A\ radio\ button\ can\ be\ checked\ or\ unchecked.\ If\ you\ create\ a\ serie\ of\ radio\ buttons\ and\ place\ them\ in\n\ a\ radio\ button\ group,\ only\ one\ radio\ button\ ca\ be\ selected\ at\ a\ time.\n\ \n\ events\:\ clicked,\ selcted,\ deselected\n\ \n\ @author\ M.Schulte\ \ \ \ \n\ @version\ 18.05.2022\n
 comment1.params=pLeft\ pTop\ pWidth\ pHeight\ pText
 comment1.target=RadioButton(double,\ double,\ double,\ double,\ java.lang.String)
 comment1.text=\n\ Creates\ the\ radio\ button\n\n\ @param\ pLeft\ The\ horizontal\ coordinate\n\ @param\ pTop\ The\ vertical\ coordinate\n\ @param\ pWidth\ The\ width\ of\ the\ radio\ button\n\ @param\ pHeight\ The\ height\ of\ the\ radio\ button\n\ @param\ pText\ The\ label\ of\ the\ check\ radio\ butotn\n

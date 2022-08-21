@@ -23,7 +23,15 @@ public class AppTester extends App
     }
 
     public void onMouseMoved(int pX, int pY){
-        
+        System.out.println("moved");
+    }
+    
+    public void onMouseDoubleClicked(int pX, int pY){
+        System.out.println("was double click");
+    }
+    
+    public void onMouseClicked(int pX, int pY){
+        System.out.println("was single click");
     }
 
     

@@ -24,7 +24,8 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * Button can be clicked. You can specify a method which schould be exectute, if the button is clicked.
+ * The Button class represents a button in a gui. A button can be clicked and you can specify a method 
+ * which should be invoke, if the button is clicked.
  * 
  * events: clicked
  * 

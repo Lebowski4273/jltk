@@ -2,7 +2,7 @@ package jltk.gui;
 import jltk.*;
 
 /**
- * A object of this class is used, do show an image.
+ * A object of this class is used to show an image.
  * 
  * @author M. Schulte
  * @version 18.8.2022
@@ -16,7 +16,7 @@ public class Image extends Control
     
      
       /**
-     * Loads the image from a file. The image is scaled to the specified width and height.
+     * Loads the image from the specified file. The image is scaled to the specified width and height.
      * 
      * @param pLeft The horizontal coordinate
      * @param pTop The vertical coordinate
@@ -31,7 +31,7 @@ public class Image extends Control
     }
     
       /**
-     * Loads the image from a file. The image is scaled to the specified width. The height is scaled to 
+     * Loads the image from the specified file. The image is scaled to the specified width. The height is scaled to 
      * preserve ratio.
      * 
      * @param pLeft The horizontal coordinate
@@ -46,7 +46,7 @@ public class Image extends Control
     }
     
       /**
-     * Loads the image from a file. The image is scaled to the specified width. The height is scaled to 
+     * Loads the image from the specified file. The image is scaled to the specified width. The height is scaled to 
      * preserve ratio. The image is placed on the specified window.
      * 
      * @param pWindow The window, the image should be place
@@ -78,6 +78,7 @@ public class Image extends Control
         this.fxImage = new javafx.scene.image.Image(pFile);
         
         this.fxImageView = new javafx.scene.image.ImageView(this.fxImage);
+        this.fxImageView.setCache(true);
         this.fxImageView.setFitWidth(pWidth);
         if(pHeight == -1){// preserve ratio and scale
             this.fxImageView.setPreserveRatio(true);

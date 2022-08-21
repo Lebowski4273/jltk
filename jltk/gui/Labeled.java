@@ -21,6 +21,8 @@ This file is subject to the Classpath exception as provided in the
 LICENSE.txt file that accompanied this code.
  */
 
+import javafx.scene.text.*;
+
 /**
  * Abstract class Labled - A class for all components having a label (Button, Checkbox, Label)
 
@@ -31,6 +33,7 @@ public abstract class Labeled extends Control
 {
 
     javafx.scene.control.Labeled fxLabledComponent;
+    protected Font font = Font.getDefault();
 
     protected void init(double pLeft, double pTop, double pWidth, double pHeight, jltk.Window pWindow, javafx.scene.control.Labeled pComponent)
     {
@@ -73,38 +76,67 @@ public abstract class Labeled extends Control
     public boolean isUnderline(){
         return this.fxLabledComponent.isUnderline();
     }
+    
+     /**
+     * Set the font style of this labled component. 
+     *
+     * @param pBold true if bold, else false
+     * @param pItalic true if italic, else false
+     * 
+     */
+    public void setFontStyle(boolean pBold, boolean pItalic){
+        if(pBold && pItalic){
+            this.font = Font.font(this.font.getName(),FontWeight.BOLD,FontPosture.ITALIC,this.font.getSize());
+        }else{
+            // only one or none is true
+            if(pBold){
+                this.font = Font.font(this.font.getName(),FontWeight.BOLD,this.font.getSize());
+            }else{
+                if(pItalic){
+                    this.font = Font.font(this.font.getName(),FontPosture.ITALIC,this.font.getSize());
+                }else{ // normal
+                    this.font = Font.font(this.font.getName(),FontWeight.NORMAL,FontPosture.REGULAR,this.font.getSize());
+                }
+            }
+        }
+        this.fxLabledComponent.setFont(this.font);
+    }
 
-    /**
-     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS, Impact, Lucida Sans Unicode
+     /**
+     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS,
+     * Impact, Lucida Sans Unicode. You can print all available fonts of your system, if you run 
+     * jltk.util.Misc.printAvailableFontNames().
      *
      * @param pFont The font family
      */
-    public void setFont(String pFont){
-        this.fxLabledComponent.setFont(new javafx.scene.text.Font(pFont,this.fxLabledComponent.getFont().getSize()));
+    public void setFont(String pFontName){
+        this.font = Font.font(pFontName);
+        this.fxLabledComponent.setFont(this.font);
     }
 
     /**
-     * Returns the name of the font family (also see. setFont()).
+     * Returns the name of the font family (also see setFont()).
      *
      * @return The font family
      */
     public String getFont(){
-        return this.fxLabledComponent.getFont().getName();
+        return this.font.getName();
     }
 
     /**
      * Sets the size of the text
      *
-     * @param pSize The fontsize
+     * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.fxLabledComponent.setFont(new javafx.scene.text.Font(this.getFont(), pSize));
+        this.font = Font.font(this.font.getName(),pSize);
+        this.fxLabledComponent.setFont(this.font);
     }
 
     /**
-     * Returns the fontsize.
+     * Returns the font size.
      *
-     * @return the fontsize.
+     * @return the font size.
      */
     public double getFontSize(){
         return this.fxLabledComponent.getFont().getSize();

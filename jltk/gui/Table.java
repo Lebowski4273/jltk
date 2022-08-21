@@ -19,7 +19,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 This file is subject to the Classpath exception as provided in the  
 LICENSE.txt file that accompanied this code.
- */
+ */ 
 import jltk.*;
 
 /**
@@ -77,15 +77,17 @@ public class Table extends Control
                     this.runMethodByName(this.onCellSelected);
                 }));
         this.defaultSelectionModel = this.fxTableView.getSelectionModel();
-        columnNames = new java.util.ArrayList<String>();
-        columnNames.add("A");
+        this.columnNames = new java.util.ArrayList<String>();
+        this.items = javafx.collections.FXCollections.observableArrayList();
+        this.fxTableView.setItems(items);
+        /*columnNames.add("A");
         columnNames.add("B");
         columnNames.add("C");
         for (int i = 0; i < columnNames.size(); i++) {
-            final int index = i;
-            javafx.scene.control.TableColumn< java.util.ArrayList<String>, String> column = new javafx.scene.control.TableColumn<>(columnNames.get(i));
-            column.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().get(index)));
-            this.fxTableView.getColumns().add(column);
+        final int index = i;
+        javafx.scene.control.TableColumn< java.util.ArrayList<String>, String> column = new javafx.scene.control.TableColumn<>(columnNames.get(i));
+        column.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().get(index)));
+        this.fxTableView.getColumns().add(column);
         }
         line1 = new java.util.ArrayList<String>();
         line1.add("1");
@@ -97,18 +99,18 @@ public class Table extends Control
         line2.add("b");
         line2.add("c");
         items = javafx.collections.FXCollections.observableArrayList(line1, line2);
-        this.items.addListener((javafx.collections.ListChangeListener<java.util.ArrayList<String>>)(c  -> {
-                    this.runMethodByName(this.onContentChanged);
-                }));
-        /**this.items.addListener(new javafx.collections.ListChangeListener() {
+
+        this.items.addListener(new javafx.collections.ListChangeListener() {
         @Override
         public void onChanged(javafx.collections.ListChangeListener.Change change) {
         System.out.println("change!");
         }
 
-        });**/
-        this.fxTableView.setItems(items);
-
+        });*/
+        //this.fxTableView.setItems(items);
+        //this.items.addListener((javafx.collections.ListChangeListener<java.util.ArrayList<String>>)(c  -> {
+        //            this.runMethodByName(this.onContentChanged);
+        //        }));
         /*String[] columnNames = {"A","B","C"};
         // https://stackoverflow.com/questions/53807650/adding-items-into-tableview-without-using-an-instance-of-any-class
         for (int i = 0; i < columnNames.length; i++) {

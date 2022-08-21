@@ -24,7 +24,7 @@ LICENSE.txt file that accompanied this code.
 
 /**
  * 
- * Label is used to show some text
+ * Label is used to show some text.
  * 
  * events: <i>none</i>
  * 

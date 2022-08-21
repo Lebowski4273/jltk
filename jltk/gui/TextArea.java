@@ -22,7 +22,7 @@ This file is subject to the Classpath exception as provided in the
 LICENSE.txt file that accompanied this code.
  */
 /**
- * A Text area  can contain multi-line text
+ * A text area  can contain multi-line text
  * 
  * events: confirmed, selectionChanged, contentChanged
  * 
@@ -88,7 +88,7 @@ public class TextArea extends TextComponent
      * @param pText The new text for the text component.
      */
     public void setContent(Object[] pObject){
-        this.removeContent();
+        this.clear();
         this.append(pObject);
         
     }
@@ -123,6 +123,24 @@ public class TextArea extends TextComponent
      */
     public void newLine(){
         this.append(this.newLine);
+    }
+    
+    
+    /**
+     * Enable automatic line break, so that the content will fit into the width of the text area.
+     *
+     */
+    public void enableLineBreak(){
+        this.fxTextArea.setWrapText(true);
+    }
+    
+    /**
+     * Disable automatic line break
+     *
+     * see: #enableLineBreak()
+     */
+    public void disableLineBreak(){
+        this.fxTextArea.setWrapText(false);
     }
 
 }

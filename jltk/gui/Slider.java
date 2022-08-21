@@ -111,6 +111,8 @@ public class Slider extends Control
         this(pWindow, pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue);
         this.fxSlider.setBlockIncrement(pStep);
 
+        
+        
     }
 
     /**
@@ -199,7 +201,7 @@ public class Slider extends Control
     /**
      * Sets the ditance between two labled ticks.
      *
-     * @param pDistance Ein Parameter
+     * @param pDistance The distance between two labled ticks.
      */
     public void setLabledTickDistance(double pDistance){
         this.fxSlider.setMajorTickUnit(pDistance);

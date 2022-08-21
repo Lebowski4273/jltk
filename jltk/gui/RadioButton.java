@@ -23,8 +23,8 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * RadioButtons create a series of items where only one item can be selected. 
- * Only one radio button can be selected if you place it into a RadioButtonGroup
+ * A radio button can be checked or unchecked. If you create a serie of radio buttons and place them in
+ * a radio button group, only one radio button ca be selected at a time.
  * 
  * events: clicked, selcted, deselected
  * 

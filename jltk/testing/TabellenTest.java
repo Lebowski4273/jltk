@@ -13,6 +13,10 @@ public class TabellenTest extends App
         tbl.setOnCellSelected("eventSelected");
         tbl.setOnCellEdited("eventEdited");
         tbl.setOnContentChanged("eventChanged");
+        tbl.appendColumn("a");
+        tbl.appendColumn("b");
+        String[] a = {"1","2"};
+        tbl.appendRow(a);
     }
 
     // Selction

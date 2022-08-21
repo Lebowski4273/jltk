@@ -90,6 +90,8 @@ public class GuiTest extends App
         sld.setOnChanged("abc");
 
         txt = new jltk.gui.TextField(20,250,200,25,"Hallo");
+        txt.setFont("OpenDyslexicMono");
+        txt.setFontSize(6);
         txt.setOnSelectionChanged("textFieldAction");
         txt.disableEdit();
 
@@ -98,6 +100,7 @@ public class GuiTest extends App
         txA = new jltk.gui.TextArea(250,250,200,100);
         String[] arr = {"a","b","c","d"};
         txA.setContent(arr);
+        txA.setFontStyle(true,true);
 
         lst = new jltk.gui.ListView(20,375,80,100);
         lst.append("Hallo");
@@ -116,11 +119,11 @@ public class GuiTest extends App
         pgb = new jltk.gui.ProgressBar(300,110,100,30,50,100);
 
     
-        // img = new jltk.gui.Image(400,310,100,300,"191601.png");
-        // img.setOnImageClicked("imageClicked");
-        // img2 = new jltk.gui.Image(400,650,100,"191601.png");
-        // img2.setOnImageClicked("image2Clicked");
-        //System.out.println("img: "+img.getWidth()+"-"+img.getHeight()+"  img2: "+img2.getWidth()+"-"+img2.getHeight());
+         img = new jltk.gui.Image(400,310,100,300,"https://www.bluej.org/bluej-icon-256-2x.png");
+         img.setOnImageClicked("imageClicked");
+         img2 = new jltk.gui.Image(400,650,100,"https://www.bluej.org/bluej-icon-256-2x.png");
+         img2.setOnImageClicked("image2Clicked");
+        System.out.println("img: "+img.getWidth()+"-"+img.getHeight()+"  img2: "+img2.getWidth()+"-"+img2.getHeight());
     }
 
     public void image2Clicked(){

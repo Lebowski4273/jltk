@@ -1,6 +1,6 @@
 #BlueJ class context
 comment0.target=Button
-comment0.text=\n\ Button\ can\ be\ clicked.\ You\ can\ specify\ a\ method\ which\ schould\ be\ exectute,\ if\ the\ button\ is\ clicked.\n\ \n\ events\:\ clicked\n\ \n\ @author\ M.Schulte\ \ \ \ \n\ @version\ 17.05.2022\n
+comment0.text=\n\ The\ Button\ class\ represents\ a\ button\ in\ a\ gui.\ A\ button\ can\ be\ clicked\ and\ you\ can\ specify\ a\ method\ \n\ which\ should\ be\ invoke,\ if\ the\ button\ is\ clicked.\n\ \n\ events\:\ clicked\n\ \n\ @author\ M.Schulte\ \ \ \ \n\ @version\ 17.05.2022\n
 comment1.params=pLeft\ pTop\ pWidth\ pHeight\ pText
 comment1.target=Button(double,\ double,\ double,\ double,\ java.lang.String)
 comment1.text=\n\ Creates\ the\ Button\n\n\ @param\ pLeft\ The\ horizontal\ coordinate\n\ @param\ pTop\ The\ vertical\ coordinate\n\ @param\ pWidth\ The\ width\ of\ the\ button\n\ @param\ pHeight\ The\ height\ of\ the\ button\n\ @param\ pText\ The\ label\ of\ the\ button\n

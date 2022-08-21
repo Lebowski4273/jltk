@@ -48,7 +48,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Creates the combo box
+     * Create the combo box
      *
      * @param pLeft The horizontal coordinate
      * @param pTop The vertical coordinate
@@ -67,7 +67,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Appends pText to the Combobox
+     * Append pText to the Combobox
      *
      * @param pText The object to be append.
      */
@@ -77,7 +77,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Appends pObject to the Combobox
+     * Append pObject to the Combobox
      *
      * @param pObject The object to be append.
      */
@@ -87,7 +87,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Inserts pText at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
+     * Insert pText at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
      *
      * @param pText The text to be add.
      */
@@ -97,7 +97,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Inserts pObject at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
+     * Insert pObject at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
      *
      * @param pObject The object to add.
      */
@@ -107,7 +107,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Replaces the item at the specified position in this combobox with pText (first item has index 0).
+     * Replace the item at the specified position in this combobox with pText (first item has index 0).
      *
      * @param pText The text to be set.
      */
@@ -117,7 +117,7 @@ public class ComboBox extends Control
     }
 
     /**
-     * Replaces the item at the specified position in this combobox with pObject (first item has index 0).
+     * Replace the item at the specified position in this combobox with pObject (first item has index 0).
      *
      * @param pText The object to be set.
      */
@@ -136,10 +136,10 @@ public class ComboBox extends Control
     }
 
     /**
-     * Removes all entries from the combobox
+     * Remove all entries from the combobox
      *
      */
-    public void removeAll(){
+    public void clear(){
         this.fxComboBox.getItems().clear();
 
     }

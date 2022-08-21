@@ -22,7 +22,8 @@ This file is subject to the Classpath exception as provided in the
 LICENSE.txt file that accompanied this code.
  */
 /**
- * A passwordfield is a special textfields, which mask the user input with *
+ * A passwordfield is a special textfield. If you write a text in a password field, the text will
+ * mask.
  * 
  * events: confirmed, selectionChanged, contentChanged
  * 

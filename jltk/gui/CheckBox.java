@@ -23,7 +23,7 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * Checkbox: A small box which can be checked or unchecked.
+ * A checkbox is a small box which, can be checked or unchecked.
  * 
  * events: selcted, deselected
  *

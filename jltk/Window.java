@@ -1,3 +1,4 @@
+
 package jltk;
 
 /*
@@ -195,9 +196,9 @@ public class Window
         }
         this.jPanel = (JPanel) jFrame.getContentPane();
         //Fix Panel to correct width and height
-        
+
         this.jPanel.setPreferredSize(dimension);
-        
+
         this.jFrame.pack();
         //this.jFrame.setLayout(null);
         this.jFrame.setLocation(pLeft,pTop);
@@ -261,7 +262,6 @@ public class Window
         }
     }
 
-    
     /**
      * Generates the fx components.
      */
@@ -297,16 +297,19 @@ public class Window
         scene.setOnMouseClicked(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     if (mouseEvent.getClickCount()%2 == 0) {
-                        wasDoubleClick = true; 
+                        wasDoubleClick = true;
+                        if(appInstance != null){
+                            appInstance.onMouseDoubleClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                        }
                     }else{
                         wasDoubleClick = false;
+                        if(appInstance != null){
+                        appInstance.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                    }
                     }
                     setMousePosition(mouseEvent);
                     setMouseButton(mouseEvent);
-                    isMouseButtonDown = false;
-                    if(appInstance != null){
-                        appInstance.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
-                    }
+                    isMouseButtonDown = false;  
                 }
             });
         scene.setOnMouseDragged(new EventHandler<MouseEvent>(){
@@ -347,7 +350,7 @@ public class Window
             });
         // Create a AnimationTimer. If you use this Window instance through an instance of subclass of App, you
         // can overwrite the act method. This will run all the time, again and again.
-        // The purpose of this, is something like "buffered drawing". If you have have heavy/complex drawing,
+        // The purpose of this, is something like "buffered drawing". If you have  heavy/complex drawing,
         // every action inside the act method will put to GraphicContext in the background and will just be 
         // make visible and the end of the act method.
         this.timer = new AnimationTimer() {
@@ -367,8 +370,7 @@ public class Window
         pPanel.setScene(scene);
     }
 
-    
-     /**
+    /**
      * Delays the execution by the specified amount of milliseconds.
      *
      * @param pMilliseconds The duration of delay in milliseconds
@@ -610,7 +612,7 @@ public class Window
         this.gridToFront();
 
     }
-    
+
     /**
      * Hides the grid.
      *
@@ -637,8 +639,7 @@ public class Window
             }
         }
     }
-    
-   
+
     
     /**
      * Set the title of this window to the specified name.

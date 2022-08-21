@@ -104,6 +104,15 @@ public class App
      */
     public void onMouseDragged(int pX, int pY){
     }
+    
+    /**
+     * Will be called, if the mouse was double clicked. You have to overwrite this method in your subclass
+     *
+     * @param pX The x-coordinate of the mouse position
+     * @param pY The y-coordinate of the mouse position
+     */
+    public void onMouseDoubleClicked(int pX, int pY){
+    }
 
     /**
      * Will be called, if a key on the keyboard was pressed. The parameter pKey is the corresponding

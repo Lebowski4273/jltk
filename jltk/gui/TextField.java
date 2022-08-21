@@ -84,9 +84,16 @@ public class TextField extends TextComponent
 
     
 
+    /**
+     * The text field gets a new String as content
+     *
+     * @param pText The new char for the text component.
+     */
     public void setContent(String pContent){
         this.fxTextField.setText(pContent);
     }
+    
+    
     
 
 

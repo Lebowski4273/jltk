@@ -20,6 +20,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 This file is subject to the Classpath exception as provided in the  
 LICENSE.txt file that accompanied this code.
  */
+
+import javafx.scene.text.*;
+
 /**
  * A abstract class for all text components
  * 
@@ -36,6 +39,7 @@ public abstract class TextComponent extends Control
     protected String onSelectionChanged = "";
     protected String onConfirmed = "";
     protected String newLine = System.getProperty("line.separator");
+    protected Font font = Font.getDefault();
 
     protected void init(double pLeft, double pTop, double pWidth, double pHeight, jltk.Window pWindow, javafx.scene.control.TextInputControl pComponent)
     {
@@ -255,12 +259,12 @@ public abstract class TextComponent extends Control
     /**
      * Removes the current content of the text component.
      */
-    public void removeContent(){
+    public void clear(){
         this.fxTextInputControl.setText("");
     }
 
     /**
-     * Returns the text selected in this text component
+     * Returns the selected text in this text component
      *
      * @return the selected text
      */
@@ -268,6 +272,11 @@ public abstract class TextComponent extends Control
         return this.fxTextInputControl.getSelectedText();
     }
 
+    
+    /**
+     * Selects the whole text
+     *
+     */
     public void selectAll(){
         this.fxTextInputControl.selectAll();
     }
@@ -405,47 +414,76 @@ public abstract class TextComponent extends Control
     }
 
     /**
-     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS, Impact, Lucida Sans Unicode
+     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS,
+     * Impact, Lucida Sans Unicode. You can print all available fonts of your system, if you run 
+     * jltk.util.Misc.printAvailableFontNames().
      *
      * @param pFont The font family
      */
-    public void setFont(String pFont)
+    public void setFont(String pFontName)
     {
-
+        this.font = Font.font(pFontName);
+        this.fxTextInputControl.setFont(this.font);
     }
 
     /**
      * Returns the name of the font family (also see. setFont()).
      *
      * @return The font family
+     * @see #setFont(String)
+     * @see jltk.util.Misc#printAvailableFontNames()
      */
     public String getFont(){
-        return "abc";
+        return this.font.getName();
     }
 
     /**
      * Sets the size of the text
      *
-     * @param pSize The fontsize
+     * @param pSize The font size
      */
     public void setFontSize(double pSize){
-
+        this.font = Font.font(this.font.getName(),pSize);
+        this.fxTextInputControl.setFont(this.font);
     }
 
     /**
-     * Returns the fontsize.
+     * Returns the currently used font size.
      *
-     * @return the fontsize.
+     * @return The font size.
      */
     public double getFontSize(){
-        return 0;
+        return this.font.getSize();
     }
 
-    // Fett, kursiv, etc setzen
+     /**
+     * Set the font style of this text component. 
+     *
+     * @param pBold true if bold, else false
+     * @param pItalic true if italic, else false
+     * 
+     */
+    public void setFontStyle(boolean pBold, boolean pItalic){
+        if(pBold && pItalic){
+            this.font = Font.font(this.font.getName(),FontWeight.BOLD,FontPosture.ITALIC,this.font.getSize());
+        }else{
+            // only one or none is true
+            if(pBold){
+                this.font = Font.font(this.font.getName(),FontWeight.BOLD,this.font.getSize());
+            }else{
+                if(pItalic){
+                    this.font = Font.font(this.font.getName(),FontPosture.ITALIC,this.font.getSize());
+                }else{ // normal
+                    this.font = Font.font(this.font.getName(),FontWeight.NORMAL,FontPosture.REGULAR,this.font.getSize());
+                }
+            }
+        }
+        this.fxTextInputControl.setFont(this.font);
+    }
     
     /**
-     * Set the name of the method, which will be invoked,
-     * if the content of the textcomponente changed .
+     * Set the name of the method which will be invoked,
+     * if the content of the text component changed .
      */
     public void setOnConfirmed(String pMethodName){
         this.onConfirmed = pMethodName;

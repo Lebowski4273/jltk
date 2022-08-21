@@ -436,7 +436,7 @@ public class Pen
     }
 
     /**
-     * Set the size of the font the pen currently use to the specified value.
+     * Set the font size to the specified value.
      *
      * @param pSize The font size
      */
@@ -458,9 +458,10 @@ public class Pen
 
     
     /**
-     * Set the font style of the pen. Allowed parameters are "bold", "italic", "bold italic", "regular".
+     * Set the font style of the pen. 
      *
-     * @param pStyle The font style "bold", "italic", "bold italic", "regular"
+     * @param pBold true if bold, else false
+     * @param pItalic true if italic, else false
      * 
      * @see #write(String)
      */
