@@ -379,6 +379,15 @@ public class Pen
         this.currentMode = this.ERASEMODE;
         this.setState();
     }
+    
+    /**
+     * Return true, if the pen is in erase mode, return false if the pen is in draw mode
+     *
+     * @return true if erase mode is enabled, else false
+     */
+    public boolean isEraseModeEnabled(){
+        return this.currentMode == this.ERASEMODE;
+    }
 
     /**
      * Returns the x-coordinate of the pen's current location.

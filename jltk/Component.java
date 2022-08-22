@@ -190,7 +190,65 @@ public abstract class Component
     {
         return this.hasFocus;
     }
+    
+    
+    /**
+    Deactivate the component (grey out).
+     */
+    public void deactivate()
+    {
+        this.fxNode.setDisable(true);
+    }
 
-   
+    /**
+    Activate the component.
+     */
+    public void activate()
+    {
+        this.fxNode.setDisable(false);
+    }
+
+    /**
+    Returns wether the component is active or not.
+    @return true, if the component ist active
+     */
+    public boolean istActive()
+    {
+        return !this.fxNode.isDisabled();
+    }
+
+   /**
+    Return the x-coordinate of the top left corner of this component
+    @return The x-coordinate of this component.
+    @see #setX(double)
+     */
+    public double getX()
+    {
+        return this.fxNode.getLayoutX();
+    }
+
+    /**
+    Returns the y-coordinate of the top left corner of this component
+    @return the y-coordinate of this component
+    @see #setY(double)
+     */
+    public double getY()
+    {
+        return this.fxNode.getLayoutY();
+    }
+    
+  
+
+    /**
+    The component gets a new position (top left corner)
+    @param pX new horizontal position of the top left corner.
+    @param pY new vertical position of the top left corner.
+     */
+    public void setPosition(double pX, double pY)
+    {
+        this.fxNode.setLayoutX(pX);
+        this.fxNode.setLayoutY(pY);
+
+    }
 
 }

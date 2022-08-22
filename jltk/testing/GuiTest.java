@@ -31,6 +31,7 @@ public class GuiTest extends App
     jltk.gui.ProgressBar pgb;
     jltk.gui.Table tbl;
     jltk.gui.Image img, img2;
+    jltk.gui.Video vid1;
 
     public GuiTest()
     {
@@ -51,7 +52,7 @@ public class GuiTest extends App
         // Button
         btn = new jltk.gui.Button(60,60,100,25,"Hallo Welt");
         // btn.setColor(0.5,0.2,0.7);
-        btn.setOnButtonClicked("tableAddRow");
+        btn.setOnButtonClicked("videoInfo");
         btn.setUnderline(true);
         btn.setTooltip("Hallo Welt");
         c.focus();
@@ -83,7 +84,7 @@ public class GuiTest extends App
         // Spinner
         spn = new jltk.gui.Spinner(300,20,50,25,1,100,4,2);
         //Slider
-        sld = new jltk.gui.Slider(300,50,200,25,1,100,4,2);
+        sld = new jltk.gui.Slider(300,50,200,25,1,20,4,2);
         sld.setLabledTickDistance(50);
         sld.setUnlabledTickCount(5);
         sld.enableSnaping();
@@ -124,6 +125,22 @@ public class GuiTest extends App
          img2 = new jltk.gui.Image(400,650,100,"https://www.bluej.org/bluej-icon-256-2x.png");
          img2.setOnImageClicked("image2Clicked");
         System.out.println("img: "+img.getWidth()+"-"+img.getHeight()+"  img2: "+img2.getWidth()+"-"+img2.getHeight());
+        //vid1 = new jltk.gui.Video(100,650,100,100,"https://download.samplelib.com/mp3/sample-3s.mp3");
+        vid1 = new jltk.gui.Video(100,650,100,-1,"https://download.samplelib.com/mp4/sample-5s.mp4");
+        //vid1 = new jltk.gui.Video(100,650,100,-1,"sample-5s.mp4");
+        vid1.autoplay();
+        //vid1.setTime(4);
+        System.out.println(vid1.getDuration()+"V:"+vid1.getVolume());
+        //this.fxMedia = new javafx.scene.media.Media("https://download.samplelib.com/mp4/sample-5s.mp4"); 
+        //    this.fxMediaPlayer = new javafx.scene.media.MediaPlayer(this.fxMedia);  
+         //   this.fxMediaView = new javafx.scene.media.MediaView(this.fxMediaPlayer);
+          //  this.window.addComponent(this.fxMediaView);
+    }
+    
+    public void videoInfo(){
+        System.out.println("Duration:" +vid1.getDuration());
+        System.out.println("Volume:" +vid1.getVolume());
+        System.out.println("CurrentTime:" +vid1.getCurrentTime());
     }
 
     public void image2Clicked(){
@@ -218,7 +235,7 @@ public class GuiTest extends App
 
     public void abc(){
         System.out.println("Wurde geklickt");
-        sld.setValue(90);
+       // sld.setValue(90);
         pwd.setWidth(20);
 
     }

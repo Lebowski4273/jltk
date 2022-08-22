@@ -66,10 +66,11 @@ public abstract class Control extends Component
     {
         this.fxControl = pComponent;
         this.myWindow = pWindow;
+        super.init(fxControl); // init of Node (focusGained Eventhandler ...)
         this.setPosition(pX, pY);
         this.setSize(pWidth, pHeight);
         this.fxControl.setOpacity(100);
-        super.init(fxControl); // init of Node (focusGained Eventhandler ...)
+        
         this.myWindow.addComponent(this.fxControl);
     }
 
@@ -82,29 +83,17 @@ public abstract class Control extends Component
         this.fxControl.setPrefWidth(pWidth);
         this.width= pWidth;
     }
-
-    /**
+    
+      /**
      * Set the new height of this component to the specified value.
      *
-     * @param pWidth The new height of this component
+     * @param pHeight The new height of this component
      */
     public void setHeight(double pHeight){
         this.fxControl.setPrefHeight(pHeight);
         this.height = pHeight;
     }
-
-    /**
-    The component gets a new position (top left corner)
-    @param pX new horizontal position of the top left corner.
-    @param pY new vertical position of the top left corner.
-     */
-    public void setPosition(double pX, double pY)
-    {
-        this.fxControl.setLayoutX(pX);
-        this.fxControl.setLayoutY(pY);
-
-    }
-
+    
     /**
     Sets the new size of the component.
     @param pWidth the new width
@@ -181,26 +170,6 @@ public abstract class Control extends Component
     }
 
     /**
-    Return the x-coordinate of the top left corner of this component
-    @return The x-coordinate of this component.
-    @see #setX(double)
-     */
-    public double getX()
-    {
-        return this.fxControl.getLayoutX();
-    }
-
-    /**
-    Returns the y-coordinate of the top left corner of this component
-    @return the y-coordinate of this component
-    @see #setY(double)
-     */
-    public double getY()
-    {
-        return this.fxControl.getLayoutY();
-    }
-
-    /**
     Return the height of the component
     @return The height of the component
      */
@@ -219,33 +188,7 @@ public abstract class Control extends Component
        // return this.fxControl.getWidth();
        return this.width;
     }
-
-    /**
-    Deactivate the component (grey out).
-     */
-    public void deactivate()
-    {
-        this.fxControl.setDisable(true);
-    }
-
-    /**
-    Activate the component.
-     */
-    public void activate()
-    {
-        this.fxControl.setDisable(false);
-    }
-
-    /**
-    Returns wether the component is active or not.
-    @return true, if the component ist active
-     */
-    public boolean istActive()
-    {
-        return !this.fxControl.isDisabled();
-    }
-
-    
+  
 
     /**
     This component get an tooltip. Tooltips typically shown, if the mouse moves over the component.
