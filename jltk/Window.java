@@ -147,8 +147,8 @@ public class Window
      */
     public  Window(int pLeft, int pTop, int pWidth, int pHeight, String pName){
         Platform.setImplicitExit(false);
-        if (firstWindow == null){
-            firstWindow = this; 
+        if (this.firstWindow == null){
+            this.firstWindow = this; 
         }
         this.keyboardBuffer = new Vector<String>();
         // Init JFrame, then init FX
@@ -353,10 +353,11 @@ public class Window
         // The purpose of this, is something like "buffered drawing". If you have  heavy/complex drawing,
         // every action inside the act method will put to GraphicContext in the background and will just be 
         // make visible and the end of the act method.
+        Window lThis = this; // we need 'this' inside AnimationTimer
         this.timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
-                if(this.equals(firstWindow) && appInstance != null){
+                if(lThis == firstWindow && appInstance != null){
                     appInstance.act();
                 }
 
@@ -368,6 +369,7 @@ public class Window
         // Put all together
         ((Pane)scene.getRoot()).getChildren().add(canvas);
         pPanel.setScene(scene);
+        pPanel.requestFocusInWindow();
     }
 
     /**
@@ -563,7 +565,7 @@ public class Window
      * Removes all drawings made by a pen from this window.
      *
      */
-    public void clearWindow(){
+    public void clear(){
         canvas.getGraphicsContext2D().clearRect(0, 0, this.getWidth(), this.getHeight());
     }
 
