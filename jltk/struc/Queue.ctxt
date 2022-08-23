@@ -1,0 +1,22 @@
+#BlueJ class context
+comment0.target=Queue
+comment0.text=\r\n\ The\ generic\ class\ Queue\ is\ a\ linear\ data\ structure\ that\ stores\ elements\ in\ a\ \r\n\ FIFO\ (First\ In,\ First\ Out)\ order.\ Elements\ a\ added\ at\ the\ end\ of\ the\ queue\ and\r\n\ removed\ from\ the\ front.\r\n\r\n\ \r\n\ @author\ M.\ Schulte\ \ \ \r\n\ @version\ 23.08.2022\r\n
+comment1.params=
+comment1.target=Queue()
+comment1.text=\r\n\ Objects\ managed\ by\ this\ queue\ must\ be\ of\ type\ ContentType\ \ \ \r\n\r\n
+comment2.params=pContent
+comment2.target=void\ enqueue(java.lang.Object)
+comment2.text=\r\n\ The\ specified\ content\ of\ type\ ContentType\ is\ append\ to\ this\r\n\ queue.\ If\ pContent\ is\ null,\ othing\ happen.\r\n\r\n\ @param\ pContent\ The\ new\ content.\r\n
+comment3.params=
+comment3.target=void\ dequeue()
+comment3.text=\r\n\ \ Remove\ the\ first\ node\ from\ queue.\r\n
+comment4.params=
+comment4.target=java.lang.Object\ front()
+comment4.text=\r\n\ Return\ the\ content\ of\ the\ first\ node.\ If\ the\ queue\ is\ empty\r\n\ will\ return\ null.\r\n\r\n\ @return\ The\ content\ of\ the\ first\ node.\r\n
+comment5.params=
+comment5.target=boolean\ isEmpty()
+comment5.text=\r\n\ Return\ true,\ if\ the\ queue\ ist\ empty,\ else\ true,\r\n\r\n\ @return\ true,\ if\ this\ queue\ is\ empty,\ else\ false.\r\n
+comment6.params=
+comment6.target=java.lang.String\ toString()
+comment6.text=\r\n\ Return\ the\ string\ representation\ of\ this\ queue.\ To\ represent\r\n\ an\ element,\ the\ toString()\ method\ pf\ the\ content\ is\ used.\ \r\n\ Each\ element\ is\ seperated\ by\ a\ semicolon.\ You\ can\ change\ the\r\n\ seperator\ by\ changing\ the\ attribut\ seperator.\r\n\r\n\ @return\ The\ string\ representation\ of\ this\ queue.\r\n
+numComments=7
