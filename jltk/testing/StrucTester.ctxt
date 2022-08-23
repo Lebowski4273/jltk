@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=StrucTester
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ StrucTester.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=
+comment1.target=StrucTester()
+comment2.params=pAmountElement
+comment2.target=void\ generateQueue(int)
+comment3.params=
+comment3.target=void\ dequeue()
+comment4.params=
+comment4.target=boolean\ isEmpty()
+numComments=5

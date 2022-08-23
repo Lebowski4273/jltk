@@ -1,0 +1,19 @@
+#BlueJ class context
+comment0.target=Keyboard
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ Keyboard.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=key
+comment1.target=boolean\ isKeyDown(java.lang.String)
+comment1.text=\r\n\ Check\ whether\ a\ key,\ identified\ by\ a\ key\ name\ (String),\r\n\ is\ currently\ down\ .\r\n\ \r\n\ @param\ key\ \ \ \ \ The\ name\ of\ the\ key\ to\ check\r\n\ @return\ \ \ \ \ \ \ \ True\ if\ the\ key\ is\ currently\ down,\ or\ was\ down\ since\r\n\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ it\ was\ last\ checked;\ false\ otherwise.\r\n
+comment2.params=
+comment2.target=java.lang.String\ getKey()
+comment2.text=\r\n\ Get\ the\ last\ key\ pressed,\ as\ a\ String\ key\ name\ identifying\ the\ key.\r\n
+comment3.params=keyCode
+comment3.target=java.lang.String\ keyPressed(javafx.scene.input.KeyCode)
+comment3.text=\r\n\ Notifies\ that\ a\ key\ has\ been\ pressed.\ (For\ internal\ use)\r\n\ @param\ keyCode\ The\ KeyCode\ from\ KeyEvent.getCode()\r\n
+comment4.params=keyCode
+comment4.target=java.lang.String\ keyReleased(javafx.scene.input.KeyCode)
+comment4.text=\r\n\ Notifies\ that\ a\ key\ has\ been\ released.\ (For\ internal\ use)\r\n\ @param\ keyCode\ The\ KeyCode\ from\ KeyEvent.getCode()\r\n
+comment5.params=keycode
+comment5.target=java.lang.String\ getKeyName(javafx.scene.input.KeyCode)
+comment5.text=\r\n\ Translate\ the\ "key\ pad"\ directional\ keys\ according\ to\ the\ status\ of\ numlock,\r\n\ and\ otherwise\ translate\ a\ KeyCode+text\ into\ a\ the\ key\ name.\r\n\ \r\n\ @param\ keycode\ \ The\ original\ keycode\r\n\ @param\ keyText\ \ The\ text\ from\ the\ original\ keyboard\ event\r\n\ @return\ \ \ The\ translated\ key\ name\r\n
+numComments=6
