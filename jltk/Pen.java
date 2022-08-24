@@ -143,7 +143,7 @@ public class Pen
      * @param pText The text of which to calculate the width
      * @return the width of the text
      */
-    public double textwidth(String pText){
+    public double textWidth(String pText){
         Text text = new Text(pText);
         text.setFont(this.font);
         return text.getBoundsInLocal().getWidth();
@@ -155,7 +155,7 @@ public class Pen
      * @param pText The text of which to calculate the height
      * @return the height of the text
      */
-    public double textheight(String pText){
+    public double textHeight(String pText){
         Text text = new Text(pText);
         text.setFont(this.font);
         return text.getBoundsInLocal().getHeight();

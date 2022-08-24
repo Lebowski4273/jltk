@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"jltk"},{"l":"jltk.gui"},{"l":"jltk.shape"},{"l":"jltk.testing"},{"l":"jltk.util"}]
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"jltk"},{"l":"jltk.gui"},{"l":"jltk.shape"},{"l":"jltk.struc"},{"l":"jltk.testing"},{"l":"jltk.util"}]
