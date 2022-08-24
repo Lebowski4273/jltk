@@ -135,6 +135,31 @@ public class Pen
             Thread.currentThread().interrupt();
         }
     }
+    
+    
+    /**
+     * Return the width of the giving text using the font settings of this pen
+     *
+     * @param pText The text of which to calculate the width
+     * @return the width of the text
+     */
+    public double textwidth(String pText){
+        Text text = new Text(pText);
+        text.setFont(this.font);
+        return text.getBoundsInLocal().getWidth();
+    }
+    
+    /**
+     * Return the height of the giving text using the font settings of this pen
+     *
+     * @param pText The text of which to calculate the height
+     * @return the height of the text
+     */
+    public double textheight(String pText){
+        Text text = new Text(pText);
+        text.setFont(this.font);
+        return text.getBoundsInLocal().getHeight();
+    }
 
     /**
      * Moves this pen to the position (x1/y1). If the pen is down, a line is drawn.

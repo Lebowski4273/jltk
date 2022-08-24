@@ -11,8 +11,8 @@ package jltk.struc;
  */
 public class Queue<ContentType>
 {
-    private Node<ContentType> head, tail;
-    public String seperator = ";";
+    Node<ContentType> head, tail;
+    public String separator = ";";
     // inner class Node
     private class Node<ContentType>
     {
@@ -115,7 +115,7 @@ public class Queue<ContentType>
     }
 
     /**
-     * Return true, if the queue ist empty, else true,
+     * Return true, if the queue is empty, else true,
      *
      * @return true, if this queue is empty, else false.
      */
@@ -127,7 +127,7 @@ public class Queue<ContentType>
      * Return the string representation of this queue. To represent
      * an element, the toString() method pf the content is used. 
      * Each element is seperated by a semicolon. You can change the
-     * seperator by changing the attribut seperator.
+     * seperator by changing the attribut separator.
      *
      * @return The string representation of this queue.
      */
@@ -135,10 +135,11 @@ public class Queue<ContentType>
         String text = "";
         Node tmp = this.head;
         while(tmp != null){
-            text = text + tmp.getContent().toString()+this.seperator;
+            text = text + tmp.getContent().toString()+this.separator;
             tmp = tmp.getNext();
         }
         return text;
     }
 
 }
+
