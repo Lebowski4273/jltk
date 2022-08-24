@@ -32,6 +32,7 @@ public class GuiTest extends App
     jltk.gui.Table tbl;
     jltk.gui.Image img, img2;
     jltk.gui.Video vid1;
+    jltk.gui.Separator sep;
 
     public GuiTest()
     {
@@ -135,6 +136,7 @@ public class GuiTest extends App
         //    this.fxMediaPlayer = new javafx.scene.media.MediaPlayer(this.fxMedia);  
          //   this.fxMediaView = new javafx.scene.media.MediaView(this.fxMediaPlayer);
           //  this.window.addComponent(this.fxMediaView);
+          this.sep = new jltk.gui.Separator(95,645,20,100);
     }
     
     public void videoInfo(){

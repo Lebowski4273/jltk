@@ -1,0 +1,37 @@
+#BlueJ class context
+comment0.target=Control
+comment0.text=\r\n\ abstract\ class\ Control\ -\ The\ base\ class\ for\ all\ gui\ elements\r\n\ Each\ element\ has\ an\ absolute\ position,\ which\ is\ defined\ by\ the\ upper\ left\ corner.\ \r\n\ <p>To\ use\ a\ gui\ component,\ you\ have\ to\ create\ a\ subclass\ of\ the\ class\ App\ \r\n\ (<i>public\ class\ myClass\ extends\ App\ {...}\ </i>).\ Then\ create\ an\ object\ of\ the\ gui\ component\r\n\ you\ like\ and\ pass\ the\ position\ and\ size\ to\ the\ constructor\:</p>\r\n\ <center><code>Button\ myButton\ \=\ new\ Button(50,75,100,25,"Hello\ World")</code></center>\r\n\ <p>The\ button\ will\ be\ occure\ on\ the\ window\ that\ belongs\ to\ the\ App\ instance.\ In\ this\ case\ the\ upper\r\n\ left\ corner\ of\ the\ button\ has\ the\ coordinates\ (50,75)\ and\ the\ size\ 100x25.\ The\ button\ is\ labled\ \r\n\ with\ "Hello\ World".</br>\r\n\ For\ each\ component\ different\ eventhandler\ can\ be\ set.\ For\ example\:\r\n\ <center><code>myButton.onButtonClicked("myMethod")</code><center>\r\n\ Every\ time\ the\ button\ is\ clicked,\ the\ method\ <i>myMethod</i>\ is\ invoked.\ <i>myMethod</i>\ must\ be\ \r\n\ implement\ in\ your\ subclass\ of\ App.</p>\r\n\ <p>Please\ see\ the\ documentation\ of\ the\ different\ classes\ in\ package\ jltk.gui\ for\ detailed\ information.\r\n\ </p>\r\n\ \r\n\ \r\n\ @author\ M.\ Schulte\r\n\ @version\ 25.3.2022\r\n
+comment1.params=pX\ pY\ pWidth\ pHeight\ pWindow\ pComponent
+comment1.target=void\ init(double,\ double,\ double,\ double,\ jltk.Window,\ javafx.scene.control.Control)
+comment1.text=\r\n\ Basic\ initialisation,\ like\ setting\ postion\ and\ size,\ add\ the\ Element\ to\ the\ window.\ \r\n\ For\ some\ reason\ this\ cannot\ be\ solved\ using\ a\ constructor,\ because\ in\ subclasses\ the\ javaFX\r\n\ component\ must\ be\ initialised\ first.\ After\ this,\ init\ must\ be\ called.\r\n\r\n\ @param\ pX\ The\ horizontal\ coordinate\r\n\ @param\ pY\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ component\r\n\ @param\ pHeight\ The\ height\ of\ the\ component\r\n\ @param\ pWindow\ The\ window\ on\ which\ the\ component\ should\ be\ placed\r\n\ @param\ pComponent\ The\ corresponding\ JavaFX-Component\r\n
+comment10.params=
+comment10.target=double\ getWidth()
+comment10.text=\r\n\ \ \ \ Return\ the\ width\ of\ the\ component\r\n\ \ \ \ @return\ The\ width\ of\ the\ component\r\n
+comment11.params=pText
+comment11.target=void\ setTooltip(java.lang.String)
+comment11.text=\r\n\ \ \ \ This\ component\ get\ an\ tooltip.\ Tooltips\ typically\ shown,\ if\ the\ mouse\ moves\ over\ the\ component.\r\n\ \ \ \ @param\ pText\ the\ text\ of\ the\ tooltip\r\n
+comment2.params=pWidth
+comment2.target=void\ setWidth(double)
+comment2.text=\r\n\ Set\ the\ new\ width\ of\ this\ component\ to\ the\ specified\ value.\r\n\r\n\ @param\ pWidth\ The\ new\ width\ of\ this\ component\r\n
+comment3.params=pHeight
+comment3.target=void\ setHeight(double)
+comment3.text=\r\n\ Set\ the\ new\ height\ of\ this\ component\ to\ the\ specified\ value.\r\n\r\n\ @param\ pHeight\ The\ new\ height\ of\ this\ component\r\n
+comment4.params=pWidth\ pHeight
+comment4.target=void\ setSize(double,\ double)
+comment4.text=\r\n\ \ \ \ Sets\ the\ new\ size\ of\ the\ component.\r\n\ \ \ \ @param\ pWidth\ the\ new\ width\r\n\ \ \ \ @param\ pHeight\ the\ new\ height\r\n
+comment5.params=pColor
+comment5.target=void\ setColor(javafx.scene.paint.Color)
+comment5.text=\r\n\ \ \ \ The\ backgroundcolor\ of\ the\ component\ will\ be\ changed.\r\n\ \ \ \ @param\ pColor\ The\ new\ color\r\n
+comment6.params=pRed\ pGreen\ pBlue
+comment6.target=void\ setColor(double,\ double,\ double)
+comment6.text=\r\n\ The\ background\ color\ of\ the\ component\ will\ be\ changed\ to\ specified\ rgb-color\r\n\r\n\ @param\ pRed\ the\ red\ proportion\ (must\ be\ between\ 0\ and\ 1)\r\n\ @param\ pGreen\ the\ green\ proportion\ (must\ be\ between\ 0\ and\ 1)\r\n\ @param\ pBlue\ the\ blue\ proportion\ (must\ be\ between\ 0\ and\ 1)\r\n
+comment7.params=pColor
+comment7.target=void\ setColor(java.lang.String)
+comment7.text=\r\n\ \ \ \ The\ background\ color\ of\ the\ component\ will\ be\ changed.\ As\ Parameter\ you\ can\ use\ the\ color\ name\ \r\n\ \ \ \ from\ the\ javafx.scene.paint.Color\ field\ https\://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html\#field.summary\r\n\ \ \ \ For\ example\ setColor("ALICEBLUE")\ or\ setColor("blue").\r\n\r\n\ \ \ \ @param\ pColor\ the\ new\ color\r\n
+comment8.params=
+comment8.target=javafx.scene.paint.Color\ getColor()
+comment8.text=\r\n\ Return\ the\ color\ of\ the\ component.\r\n\r\n\ @return\ The\ color\ of\ the\ component\r\n\ @see\ \#setColor(String)\r\n\ @see\ \#setColor(Color)\r\n\ @see\ \#setColor(double,double,double)\r\n
+comment9.params=
+comment9.target=double\ getHeight()
+comment9.text=\r\n\ \ \ \ Return\ the\ height\ of\ the\ component\r\n\ \ \ \ @return\ The\ height\ of\ the\ component\r\n
+numComments=12

@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Separator
+comment0.text=\r\n\ A\ horizontal\ or\ vertical\ separator\ line.\r\n\ \r\n\ events\:\ <i>none</i>\r\n\ \r\n\ @author\ M.\ Schulte\r\n\ @version\ 24.08.2022\r\n
+comment1.params=pLeft\ pTop\ pWidth\ pHeight
+comment1.target=Separator(double,\ double,\ double,\ double)
+comment1.text=\r\n\ Create\ a\ new\ separator\ line.\r\n\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ text\ field\r\n\ @param\ pHeight\ The\ height\ of\ the\ text\ field\r\n
+comment2.params=pWindow\ pLeft\ pTop\ pWidth\ pHeight\ pText
+comment2.target=Separator(jltk.Window,\ double,\ double,\ double,\ double,\ java.lang.String)
+comment2.text=\r\n\ Creates\ an\ text\ field\ on\ the\ specified\ postion.\r\n\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ text\ field\r\n\ @param\ pHeight\ The\ height\ of\ the\ text\ field\r\n\ @param\ pWindow\ The\ window,\ the\ text\ field\ should\ be\ placed\r\n\ @param\ pText\ The\ label\ of\ the\ text\ field\r\n
+numComments=3

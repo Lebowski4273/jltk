@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=ProgressIndicator
+comment0.text=\r\n\ A\ circular\ control\ which\ is\ used\ for\ indicating\ progress.\ \r\n\ \r\n\ @author\ M.\ Schulte\r\n\ @version\ 24.05.2022\r\n
+comment1.params=pLeft\ pTop\ pWidth\ pHeight
+comment1.target=ProgressIndicator(double,\ double,\ double,\ double)
+comment1.text=\r\n\ Creates\ the\ progress\ indicator\ on\ the\ specified\ postion.\ \r\n\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ progress\ indicator\r\n\ @param\ pHeight\ The\ height\ of\ the\ progress\ indicator\r\n
+comment2.params=pWindow\ pLeft\ pTop\ pWidth\ pHeight
+comment2.target=ProgressIndicator(jltk.Window,\ double,\ double,\ double,\ double)
+comment2.text=\r\n\ Creates\ the\ progress\ indicator\ at\ the\ specified\ position\r\n\r\n\ @param\ pWindow\ The\ window,\ the\ progress\ indicator\ should\ be\ placed\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ progress\ indicator\r\n\ @param\ pHeight\ The\ height\ of\ the\ progress\ indicator\r\n\ @param\ pWindow\ The\ window,\ the\ progress\ indicator\ should\ be\ placed\r\n
+numComments=3

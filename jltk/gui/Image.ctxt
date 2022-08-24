@@ -1,0 +1,22 @@
+#BlueJ class context
+comment0.target=Image
+comment0.text=\r\n\ A\ object\ of\ this\ class\ is\ used\ to\ show\ an\ image.\r\n\ \r\n\ @author\ M.\ Schulte\r\n\ @version\ 18.8.2022\r\n
+comment1.params=pLeft\ pTop\ pWidth\ pHeight\ pFile
+comment1.target=Image(double,\ double,\ double,\ double,\ java.lang.String)
+comment1.text=\r\n\ Loads\ the\ image\ from\ the\ specified\ file.\ The\ image\ is\ scaled\ to\ the\ specified\ width\ and\ height.\r\n\ \r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ label\r\n\ @param\ pHeight\ The\ height\ of\ the\ image\r\n\ @param\ pImage\ The\ filename\ of\ the\ image.\ \r\n
+comment2.params=pLeft\ pTop\ pWidth\ pFile
+comment2.target=Image(double,\ double,\ double,\ java.lang.String)
+comment2.text=\r\n\ Loads\ the\ image\ from\ the\ specified\ file.\ The\ image\ is\ scaled\ to\ the\ specified\ width.\ The\ height\ is\ scaled\ to\ \r\n\ preserve\ ratio.\r\n\ \r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ label\r\n\ @param\ pImage\ The\ filename\ of\ the\ image.\ \r\n
+comment3.params=pWindow\ pLeft\ pTop\ pWidth\ pFile
+comment3.target=Image(jltk.Window,\ double,\ double,\ double,\ java.lang.String)
+comment3.text=\r\n\ Loads\ the\ image\ from\ the\ specified\ file.\ The\ image\ is\ scaled\ to\ the\ specified\ width.\ The\ height\ is\ scaled\ to\ \r\n\ preserve\ ratio.\ The\ image\ is\ placed\ on\ the\ specified\ window.\r\n\ \r\n\ @param\ pWindow\ The\ window,\ the\ image\ should\ be\ place\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ label\r\n\ @param\ pImage\ The\ filename\ of\ the\ image.\ \r\n
+comment4.params=pWindow\ pLeft\ pTop\ pWidth\ pHeight\ pFile
+comment4.target=Image(jltk.Window,\ double,\ double,\ double,\ double,\ java.lang.String)
+comment4.text=\r\n\ Loads\ the\ image\ from\ a\ file.\ The\ image\ is\ scaled\ to\ the\ specified\ width\ and\ height\ and\ placed\ on\ the\ \r\n\ specified\ window\r\n\ \r\n\ @param\ pWindow\ The\ window,\ the\ image\ should\ be\ placed\r\n\ @param\ pLeft\ The\ horizontal\ coordinate\r\n\ @param\ pTop\ The\ vertical\ coordinate\r\n\ @param\ pWidth\ The\ width\ of\ the\ label\r\n\ @param\ pHeight\ The\ height\ of\ the\ image\r\n\ @param\ pImage\ The\ filename\ of\ the\ image.\ \r\n
+comment5.params=pFile
+comment5.target=void\ setImage(java.lang.String)
+comment5.text=\r\n\ Set\ a\ new\ image\ and\ scale\ it\ to\ the\ width\ an\ height\ of\ the\ old\ image\r\n\r\n\ @param\ pFile\ The\ filename\ of\ the\ new\ image.\r\n
+comment6.params=pMethodName
+comment6.target=void\ setOnImageClicked(java.lang.String)
+comment6.text=\r\n\ Set\ the\ name\ of\ the\ method,\ which\ will\ be\ invoked,\r\n\ if\ the\ image\ is\ clicked.\r\n
+numComments=7
