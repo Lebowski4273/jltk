@@ -75,6 +75,16 @@ public class Image extends Control
      */
     public Image(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pFile)
     {
+        try{
+            java.net.URI resource = new java.net.URI(pFile);
+            // is it a file
+            if(!"http".equalsIgnoreCase(resource.getScheme()) && !"https".equalsIgnoreCase(resource.getScheme())){
+                pFile = new java.io.File(pFile).toURI().toString();
+            }
+        }catch(Exception e){
+            System.out.println("Image "+pFile+" not found.");
+            e.printStackTrace();
+        }
         this.fxImage = new javafx.scene.image.Image(pFile);
         
         this.fxImageView = new javafx.scene.image.ImageView(this.fxImage);
