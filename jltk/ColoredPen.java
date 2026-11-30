@@ -97,6 +97,7 @@ public class ColoredPen extends Pen
             }
             if(this.currentMode == ERASEMODE){
                 this.g.setStroke(this.myWindow.getColor());
+                this.g.setFill(this.myWindow.getColor());
                 this.g.setLineWidth(this.lineWidth+2);
             }
         }

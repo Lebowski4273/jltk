@@ -195,7 +195,7 @@ public class Slider extends Control
      *
      */
     public void hideTickLabels(){
-        this.fxSlider.setShowTickLabels(true);
+        this.fxSlider.setShowTickLabels(false);
     }
 
     /**

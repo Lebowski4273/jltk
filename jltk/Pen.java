@@ -93,6 +93,7 @@ public class Pen
     private void drawLine(double x1, double y1, double x2, double y2) 
     {
         //GraphicsContext g = myWindow.g();
+        
         if (this.g != null)
         {          
             //this.setState(g);     
@@ -284,6 +285,7 @@ public class Pen
         //GraphicsContext g = myWindow.g();
         if (this.g != null)
         {   
+            //System.out.println(this.myWindow.canvas.getWidth()+"-"+this.myWindow.canvas.getHeight());
             this.setState();       
             this.g.strokeOval(this.x-pRadius,this.y-pRadius,2*pRadius, 2*pRadius);
             //this.myWindow.gridToFront();

@@ -82,7 +82,7 @@ public class Window
     private JPanel jPanel;
 
     private Scene scene;
-    private Canvas canvas;
+    public Canvas canvas;
     private Pane rootPane;
 
     protected static String defaultFrameTitle = "jltk-window";
@@ -241,6 +241,20 @@ public class Window
                     }
                 }
             });
+        jFXPanel.addComponentListener( new java.awt.event.ComponentAdapter(){
+                public void componentResized(java.awt.event.ComponentEvent e)
+                {
+                    canvas.setWidth(jFrame.getWidth());
+                    canvas.setHeight(jFrame.getHeight());
+                   // System.out.println(scene.getWidth()+"");
+                   double w = canvas.getWidth();
+                   //System.out.println(canvas.getWidth()+"-"+canvas.getHeight());
+                   
+                    
+                    
+                }
+            }
+        );
         // Start init for fx components and wait until ready (latch)
         final CountDownLatch waitForInitFx = new CountDownLatch(1);
         Platform.runLater(new Runnable(){
@@ -268,14 +282,14 @@ public class Window
     private void initFx(JFXPanel pPanel){
         pPanel.setOpaque(false); //non Transparent
         this.rootPane = new Pane();
-        this.canvas = new Canvas(jFrame.getWidth(), jFrame.getHeight());
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        this.scene = new Scene(this.rootPane, jFrame.getWidth(), jFrame.getHeight());
+        this.canvas = new Canvas(this.jFrame.getWidth(), this.jFrame.getHeight());
+        GraphicsContext gc = this.canvas.getGraphicsContext2D();
+        this.scene = new Scene(this.rootPane, this.jFrame.getWidth(), this.jFrame.getHeight());
         this.setColor(this.bgColor);
         // set JavaFX events
         // Mouse: Set Mouse properties and invoke methods, if there is an object of a subclass of
         // app class.
-        scene.setOnMousePressed(new EventHandler<MouseEvent>(){
+        this.scene.setOnMousePressed(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     setMousePosition(mouseEvent);
                     setMouseButton(mouseEvent);
@@ -285,7 +299,7 @@ public class Window
                     }
                 }
             });
-        scene.setOnMouseReleased(new EventHandler<MouseEvent>(){
+        this.scene.setOnMouseReleased(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     setMousePosition(mouseEvent);   
                     isMouseButtonDown = false;
@@ -294,7 +308,7 @@ public class Window
                     }
                 }
             });
-        scene.setOnMouseClicked(new EventHandler<MouseEvent>(){
+        this.scene.setOnMouseClicked(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     if (mouseEvent.getClickCount()%2 == 0) {
                         wasDoubleClick = true;
@@ -304,15 +318,15 @@ public class Window
                     }else{
                         wasDoubleClick = false;
                         if(appInstance != null){
-                        appInstance.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
-                    }
+                            appInstance.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                        }
                     }
                     setMousePosition(mouseEvent);
                     setMouseButton(mouseEvent);
                     isMouseButtonDown = false;  
                 }
             });
-        scene.setOnMouseDragged(new EventHandler<MouseEvent>(){
+        this.scene.setOnMouseDragged(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     setMousePosition(mouseEvent);
                     setMouseButton(mouseEvent);
@@ -322,7 +336,7 @@ public class Window
                     }
                 }
             });
-        scene.setOnMouseMoved(new EventHandler<MouseEvent>(){
+        this.scene.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     setMousePosition(mouseEvent);
                     isMouseButtonDown = false;
@@ -332,7 +346,7 @@ public class Window
                 }
             });
         // Keyboard
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>(){
+        this.scene.setOnKeyPressed(new EventHandler<KeyEvent>(){
                 public void handle(KeyEvent keyEvent){
                     String key = Keyboard.keyPressed(keyEvent.getCode());
                     if(appInstance != null){
@@ -340,7 +354,7 @@ public class Window
                     }
                 }
             });
-        scene.setOnKeyReleased(new EventHandler<KeyEvent>(){
+        this.scene.setOnKeyReleased(new EventHandler<KeyEvent>(){
                 public void handle(KeyEvent keyEvent){
                     String key = Keyboard.keyReleased(keyEvent.getCode());
                     if(appInstance != null){
@@ -642,7 +656,6 @@ public class Window
         }
     }
 
-    
     /**
      * Set the title of this window to the specified name.
      *
