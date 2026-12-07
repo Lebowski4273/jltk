@@ -38,7 +38,8 @@ public abstract class TextComponent extends Control
     protected String onContentChanged = "";
     protected String onSelectionChanged = "";
     protected String onConfirmed = "";
-    protected String newLine = System.getProperty("line.separator");
+    // JavaFX text controls always use \n as line separator, on every operating system.
+    protected String newLine = "\n";
     protected Font font = Font.getDefault();
     // Font settings are stored separately, because Font.getName() returns the name of the font face
     // (e.g. "Arial Bold") and not the family.
@@ -54,7 +55,9 @@ public abstract class TextComponent extends Control
         this.fxTextInputControl.textProperty().addListener((obs, oldText, newText) -> {
                 this.runMethodByName(this.onContentChanged);
             });
-        this.fxTextInputControl.setOnMouseDragged(event -> {
+        // Reacts on every change of the selection: mouse, keyboard (shift + arrow keys, ctrl + a),
+        // double click and select methods.
+        this.fxTextInputControl.selectionProperty().addListener((obs, oldSelection, newSelection) -> {
                 this.runMethodByName(this.onSelectionChanged);
             });
         this.fxTextInputControl.setOnKeyPressed(event -> {
@@ -295,16 +298,19 @@ public abstract class TextComponent extends Control
     }
 
     /**
-     * Returns the index of the character, the selction starts.
+     * Returns the index of the first selected character. The first character of the text has the index 0.
      *
+     * @return The index of the first selected character
      */
     public int getSelectionStart(){
-        return this.fxTextInputControl.getSelection().getStart()-1;
+        return this.fxTextInputControl.getSelection().getStart();
     }
 
     /**
-     * Returns the index of the character, the selction ends.
+     * Returns the index of the last selected character. If no text is selected, the
+     * returned value is smaller than getSelectionStart().
      *
+     * @return The index of the last selected character
      */
     public int getSelectionEnd(){
         return this.fxTextInputControl.getSelection().getEnd()-1;

@@ -108,12 +108,13 @@ public class TextArea extends TextComponent
     
     /**
      * Returns the content of the text area as String array. Each line of the 
-     * textfeld becomes a element in the array.
+     * text area becomes an element in the array.
      *
      * @return The content as String array.
      */
     public String[] getContentAsStringArray(){
-        return this.getContentAsString().split(this.newLine,-1);
+        // The regular expression \\R matches every kind of line break (\n, \r\n, \r).
+        return this.getContentAsString().split("\\R", -1);
         
     }
     
