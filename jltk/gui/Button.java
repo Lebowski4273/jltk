@@ -48,7 +48,7 @@ public class Button extends Labeled
      */
     public Button(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pText); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pText); //default/first window 
     }
 
     /**

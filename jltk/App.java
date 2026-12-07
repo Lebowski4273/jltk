@@ -22,7 +22,7 @@ package jltk;
  * To handle a button pressed event, you can define a method, which will be called, if the button is pressed. 
  * For example: If you add
  * <br/>
- *         <center><code>btn.onButtonClicked("doSomething");</code></center><br/>
+ *         <center><code>btn.setOnButtonClicked("doSomething");</code></center><br/>
  * the method <i>doSomething()</i> is called, every time the button is clicked. Of course, you have to implement the method 
  * <i>doSomething()</i> in your subclass of App.<br/>
  * There are a lot of gui components, check the package jltk.gui for all components.<br/>

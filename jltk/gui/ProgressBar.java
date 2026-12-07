@@ -44,7 +44,7 @@ public class ProgressBar extends Control
      */
     public ProgressBar(double pLeft, double pTop, double pWidth, double pHeight)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, 0, 1);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, 0, 1);
     }
 
     /**
@@ -59,7 +59,7 @@ public class ProgressBar extends Control
      */
     public ProgressBar(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax);
     }
 
     /**
@@ -116,8 +116,9 @@ public class ProgressBar extends Control
      * @param pValue New value of the progress bar.
      */
     public void setValue(double pValue){
-        this.value = pValue;
-        javafx.application.Platform.runLater(() ->this.fxProgressBar.setProgress(this.mapValue(pValue)));
+        this.value = Math.max(this.min, Math.min(this.max, pValue));
+        double progress = this.mapValue(this.value);
+        javafx.application.Platform.runLater(() ->this.fxProgressBar.setProgress(progress));
         //System.out.println("Value: "+pValue +" Map: "+this.mapValue(pValue)+" Progress: "+this.fxProgressBar.getProgress()+"!!!");
         //javafx.application.Platform.runLater(() ->System.out.println("$$$"+this.fxProgressBar.getProgress()));
     }
@@ -163,6 +164,9 @@ public class ProgressBar extends Control
      * to the corresponding value between 0 and 1
      */
     private double mapValue(double pValue){
+        if(this.max <= this.min){
+            return 0;
+        }
         if(pValue < this.min){
             return 0;
         }

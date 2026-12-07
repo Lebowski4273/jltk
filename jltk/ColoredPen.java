@@ -31,6 +31,9 @@ public class ColoredPen extends Pen
      * @param pWindow The window for this pen.
      */
     public ColoredPen(Window pWindow){
+        if(pWindow == null){
+            throw new IllegalStateException("jltk: Es gibt noch kein Fenster. Erzeuge zuerst ein Window und danach den Stift.");
+        }
         this.myWindow = pWindow;
         this.g = this.myWindow.g();
     }

@@ -26,7 +26,7 @@ public class Image extends Control
      */
     public Image(double pLeft, double pTop, double pWidth, double pHeight, String pFile)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pFile); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pFile); //default/first window 
  
     }
     
@@ -41,7 +41,7 @@ public class Image extends Control
      */
     public Image(double pLeft, double pTop, double pWidth, String pFile)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, -1, pFile); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, -1, pFile); //default/first window 
  
     }
     

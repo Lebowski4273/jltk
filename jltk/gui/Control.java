@@ -35,7 +35,7 @@ LICENSE.txt file that accompanied this code.
  * left corner of the button has the coordinates (50,75) and the size 100x25. The button is labled 
  * with "Hello World".</br>
  * For each component different eventhandler can be set. For example:
- * <center><code>myButton.onButtonClicked("myMethod")</code><center>
+ * <center><code>myButton.setOnButtonClicked("myMethod")</code><center>
  * Every time the button is clicked, the method <i>myMethod</i> is invoked. <i>myMethod</i> must be 
  * implement in your subclass of App.</p>
  * <p>Please see the documentation of the different classes in package jltk.gui for detailed information.

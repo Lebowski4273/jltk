@@ -584,6 +584,24 @@ public class Window
     }
 
     /**
+     * Returns the window, which is used by the constructors of the gui elements without a window parameter.
+     * If there is an instance of a subclass of App, this is the window of this app. Otherwise it is
+     * the last created window.
+     *
+     * @return The default window
+     * @throws IllegalStateException If there is no window yet.
+     */
+    public static Window getDefaultWindow(){
+        if(App.theApp != null && App.theApp.window != null){
+            return App.theApp.window;
+        }
+        if(Window.topWindow != null){
+            return Window.topWindow;
+        }
+        throw new IllegalStateException("jltk: Es gibt noch kein Fenster. Erzeuge zuerst ein Window oder eine Unterklasse von App.");
+    }
+
+    /**
      * Showing a grid for this windows. You can change the width between two ticks by changing the
      * attribute gridXTicks and gridYTicks.
      *

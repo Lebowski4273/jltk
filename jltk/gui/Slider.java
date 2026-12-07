@@ -48,7 +48,7 @@ public class Slider extends Control
      */
     public Slider(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue);
     }
 
     /**
@@ -65,7 +65,7 @@ public class Slider extends Control
      */
     public Slider(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue, double pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
     }
 
     /**

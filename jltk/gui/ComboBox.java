@@ -44,7 +44,7 @@ public class ComboBox extends Control
      */
     public ComboBox(double pLeft, double pTop, double pWidth, double pHeight)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight); //default/first window 
     }
 
     /**
@@ -212,7 +212,8 @@ public class ComboBox extends Control
      * @return The string representation of the item.
      */
     public String getSelectedItemAsText(){
-        return this.fxComboBox.getSelectionModel().getSelectedItem().toString();
+        Object item = this.fxComboBox.getSelectionModel().getSelectedItem();
+        return item == null ? "" : item.toString();
     }
     
     

@@ -82,6 +82,9 @@ public class Pen
      * @param pWindow The window for this pen.
      */
     public Pen(Window pWindow){
+        if(pWindow == null){
+            throw new IllegalStateException("jltk: Es gibt noch kein Fenster. Erzeuge zuerst ein Window und danach den Stift.");
+        }
         this.myWindow = pWindow;
         this.g = this.myWindow.g();
         this.font = Font.getDefault();

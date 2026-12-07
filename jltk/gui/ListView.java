@@ -45,7 +45,7 @@ public class ListView extends Control
      */
     public ListView(double pLeft, double pTop, double pWidth, double pHeight)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight); //default/first window 
     }
 
     /**

@@ -42,7 +42,7 @@ public class ProgressIndicator extends Control
      */
     public ProgressIndicator(double pLeft, double pTop, double pWidth, double pHeight)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight);
     }
     
 

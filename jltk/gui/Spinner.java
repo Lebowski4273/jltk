@@ -51,7 +51,7 @@ public class Spinner extends Control
      */
     public Spinner(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
     }
 
     /**
@@ -68,7 +68,7 @@ public class Spinner extends Control
      */
     public Spinner(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue, double pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
     }
 
     /**
@@ -126,7 +126,7 @@ public class Spinner extends Control
      */
     public Spinner(double pLeft, double pTop, double pWidth, double pHeight, int pMin, int pMax, int pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
     }
 
     /**
@@ -143,7 +143,7 @@ public class Spinner extends Control
      */
     public Spinner(double pLeft, double pTop, double pWidth, double pHeight, int pMin, int pMax, int pInitialValue, int pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pInitialValue, pStep);
     }
 
     /**
@@ -161,7 +161,7 @@ public class Spinner extends Control
      */
     public Spinner(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, int pMin, int pMax, int pStep)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
     }
 
     /**

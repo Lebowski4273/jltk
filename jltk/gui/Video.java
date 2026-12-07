@@ -47,7 +47,7 @@ public class Video extends Component
      */
     public Video(double pLeft, double pTop, double pWidth, double pHeight, String pVideoPath)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, pHeight, pVideoPath);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pVideoPath);
     }
 
     /**
@@ -61,7 +61,7 @@ public class Video extends Component
      */
     public Video(double pLeft, double pTop, double pWidth, String pVideoPath)
     {
-        this(jltk.App.theApp.window, pLeft, pTop, pWidth, -1, pVideoPath);
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, -1, pVideoPath);
     }
 
      /**
