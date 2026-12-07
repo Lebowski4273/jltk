@@ -31,7 +31,7 @@ package jltk;
  * 
  * 
  * @author Martin Schulte
- * @version 12.06.2022
+ * @version 07.12.2026
  */
 public class App 
 {

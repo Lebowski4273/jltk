@@ -1,7 +1,7 @@
 package jltk.gui;
 /*
 This file is part of jltk (java learning toolkit). 
-Copyright (C) 2022 Martin Schulte
+Copyright (C) 2022-2026 Martin Schulte
 
 This program is free software; you can redistribute it and/or 
 modify it under the terms of the GNU General Public License 
@@ -27,7 +27,7 @@ import javafx.scene.text.*;
  * Abstract class Labled - A class for all components having a label (Button, Checkbox, Label)
 
  * @author M. Schulte
- * @version 13.05.2022
+ * @version 07.12.2026
  */
 public abstract class Labeled extends Control
 {

@@ -3,7 +3,7 @@ package jltk;
 
 /*
 This file is part of jltk (java learning toolkit). 
-Copyright (C) 2022 Martin Schulte
+Copyright (C) 2022-2026 Martin Schulte
 
 This program is free software; you can redistribute it and/or 
 modify it under the terms of the GNU General Public License 
@@ -68,7 +68,7 @@ import java.util.Vector;
  * of the window. The x-axis points to the right, the y-axis points down. 
  * 
  * @author M. Schulte
- * @version 08.04.2022
+ * @version 07.12.2026
  */
 public class Window
 {

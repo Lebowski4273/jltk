@@ -2,7 +2,7 @@ package jltk.gui;
 import jltk.*;
 /*
 This file is part of jltk (java learning toolkit). 
-Copyright (C) 2022 Martin Schulte
+Copyright (C) 2022-2026 Martin Schulte
 
 This program is free software; you can redistribute it and/or 
 modify it under the terms of the GNU General Public License 
@@ -28,7 +28,7 @@ LICENSE.txt file that accompanied this code.
  * events: itemSelected, itemEdited
  * 
  * @author Martin Schulte
- * @version 24.05.2022
+ * @version 07.12.2026
  */
 public class ListView extends Control
 {

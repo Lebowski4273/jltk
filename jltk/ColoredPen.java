@@ -8,7 +8,7 @@ import javafx.scene.text.*;
  * Beschreiben Sie hier die Klasse Coloredpen.
  * 
  * @author M. Schulte 
- * @version 08.06.2022
+ * @version 07.12.2026
  */
 public class ColoredPen extends Pen
 {

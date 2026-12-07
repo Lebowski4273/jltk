@@ -1,7 +1,7 @@
 package jltk.gui;
 /*
 This file is part of jltk (java learning toolkit). 
-Copyright (C) 2022 Martin Schulte
+Copyright (C) 2022-2026 Martin Schulte
 
 This program is free software; you can redistribute it and/or 
 modify it under the terms of the GNU General Public License 
@@ -26,7 +26,7 @@ import jltk.*;
  * The Video class represents a video in the gui. You can use a video from file or web.
  * 
  * @author M. Schulte
- * @version 22.08.2022
+ * @version 07.12.2026
  */
 public class Video extends Component
 {

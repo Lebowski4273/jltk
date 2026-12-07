@@ -5,7 +5,7 @@ import jltk.*;
  * A object of this class is used to show an image.
  * 
  * @author M. Schulte
- * @version 18.8.2022
+ * @version 07.12.2026
  */
 public class Image extends Control
 {
