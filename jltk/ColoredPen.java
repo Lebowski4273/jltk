@@ -32,7 +32,7 @@ public class ColoredPen extends Pen
      */
     public ColoredPen(Window pWindow){
         this.myWindow = pWindow;
-        this.g = myWindow.g();
+        this.g = this.myWindow.g();
     }
 
     /**
@@ -97,6 +97,7 @@ public class ColoredPen extends Pen
             }
             if(this.currentMode == ERASEMODE){
                 this.g.setStroke(this.myWindow.getColor());
+                this.g.setFill(this.myWindow.getColor());
                 this.g.setLineWidth(this.lineWidth+2);
             }
         }
@@ -126,7 +127,7 @@ public class ColoredPen extends Pen
      * @see #disableFill()
      */
     public boolean isFillEnabled(){
-        return fillEnabled;
+        return this.fillEnabled;
     }
 
     /**
@@ -219,7 +220,7 @@ public class ColoredPen extends Pen
                 this.setState();
             }
         }catch(Exception e){
-            System.out.println("setLineColor: "+pColor+" is not a valid color.");
+            System.out.println("setFillColor: "+pColor+" is not a valid color.");
         }
     }
 
@@ -242,7 +243,7 @@ public class ColoredPen extends Pen
     @param pColor the new fill color
      */
     public void setFillColor(Color pColor){
-        this.lineColor = pColor;
+        this.fillColor = pColor;
         this.enableFill();
         this.setState();
     }

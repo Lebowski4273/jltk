@@ -55,6 +55,12 @@ public class Pen
     protected Paint lineColor=Color.BLACK;
     protected double lineWidth = 1;
     protected Font font = Font.getDefault();
+    // Font settings are stored separately, because Font.getName() returns the name of the font face
+    // (e.g. "Arial Bold") and not the family. See setFont(), setFontSize() and setFontStyle().
+    protected String fontFamily = Font.getDefault().getFamily();
+    protected double fontSize = Font.getDefault().getSize();
+    protected boolean fontBold = false;
+    protected boolean fontItalic = false;
 
     protected static final int DRAWINGMODE = 0;
     protected static final int ERASEMODE = 1;
@@ -77,8 +83,8 @@ public class Pen
      */
     public Pen(Window pWindow){
         this.myWindow = pWindow;
-        this.g = myWindow.g();
-        font = Font.getDefault();
+        this.g = this.myWindow.g();
+        this.font = Font.getDefault();
     }
 
     /**
@@ -93,6 +99,7 @@ public class Pen
     private void drawLine(double x1, double y1, double x2, double y2) 
     {
         //GraphicsContext g = myWindow.g();
+        
         if (this.g != null)
         {          
             //this.setState(g);     
@@ -230,28 +237,11 @@ public class Pen
      */
     public void turnTowards(double pX, double pY){
         if(pX != this.x || pY != this.y){
-            if(pX == this.x){
-                if(pY > this.y){
-                    this.rotation = 270;
-                }else{
-                    this.rotation = 90;
-                }
-            }else{
-                if(pY == this.y){
-                    if(pX > this.x){
-                        this.rotation = 0;
-                    }else{
-                        this.rotation = 180;
-                    }
-                }else{
-                    this.rotation = Math.atan((pY - this.y) / (this.x - pX)) * 180 / Math.PI;
-                    if(pX < this.x){
-                        this.rotation = this.rotation + 180;
-                    }
-                    if(this.rotation <0){
-                        this.rotation = this.rotation+360;       
-                    }
-                }
+            // atan2 respects the quadrant. Because the y-axis points down, a positive angle
+            // means clockwise - exactly the direction used by move().
+            this.rotation = Math.toDegrees(Math.atan2(pY - this.y, pX - this.x));
+            if(this.rotation < 0){
+                this.rotation = this.rotation + 360;
             }
         }
     }
@@ -284,6 +274,7 @@ public class Pen
         //GraphicsContext g = myWindow.g();
         if (this.g != null)
         {   
+            //System.out.println(this.myWindow.canvas.getWidth()+"-"+this.myWindow.canvas.getHeight());
             this.setState();       
             this.g.strokeOval(this.x-pRadius,this.y-pRadius,2*pRadius, 2*pRadius);
             //this.myWindow.gridToFront();
@@ -454,8 +445,8 @@ public class Pen
      * @see jltk.util.Misc#printAvailableFontNames()
      */
     public void setFont(String pFontName){
-        this.font = Font.font(pFontName);
-        this.setState();
+        this.fontFamily = pFontName;
+        this.updateFont();
     }
 
     /**
@@ -466,7 +457,7 @@ public class Pen
      * @see jltk.util.Misc#printAvailableFontNames()
      */
     public String getFont(){
-        return this.font.getName();
+        return this.font.getFamily();
     }
 
     /**
@@ -475,8 +466,8 @@ public class Pen
      * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.font = Font.font(this.font.getName(),pSize);
-        this.setState();
+        this.fontSize = pSize;
+        this.updateFont();
     }
 
     /**
@@ -500,20 +491,17 @@ public class Pen
      * @see #write(String)
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
-        if(pBold && pItalic){
-            this.font = Font.font(this.font.getName(),FontWeight.BOLD,FontPosture.ITALIC,this.font.getSize());
-        }else{
-            // only one or none is true
-            if(pBold){
-                this.font = Font.font(this.font.getName(),FontWeight.BOLD,this.font.getSize());
-            }else{
-                if(pItalic){
-                    this.font = Font.font(this.font.getName(),FontPosture.ITALIC,this.font.getSize());
-                }else{ // normal
-                    this.font = Font.font(this.font.getName(),FontWeight.NORMAL,FontPosture.REGULAR,this.font.getSize());
-                }
-            }
-        }
+        this.fontBold = pBold;
+        this.fontItalic = pItalic;
+        this.updateFont();
+    }
+
+    /**
+     * For internal use. Creates the font from family, size and style and passes it
+     * to the underlying GraphicsContext.
+     */
+    protected void updateFont(){
+        this.font = Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);
         this.setState();
     }
 
@@ -527,8 +515,12 @@ public class Pen
         this.isUp = true;
         this.rotation = 0;
         this.currentMode = this.DRAWINGMODE;
+        this.fontFamily = Font.getDefault().getFamily();
+        this.fontSize = Font.getDefault().getSize();
+        this.fontBold = false;
+        this.fontItalic = false;
+        this.font = Font.getDefault();
         this.enableDrawMode();
-        this.font=Font.getDefault();
     }
 
 }
