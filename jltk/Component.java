@@ -114,18 +114,22 @@ public abstract class Component
                 }
                 catch (java.lang.reflect.InvocationTargetException e0)
                 {
-                    System.out.println("Error in method \"" + pMethodname + "\" of an "+this.getClass().getSimpleName()+": " + e0.getTargetException().toString());
-                    e0.printStackTrace();
+                    System.out.println("Error in method \"" + pMethodname + "\" of an "+this.getClass().getSimpleName()+":" + e0.getTargetException().toString());
+                    e0.printStackTrace(System.out);
+                    System.out.flush();
                 }
                 catch (Exception e1)
                 {
                     System.out.println("Error: Method \"" + pMethodname + "\" of an "+this.getClass().getSimpleName()+" not found.");
-                    e1.printStackTrace();
+                    e1.printStackTrace(System.out);
+                    System.out.flush();
                 }
             }
             catch (Exception e4)
             {
                 System.out.println("jltk: " + e4.toString());
+                e4.printStackTrace(System.out);
+                System.out.flush();
             }
         }
         /**else{

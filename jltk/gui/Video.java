@@ -91,16 +91,7 @@ public class Video extends Component
     public Video(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pVideoPath)
     {
         this.myWindow = pWindow;    
-        try{
-            java.net.URI resource = new java.net.URI(pVideoPath);
-            // is it a file
-            if(!"http".equalsIgnoreCase(resource.getScheme()) && !"https".equalsIgnoreCase(resource.getScheme())){
-                pVideoPath = new java.io.File(pVideoPath).toURI().toString();
-            }
-        }catch(Exception e){
-            System.out.println("Video "+pVideoPath+" not found.");
-            e.printStackTrace();
-        }
+        pVideoPath = jltk.util.Misc.toUrl(pVideoPath); // file path or web address
         this.fxMedia = new javafx.scene.media.Media(pVideoPath); 
         this.fxMediaPlayer = new javafx.scene.media.MediaPlayer(this.fxMedia);  
         this.fxMediaView = new javafx.scene.media.MediaView(this.fxMediaPlayer);

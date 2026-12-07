@@ -40,6 +40,12 @@ public abstract class TextComponent extends Control
     protected String onConfirmed = "";
     protected String newLine = System.getProperty("line.separator");
     protected Font font = Font.getDefault();
+    // Font settings are stored separately, because Font.getName() returns the name of the font face
+    // (e.g. "Arial Bold") and not the family.
+    protected String fontFamily = Font.getDefault().getFamily();
+    protected double fontSize = Font.getDefault().getSize();
+    protected boolean fontBold = false;
+    protected boolean fontItalic = false;
 
     protected void init(double pLeft, double pTop, double pWidth, double pHeight, jltk.Window pWindow, javafx.scene.control.TextInputControl pComponent)
     {
@@ -422,8 +428,8 @@ public abstract class TextComponent extends Control
      */
     public void setFont(String pFontName)
     {
-        this.font = Font.font(pFontName);
-        this.fxTextInputControl.setFont(this.font);
+        this.fontFamily = pFontName;
+        this.updateFont();
     }
 
     /**
@@ -434,7 +440,7 @@ public abstract class TextComponent extends Control
      * @see jltk.util.Misc#printAvailableFontNames()
      */
     public String getFont(){
-        return this.font.getName();
+        return this.font.getFamily();
     }
 
     /**
@@ -443,8 +449,8 @@ public abstract class TextComponent extends Control
      * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.font = Font.font(this.font.getName(),pSize);
-        this.fxTextInputControl.setFont(this.font);
+        this.fontSize = pSize;
+        this.updateFont();
     }
 
     /**
@@ -464,21 +470,9 @@ public abstract class TextComponent extends Control
      * 
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
-        if(pBold && pItalic){
-            this.font = Font.font(this.font.getName(),FontWeight.BOLD,FontPosture.ITALIC,this.font.getSize());
-        }else{
-            // only one or none is true
-            if(pBold){
-                this.font = Font.font(this.font.getName(),FontWeight.BOLD,this.font.getSize());
-            }else{
-                if(pItalic){
-                    this.font = Font.font(this.font.getName(),FontPosture.ITALIC,this.font.getSize());
-                }else{ // normal
-                    this.font = Font.font(this.font.getName(),FontWeight.NORMAL,FontPosture.REGULAR,this.font.getSize());
-                }
-            }
-        }
-        this.fxTextInputControl.setFont(this.font);
+        this.fontBold = pBold;
+        this.fontItalic = pItalic;
+        this.updateFont();
     }
     
     /**
@@ -503,5 +497,12 @@ public abstract class TextComponent extends Control
      */
     public void setOnSelectionChanged(String pMethodName){
         this.onSelectionChanged = pMethodName;
+    }
+    /**
+     * For internal use. Creates the font from family, size and style and sets it.
+     */
+    protected void updateFont(){
+        this.font = jltk.util.Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);
+        this.fxTextInputControl.setFont(this.font);
     }
 }

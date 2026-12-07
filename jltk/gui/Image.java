@@ -75,18 +75,9 @@ public class Image extends Control
      */
     public Image(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pFile)
     {
-        try{
-            java.net.URI resource = new java.net.URI(pFile);
-            // is it a file
-            if(!"http".equalsIgnoreCase(resource.getScheme()) && !"https".equalsIgnoreCase(resource.getScheme())){
-                pFile = new java.io.File(pFile).toURI().toString();
-            }
-        }catch(Exception e){
-            System.out.println("Image "+pFile+" not found.");
-            e.printStackTrace();
-        }
+        pFile = jltk.util.Misc.toUrl(pFile); // file path or web address
         this.fxImage = new javafx.scene.image.Image(pFile);
-        
+        this.checkImage(pFile);
         this.fxImageView = new javafx.scene.image.ImageView(this.fxImage);
         this.fxImageView.setCache(true);
         this.fxImageView.setFitWidth(pWidth);
@@ -107,15 +98,18 @@ public class Image extends Control
     
     
     /**
-     * Set a new image and scale it to the width an height of the old image
+     * Sets a new image and scales it to the width and height of the old image
      *
      * @param pFile The filename of the new image.
      */
     public void setImage(String pFile){
-        this.fxImage = new javafx.scene.image.Image(pFile);
+        this.fxImage = new javafx.scene.image.Image(jltk.util.Misc.toUrl(pFile));
+        this.checkImage(pFile);
         this.fxImageView.setImage(this.fxImage);
-        this.fxImageView.setFitWidth(this.getHeight());
         this.fxImageView.setFitWidth(this.getWidth());
+        if(!this.fxImageView.isPreserveRatio()){
+            this.fxImageView.setFitHeight(this.getHeight());
+        }
     }
     
      /**
@@ -124,5 +118,11 @@ public class Image extends Control
      */
     public void setOnImageClicked(String pMethodName){
         this.onImageClicked = pMethodName;
+    }
+    // Prints a message, if the image could not be loaded (e.g. file not found or unknown format).
+    private void checkImage(String pFile){
+        if(this.fxImage.isError()){
+            System.out.println("jltk: Image \"" + pFile + "\" could not be loaded.");
+        }
     }
 }

@@ -1,11 +1,11 @@
 #BlueJ package file
-objectbench.height=102
-objectbench.width=462
-package.divider.horizontal=0.6004369990010573
-package.divider.vertical=0.7858894986264846
-package.editor.height=393
-package.editor.width=649
-package.editor.x=687
+objectbench.height=100
+objectbench.width=461
+package.divider.horizontal=0.6
+package.divider.vertical=0.786
+package.editor.height=386
+package.editor.width=654
+package.editor.x=684
 package.editor.y=380
 package.frame.height=600
 package.frame.width=800

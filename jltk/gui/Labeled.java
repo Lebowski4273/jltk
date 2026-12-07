@@ -34,6 +34,12 @@ public abstract class Labeled extends Control
 
     javafx.scene.control.Labeled fxLabledComponent;
     protected Font font = Font.getDefault();
+    // Font settings are stored separately, because Font.getName() returns the name of the font face
+    // (e.g. "Arial Bold") and not the family.
+    protected String fontFamily = Font.getDefault().getFamily();
+    protected double fontSize = Font.getDefault().getSize();
+    protected boolean fontBold = false;
+    protected boolean fontItalic = false;
 
     protected void init(double pLeft, double pTop, double pWidth, double pHeight, jltk.Window pWindow, javafx.scene.control.Labeled pComponent)
     {
@@ -85,21 +91,9 @@ public abstract class Labeled extends Control
      * 
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
-        if(pBold && pItalic){
-            this.font = Font.font(this.font.getName(),FontWeight.BOLD,FontPosture.ITALIC,this.font.getSize());
-        }else{
-            // only one or none is true
-            if(pBold){
-                this.font = Font.font(this.font.getName(),FontWeight.BOLD,this.font.getSize());
-            }else{
-                if(pItalic){
-                    this.font = Font.font(this.font.getName(),FontPosture.ITALIC,this.font.getSize());
-                }else{ // normal
-                    this.font = Font.font(this.font.getName(),FontWeight.NORMAL,FontPosture.REGULAR,this.font.getSize());
-                }
-            }
-        }
-        this.fxLabledComponent.setFont(this.font);
+        this.fontBold = pBold;
+        this.fontItalic = pItalic;
+        this.updateFont();
     }
 
      /**
@@ -110,8 +104,8 @@ public abstract class Labeled extends Control
      * @param pFont The font family
      */
     public void setFont(String pFontName){
-        this.font = Font.font(pFontName);
-        this.fxLabledComponent.setFont(this.font);
+        this.fontFamily = pFontName;
+        this.updateFont();
     }
 
     /**
@@ -120,7 +114,7 @@ public abstract class Labeled extends Control
      * @return The font family
      */
     public String getFont(){
-        return this.font.getName();
+        return this.font.getFamily();
     }
 
     /**
@@ -129,8 +123,8 @@ public abstract class Labeled extends Control
      * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.font = Font.font(this.font.getName(),pSize);
-        this.fxLabledComponent.setFont(this.font);
+        this.fontSize = pSize;
+        this.updateFont();
     }
 
     /**
@@ -205,4 +199,11 @@ public abstract class Labeled extends Control
 
  
 
+    /**
+     * For internal use. Creates the font from family, size and style and sets it.
+     */
+    protected void updateFont(){
+        this.font = jltk.util.Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);
+        this.fxLabledComponent.setFont(this.font);
+    }
 }
