@@ -351,12 +351,13 @@ public class Window
         // The purpose of this, is something like "buffered drawing". If you have  heavy/complex drawing,
         // every action inside the act method will put to GraphicContext in the background and will just be 
         // make visible and the end of the act method.
-        Window lThis = this; // we need 'this' inside AnimationTimer
         this.timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
-                if(lThis == firstWindow && appInstance != null){
-                    appInstance.act();
+                // Only the window of an app has an appInstance, so act() runs once per frame,
+                // no matter how many windows were created before.
+                if(Window.this.appInstance != null){
+                    Window.this.appInstance.act();
                 }
 
             }
@@ -410,11 +411,13 @@ public class Window
     // close window
     private void closeWindow()
     {
-        jFrame.dispose();
-        if (this.equals(firstWindow)){
-            if(this.timer != null){  // No instance of app used
-                this.timer.stop();
-            }
+        this.jFrame.dispose();
+        if(this.timer != null){
+            this.timer.stop();
+        }
+        // The program ends, if the window of the app is closed. Without an app
+        // the program ends, if the first window is closed.
+        if (this.appInstance != null || (App.theApp == null && this == Window.firstWindow)){
             System.exit(0);
         }
     }
