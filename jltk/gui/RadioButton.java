@@ -67,12 +67,16 @@ public class RadioButton extends Labeled
         this.fxRadioButton = new javafx.scene.control.RadioButton();
         this.init(pLeft, pTop, pWidth, pHeight, pWindow, this.fxRadioButton);
         this.setText(pText);
-         this.fxRadioButton.setOnAction((event) -> {
-            if (this.fxRadioButton.isSelected()) {
+        // The selected property also changes, if another radio button of the group is selected
+        // or select()/deselect() is called. An ActionEvent only occurs when the user clicks.
+        this.fxRadioButton.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue) {
                 this.runMethodByName(this.onSelected);
             } else {
                 this.runMethodByName(this.onDeselected);
             }
+        });
+        this.fxRadioButton.setOnAction((event) -> {
             this.runMethodByName(this.onRadiobuttonClicked);
         });
     }
@@ -88,7 +92,8 @@ public class RadioButton extends Labeled
     
     /**
      * Sets the name of the method, which will be invoked,
-     * if the radio button is selected.      *
+     * if the radio button is deselected. This also happens, if another
+     * radio button of the same group is selected.
      */
     public void setOnDeselected(String pMethodName){
         this.onDeselected = pMethodName;
@@ -129,11 +134,12 @@ public class RadioButton extends Labeled
     }
     
     /**
-     * Toggles the radio button (change the state)
+     * Toggles the radio button (changes the state). A selected radio button
+     * is deselected, a deselected radio button is selected.
      *
      */
     public void toggle(){
-        this.fxRadioButton.fire();
+        this.fxRadioButton.setSelected(!this.fxRadioButton.isSelected());
     }
     
 }

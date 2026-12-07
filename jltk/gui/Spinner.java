@@ -161,7 +161,7 @@ public class Spinner extends Control
      */
     public Spinner(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, int pMin, int pMax, int pStep)
     {
-        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
+        this(pWindow, pLeft, pTop, pWidth, pHeight, pMin, pMax, pMin, pStep);
     }
 
     /**

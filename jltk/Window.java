@@ -341,8 +341,8 @@ public class Window
         this.scene.setOnKeyReleased(new EventHandler<KeyEvent>(){
                 public void handle(KeyEvent keyEvent){
                     String key = Keyboard.keyReleased(keyEvent.getCode());
-                    if(appInstance != null){
-                        appInstance.onKeyPressed(key);
+                    if(Window.this.appInstance != null){
+                        Window.this.appInstance.onKeyReleased(key);
                     }
                 }
             });
