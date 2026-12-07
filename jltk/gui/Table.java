@@ -152,25 +152,16 @@ public class Table extends Control
     }
 
     private void addTableColumn(javafx.scene.control.TableColumn< java.util.ArrayList<String>, String> pColumn, int pIndex, int pCallbackIndex){
-        //Add new column an wait until ready. This is 
-        final java.util.concurrent.CountDownLatch waitForJavaFx = new java.util.concurrent.CountDownLatch(1);
-        javafx.application.Platform.runLater(() -> {
+        // Add the new column and wait until it is ready. FxThread.runAndWait also works,
+        // if this method is called from an event method (JavaFX application thread).
+        jltk.util.FxThread.runAndWait(() -> {
                 pColumn.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().get(pCallbackIndex)));
                 if(pIndex < 0){
                     this.fxTableView.getColumns().add(pColumn);
                 }else{
                     this.fxTableView.getColumns().add(pIndex,pColumn);
                 }
-                waitForJavaFx.countDown();
             });
-        try
-        {
-            waitForJavaFx.await();
-        }
-        catch (InterruptedException ie)
-        {
-            ie.printStackTrace();
-        }
     }
 
     /**
@@ -302,7 +293,8 @@ public class Table extends Control
                 javafx.scene.control.TableColumn<java.util.ArrayList<String>, String> nextColumn =(javafx.scene.control.TableColumn<java.util.ArrayList<String>, String>) this.fxTableView.getColumns().get(i);
                 nextColumn.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().get(index-1)));
             }
-            javafx.application.Platform.runLater(() ->this.fxTableView.getColumns().remove(pIndex));
+            // Wait until the column is removed, so getColumnCount() is correct afterwards.
+            jltk.util.FxThread.runAndWait(() -> this.fxTableView.getColumns().remove(pIndex));
         }
     }
 
@@ -402,7 +394,7 @@ public class Table extends Control
      * @param pTitle The new title.
      */
     public void setColumnTitle(int pIndex, String pTitle){
-        javafx.application.Platform.runLater(() -> 
+        jltk.util.FxThread.run(() -> 
                 this.fxTableView.getColumns().get(pIndex).setText(pTitle)
         );
 
@@ -491,19 +483,7 @@ public class Table extends Control
      */
     public void clearAll(){
         this.clearData();
-        final java.util.concurrent.CountDownLatch waitForJavaFx = new java.util.concurrent.CountDownLatch(1);
-        javafx.application.Platform.runLater(() -> {
-                this.fxTableView.getColumns().clear();
-                waitForJavaFx.countDown();
-            });
-        try
-        {
-            waitForJavaFx.await();
-        }
-        catch (InterruptedException ie)
-        {
-            ie.printStackTrace();
-        }
+        jltk.util.FxThread.runAndWait(() -> this.fxTableView.getColumns().clear());
     }
 
     /**
