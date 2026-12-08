@@ -1,66 +1,176 @@
 package jltk.shape;
 
+/*
+This file is part of jltk (java learning toolkit).
+Copyright (C) 2022-2026 Martin Schulte
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+This file is subject to the Classpath exception as provided in the
+LICENSE.txt file that accompanied this code.
+ */
+
 import jltk.Window;
 
 /**
- * Beschreiben Sie hier die Klasse Rectangle.
- * 
- * @author (Ihr Name) 
- * @version (eine Versionsnummer oder ein Datum) 
+ * An object of the class Rectangle is a filled rectangle on a jltk window. The position (pX|pY) is
+ * the upper left corner. The color is black, if no color or texture is given.
+ * <p>Example:</p>
+ * <pre>
+ * Rectangle car = new Rectangle(10, 100, 60, 30, java.awt.Color.BLUE);
+ * car.turn(45);   // rotates clockwise around its center
+ * </pre>
+ * <p>The behaviour corresponds to the class Rectangle of the library "Shapes and Sprites" (SaS).</p>
+ *
+ * @author M. Schulte
+ * @version 07.12.2026
  */
-public class Rectangle extends Shape
+public class Rectangle extends Shapes
 {
-    protected javafx.scene.shape.Rectangle fxRect;
-    
     /**
-     * Creates a new rectangle width the specified width and height. The specified position describes the left 
-     * upper corner of this rectangle.
+     * Creates a black rectangle on the default window (the window of the app or the last created window).
      *
-     * @param pX The x-coordinate of the left upper corner
-     * @param pY The y-coordinate of the left upper corner
-     * @param pWidth The width of this rectangle
-     * @param pHeight The height of tis rectangle
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
      */
     public Rectangle(double pX, double pY, double pWidth, double pHeight)
     {
-        this(pX,pY,pWidth,pHeight,Window.firstWindow); // if no Window specified, use first window
+        this(Window.getDefaultWindow(), pX, pY, pWidth, pHeight);
     }
-    
-    /**
-     * Creates a new rectangle width the specified width and height. It is placed on the specified window
-     * The specified position describes the left upper corner of this rectangle.
-     *
-     * @param pX The x-coordinate of the left upper corner
-     * @param pY The y-coordinate of the left upper corner
-     * @param pWidth The width of this rectangle
-     * @param pHeight The height of tis rectangle
-     * @param pWindow The windows, the rectangle should place
-     */
-    public Rectangle(double pX, double pY, double pWidth, double pHeight , Window pWindow)
-    {
-        this.fxRect = new javafx.scene.shape.Rectangle(pWidth,pHeight);
-        this.init(pX,pY,pWindow, this.fxRect);
-    }
-    
-    /**
-     * Set the new width for this rectangle
-     *
-     * @param pWidth The new width
-     */
-    public void setWidth(double pWidth){
-        this.fxRect.setWidth(pWidth);
-    }
-    
-     /**
-     * Set the new Height for this rectangle
-     *
-     * @param pWidth The new height
-     */
-    public void setHeight(double pHeight){
-        this.fxRect.setHeight(pHeight);
-    }
-    
-    
 
-    
+    /**
+     * Creates a rectangle with the color pColor (java.awt.Color, like in SaS) on the default window (the window of the app or the last created window).
+     *
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pColor The color, e.g. java.awt.Color.RED
+     */
+    public Rectangle(double pX, double pY, double pWidth, double pHeight, java.awt.Color pColor)
+    {
+        this(Window.getDefaultWindow(), pX, pY, pWidth, pHeight, pColor);
+    }
+
+    /**
+     * Creates a rectangle with the color pColor (javafx.scene.paint.Color) on the default window (the window of the app or the last created window).
+     *
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pColor The color, e.g. javafx.scene.paint.Color.RED
+     */
+    public Rectangle(double pX, double pY, double pWidth, double pHeight, javafx.scene.paint.Color pColor)
+    {
+        this(Window.getDefaultWindow(), pX, pY, pWidth, pHeight, pColor);
+    }
+
+    /**
+     * Creates a rectangle filled with the image of the file pTexture (texture) on the default window (the window of the app or the last created window). If the file cannot be loaded, the rectangle is blue.
+     *
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pTexture The file name of the texture image
+     */
+    public Rectangle(double pX, double pY, double pWidth, double pHeight, String pTexture)
+    {
+        this(Window.getDefaultWindow(), pX, pY, pWidth, pHeight, pTexture);
+    }
+
+    /**
+     * Creates a black rectangle on the window pWindow.
+     *
+     * @param pWindow The window for this rectangle
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     */
+    public Rectangle(Window pWindow, double pX, double pY, double pWidth, double pHeight)
+    {
+        super(pWindow, java.awt.Color.BLACK);
+        this.baseShape = new java.awt.geom.Rectangle2D.Double(pX, pY, pWidth, pHeight);
+        this.finishInit(toFxPath(this.baseShape));
+    }
+
+    /**
+     * Creates a rectangle with the color pColor (java.awt.Color, like in SaS) on the window pWindow.
+     *
+     * @param pWindow The window for this rectangle
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pColor The color, e.g. java.awt.Color.RED
+     */
+    public Rectangle(Window pWindow, double pX, double pY, double pWidth, double pHeight, java.awt.Color pColor)
+    {
+        super(pWindow, pColor);
+        this.baseShape = new java.awt.geom.Rectangle2D.Double(pX, pY, pWidth, pHeight);
+        this.finishInit(toFxPath(this.baseShape));
+    }
+
+    /**
+     * Creates a rectangle with the color pColor (javafx.scene.paint.Color) on the window pWindow.
+     *
+     * @param pWindow The window for this rectangle
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pColor The color, e.g. javafx.scene.paint.Color.RED
+     */
+    public Rectangle(Window pWindow, double pX, double pY, double pWidth, double pHeight, javafx.scene.paint.Color pColor)
+    {
+        super(pWindow, toAwtColor(pColor));
+        this.baseShape = new java.awt.geom.Rectangle2D.Double(pX, pY, pWidth, pHeight);
+        this.finishInit(toFxPath(this.baseShape));
+    }
+
+    /**
+     * Creates a rectangle filled with the image of the file pTexture (texture) on the window pWindow. If the file cannot be loaded, the rectangle is blue.
+     *
+     * @param pWindow The window for this rectangle
+     * @param pX The x-coordinate of the upper left corner
+     * @param pY The y-coordinate of the upper left corner
+     * @param pWidth The width
+     * @param pHeight The height
+     * @param pTexture The file name of the texture image
+     */
+    public Rectangle(Window pWindow, double pX, double pY, double pWidth, double pHeight, String pTexture)
+    {
+        super(pWindow, null);
+        this.initTexture(pTexture);
+        this.baseShape = new java.awt.geom.Rectangle2D.Double(pX, pY, pWidth, pHeight);
+        this.finishInit(toFxPath(this.baseShape));
+    }
+
+    /**
+     * Returns a copy of this rectangle. The copy is shown at the same position and can be changed independently.
+     *
+     * @return The copy
+     */
+    public Rectangle clone()
+    {
+        Rectangle copy = new Rectangle(this.window, this.baseShape.getBounds2D().getX(), this.baseShape.getBounds2D().getY(), this.baseShape.getBounds2D().getWidth(), this.baseShape.getBounds2D().getHeight());
+        this.copyStateTo(copy);
+        return copy;
+    }
 }

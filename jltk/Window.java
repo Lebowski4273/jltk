@@ -404,6 +404,20 @@ public class Window
 
     }
 
+    /**
+     * Removes a component from the window. This method is mostly for internal use (e.g. by the
+     * shapes of the package jltk.shape). If the component is not on the window, nothing happens.
+     *
+     * @param pComponent The object, which should be removed from the window.
+     */
+    public void removeComponent(Node pComponent){
+        Platform.runLater(
+            () -> {
+                this.rootPane.getChildren().remove(pComponent);
+            }
+        );
+    }
+
     //////////////////////////////////
     //// called from Eventhandler ////
     //////////////////////////////////
