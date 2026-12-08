@@ -42,7 +42,7 @@ import jltk.util.*;
  * <p>You also can use a colored pen with some more options, see class ColoredPen for more details.</p>
  * 
  * @author Martin Schulte 
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class Pen
 {
@@ -101,23 +101,25 @@ public class Pen
      */
     private void drawLine(double x1, double y1, double x2, double y2) 
     {
-        //GraphicsContext g = myWindow.g();
-        
         if (this.g != null)
-        {          
-            //this.setState(g);     
-            g.strokeLine(x1,y1,x2,y2);
+        {
+            // All pens of a window share the same GraphicsContext, so the state of this pen
+            // has to be set before every drawing.
+            this.setState();
+            this.g.strokeLine(x1, y1, x2, y2);
             this.x = x2;
             this.y = y2;
-            //this.myWindow.gridToFront();
         }
     }
 
     /**
-     * For internal use. Sets all properties for the underlying GraphicsContext.
+     * For internal use. Sets all properties of this pen (font, colors, line width) for the
+     * underlying GraphicsContext. All pens of a window share one GraphicsContext, so this method
+     * has to be called before every drawing. Subclasses can override it (see ColoredPen).
+     * In erase mode stroke and fill get the background color of the window.
      *
      */
-    private void setState(){
+    protected void setState(){
         if(this.g != null){
             this.g.setFont(this.font);
             if(this.currentMode == DRAWINGMODE){
@@ -127,10 +129,10 @@ public class Pen
             }
             if(this.currentMode == ERASEMODE){
                 this.g.setStroke(this.myWindow.getColor());
+                this.g.setFill(this.myWindow.getColor());
                 this.g.setLineWidth(this.lineWidth+2);
             }
         }
-
     }
 
     /**
@@ -294,11 +296,22 @@ public class Pen
     public void write(String pText){
         if (this.g != null)
         {          
-            this.setState();       
+            this.setState();
             Text text = new Text(pText);
             text.setFont(this.font);
-                //https://stackoverflow.com/questions/13015698/how-to-calculate-the-pixel-width-of-a-string-in-javafx
-            this.g.fillText(pText, this.x, this.y);
+            //https://stackoverflow.com/questions/13015698/how-to-calculate-the-pixel-width-of-a-string-in-javafx
+            if(this.currentMode == ERASEMODE){
+                // Overpaint the text with the background color. The additional outline also covers
+                // the antialiased edges of the letters, otherwise light borders would remain.
+                this.g.setFill(this.myWindow.getColor());
+                this.g.fillText(pText, this.x, this.y);
+                this.g.setLineWidth(1);
+                this.g.strokeText(pText, this.x, this.y);
+            }else{
+                // The text has the line color (a ColoredPen sets the fill color in setState).
+                this.g.setFill(this.lineColor);
+                this.g.fillText(pText, this.x, this.y);
+            }
             this.x = this.x+text.getLayoutBounds().getWidth();
         }
     }
@@ -387,11 +400,14 @@ public class Pen
     }
 
     /**
-     * Puts the pen into erase  mode. In this mode, the pen erase everything while moving (if pen is down).
+     * Puts the pen into erase mode. In this mode, the pen erases everything while moving (if the pen
+     * is down). Circles, rectangles and texts are erased, too. Erasing means overpainting with the
+     * current background color of the window: if the background color is changed later, the erased
+     * areas become visible.
      * 
      * @see #down()
      * @see #up()
-     * @see #enableDrawing()
+     * @see #enableDrawMode()
      */
     public void enableEraseMode() 
     {

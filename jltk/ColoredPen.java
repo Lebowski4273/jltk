@@ -1,14 +1,37 @@
 package jltk;
 
+/*
+This file is part of jltk (java learning toolkit).
+Copyright (C) 2022-2026 Martin Schulte
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+This file is subject to the Classpath exception as provided in the
+LICENSE.txt file that accompanied this code.
+ */
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.*;
 import javafx.scene.text.*;
 
 /**
- * Beschreiben Sie hier die Klasse Coloredpen.
+ * A ColoredPen is a pen (see Pen), which can also fill circles and rectangles with a fill color
+ * (see enableFill(), setFillColor(...)) and use a transparent fill color (see setTransparency(double)).
  * 
  * @author M. Schulte 
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class ColoredPen extends Pen
 {
@@ -90,21 +113,13 @@ public class ColoredPen extends Pen
      * For internal use. Sets all properties for the underlying GraphicsContext
      *
      */
-    private void setState(){
-        if(this.g != null){
-            if(this.currentMode == DRAWINGMODE){
-                this.g.setStroke(this.lineColor);
-                this.g.setFill(this.fillColor);
-                this.g.setLineWidth(this.lineWidth);
-                this.g.setFont(this.font);
-            }
-            if(this.currentMode == ERASEMODE){
-                this.g.setStroke(this.myWindow.getColor());
-                this.g.setFill(this.myWindow.getColor());
-                this.g.setLineWidth(this.lineWidth+2);
-            }
+    protected void setState(){
+        // Pen sets font, line color, line width and the erase mode. A colored pen additionally
+        // fills with the fill color.
+        super.setState();
+        if(this.g != null && this.currentMode == DRAWINGMODE){
+            this.g.setFill(this.fillColor);
         }
-
     }
 
     /**
