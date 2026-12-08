@@ -28,7 +28,7 @@ import jltk.*;
  * events: cellselected, cellEdited, contentChanged
  * 
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class Table extends Control
 {
@@ -454,6 +454,35 @@ public class Table extends Control
      */
     public void setItems(Object[][] pContent){
         this.setItems(pContent, new String[0]);
+    }
+
+    /**
+     * Shows the result of a database query (see jltk.db.DatabaseConnector) in this table. The column
+     * titles are the column names of the query, the rows are the rows of the result. SQL NULL values
+     * are shown as empty cells. If pResult is null (e.g. after an SQL error), the table is cleared.
+     * <p>Example:</p>
+     * <pre>
+     * db.executeStatement("SELECT name, vorname FROM schueler");
+     * table.setItems(db.getCurrentQueryResult());
+     * </pre>
+     *
+     * @param pResult The result of a database query
+     */
+    public void setItems(jltk.db.QueryResult pResult){
+        if(pResult == null){
+            this.clearAll();
+            return;
+        }
+        String[][] data = pResult.getData();
+        String[][] content = new String[pResult.getRowCount()][pResult.getColumnCount()];
+        for(int row = 0; row < content.length; row++){
+            for(int column = 0; column < content[row].length; column++){
+                String value = (data[row] != null && column < data[row].length) ? data[row][column] : null;
+                content[row][column] = (value == null) ? "" : value;
+            }
+        }
+        String[] titles = pResult.getColumnNames() != null ? pResult.getColumnNames() : new String[0];
+        this.setItems(content, titles);
     }
 
     /**
