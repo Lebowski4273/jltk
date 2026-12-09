@@ -22,43 +22,41 @@ LICENSE.txt file that accompanied this code.
  */
 import jltk.*;
 /**
- * A horizontal or vertical separator line.
+ * A horizontal or vertical separator line. If the width is greater than the height, the line
+ * is horizontal, otherwise vertical. The line is drawn in the middle of the given area.
  * 
  * events: <i>none</i>
  * 
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class Separator extends Control
 {
     protected javafx.scene.control.Separator fxSeparator;
 
-    
     /**
-     * Create a new separator line.
+     * Creates a separator line on the default window (see Window.getDefaultWindow()).
      *
      * @param pLeft The horizontal coordinate
      * @param pTop The vertical coordinate
-     * @param pWidth The width of the text field
-     * @param pHeight The height of the text field
+     * @param pWidth The width of the separator
+     * @param pHeight The height of the separator
      */
     public Separator(double pLeft, double pTop, double pWidth, double pHeight)
     {
-        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight, ""); //default/first window 
+        this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight);
     }
 
-
     /**
-     * Creates an text field on the specified postion.
+     * Creates a separator line on the specified window.
      *
+     * @param pWindow The window, the separator should be placed
      * @param pLeft The horizontal coordinate
      * @param pTop The vertical coordinate
-     * @param pWidth The width of the text field
-     * @param pHeight The height of the text field
-     * @param pWindow The window, the text field should be placed
-     * @param pText The label of the text field
+     * @param pWidth The width of the separator
+     * @param pHeight The height of the separator
      */
-    public Separator(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
+    public Separator(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight)
     {
         if(pWidth > pHeight){
             this.fxSeparator = new javafx.scene.control.Separator(javafx.geometry.Orientation.HORIZONTAL);
@@ -67,10 +65,21 @@ public class Separator extends Control
         }
         this.init(pLeft, pTop, pWidth, pHeight, pWindow, this.fxSeparator);
     }
-    
 
-    
-
-
+    /**
+     * Creates a separator line on the specified window. The text is not used.
+     *
+     * @param pWindow The window, the separator should be placed
+     * @param pLeft The horizontal coordinate
+     * @param pTop The vertical coordinate
+     * @param pWidth The width of the separator
+     * @param pHeight The height of the separator
+     * @param pText Not used
+     * @deprecated Use Separator(Window, double, double, double, double) instead.
+     */
+    @Deprecated
+    public Separator(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
+    {
+        this(pWindow, pLeft, pTop, pWidth, pHeight);
+    }
 }
-

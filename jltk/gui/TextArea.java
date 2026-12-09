@@ -22,12 +22,12 @@ This file is subject to the Classpath exception as provided in the
 LICENSE.txt file that accompanied this code.
  */
 /**
- * A text area  can contain multi-line text
- * 
- * events: confirmed, selectionChanged, contentChanged
- * 
+ * A text area for text with several lines.
+ * <p>Events (see the set-methods): content changed (setOnContentChanged), selection changed
+ * (setOnSelectionChanged), enter pressed (setOnConfirmed).</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class TextArea extends TextComponent
 {
@@ -35,13 +35,12 @@ public class TextArea extends TextComponent
 
     
     /**
-     * Creates a empty text area on the specified postion.
+     * Creates an empty text area on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the label
-     * @param pHeight The height of the label
-     * @param pText The text of the label
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the text area
+     * @param pHeight The height of the text area
      */
     public TextArea(double pLeft, double pTop, double pWidth, double pHeight)
     {
@@ -49,13 +48,13 @@ public class TextArea extends TextComponent
     }
     
     /**
-     * Creates a text area on the specified postion.
+     * Creates a text area with the specified text on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the label
-     * @param pHeight The height of the label
-     * @param pText The text of the label
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the text area
+     * @param pHeight The height of the text area
+     * @param pText The text at the beginning
      */
     public TextArea(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -63,14 +62,14 @@ public class TextArea extends TextComponent
     }
 
     /**
-     * Creates a text area on the specified position and window.
+     * Creates a text area with the specified text on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the label
-     * @param pHeight The height of the label
-     * @param pWindow The window, the label should be placed
-     * @param pText The label of the label
+     * @param pWindow The window, on which the text area is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the text area
+     * @param pHeight The height of the text area
+     * @param pText The text at the beginning
      */
     public TextArea(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -82,66 +81,63 @@ public class TextArea extends TextComponent
     
     
      /**
-     * The string representation (.toString()) of the given array elements  will be append
-     * line by line to the textarea
+     * Replaces the content by the elements of the array, each element in a new line
+     * (text representation pObject[i].toString()).
      *
-     * @param pText The new text for the text component.
+     * @param pObject The array
      */
     public void setContent(Object[] pObject){
-        this.clear();
-        this.append(pObject);
-        
+        jltk.util.FxThread.run(() -> {
+            this.clear();
+            this.append(pObject);
+            });
     }
     
     /**
-     * The string representation (.toString()) of the given array elements will be set as new content
-     * of the textarea. Each element in a new line.
+     * Appends the elements of the array to the content, each element in a new line
+     * (text representation pObject[i].toString()).
      *
-     * @param pObject a one dimensional array
+     * @param pObject The array
      */
     public void append(Object[] pObject){
-        for(Object obj : pObject){
-            this.append(obj.toString()+this.newLine);
-        }
-        
+        jltk.util.FxThread.run(() -> {
+            for(Object obj : pObject){
+                this.append(obj.toString()+this.newLine);
+            }
+            });
     }
     
     /**
-     * Returns the content of the text area as String array. Each line of the 
-     * text area becomes an element in the array.
+     * Returns the content as string array: each line of the text area becomes an element of the array.
      *
-     * @return The content as String array.
+     * @return The lines of the text area
      */
     public String[] getContentAsStringArray(){
-        // The regular expression \\R matches every kind of line break (\n, \r\n, \r).
-        return this.getContentAsString().split("\\R", -1);
-        
+        return jltk.util.FxThread.get(() -> this.getContentAsString().split("\\R", -1));
     }
     
     /**
-     * Appends a new line to the text area.
-     *
+     * Appends a line break to the content.
      */
     public void newLine(){
-        this.append(this.newLine);
+        jltk.util.FxThread.run(() -> this.append(this.newLine));
     }
     
     
     /**
-     * Enable automatic line break, so that the content will fit into the width of the text area.
-     *
+     * Enables automatic line breaks, so that long lines fit into the width of the text area.
      */
     public void enableLineBreak(){
-        this.fxTextArea.setWrapText(true);
+        jltk.util.FxThread.run(() -> this.fxTextArea.setWrapText(true));
     }
     
     /**
-     * Disable automatic line break
+     * Disables automatic line breaks (default).
      *
-     * see: #enableLineBreak()
+     * @see #enableLineBreak()
      */
     public void disableLineBreak(){
-        this.fxTextArea.setWrapText(false);
+        jltk.util.FxThread.run(() -> this.fxTextArea.setWrapText(false));
     }
 
 }

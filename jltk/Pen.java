@@ -25,24 +25,21 @@ import javafx.scene.paint.*;
 import javafx.scene.text.*;
 import jltk.util.*;
 /**
- * A pen belongs to a window object. Because of this, you first have to create a window. <br/>
- * A pen has a exact defined position on the window, which is defined by an x- and y-coordinate. The origin of 
- * the coordinate system is the upper left corner of the window. The x-axis points to the right, the y-axis 
- * points down. The default position is the upper left corner. The unit is pixels. <br/>
- * A pen also has a direction. 0° means east. The pen can be turn clockwise.<br/>
- * The pen can be lift up or lowered down. Is the pen down and moving across the window the pen draws a line
- * between each location. The line depends on its mode (see below).<br/>
- * If the pen is lift up, no line is drawn.
- * <p>
+ * A pen draws on a window. So you first have to create a window (or an object of a subclass of App).
+ * <p>A pen has a position on the window, given by an x- and a y-coordinate in pixels. The origin of the
+ * coordinate system is the upper left corner of the window, the x-axis points to the right, the y-axis
+ * points down. At the beginning the pen is in the upper left corner.</p>
+ * <p>A pen also has a direction (rotation): 0&deg; means to the right (east), the angle increases clockwise.</p>
+ * <p>The pen can be lowered (down()) or lifted (up()). If the pen is down and moves across the window,
+ * it draws a line. If it is up, no line is drawn. A pen has two modes:</p>
  * <ul>
- *   <li><b>DrawMode:</b> The pen draws a black line.</li>
- *   <li><b>EraseMode:</b> The pen draws a line in the background color. So the pen can "erase" its former drawing.</li>
+ *   <li><b>Draw mode:</b> The pen draws a black line.</li>
+ *   <li><b>Erase mode:</b> The pen draws a line in the background color. So the pen can "erase" its former drawings.</li>
  * </ul>
- * </p>
- * <p>You also can use a colored pen with some more options, see class ColoredPen for more details.</p>
- * 
- * @author Martin Schulte 
- * @version 08.12.2026
+ * <p>A colored pen with more options (colors, filling) is the class ColoredPen.</p>
+ *
+ * @author Martin Schulte
+ * @version 09.12.2026
  */
 public class Pen
 {
@@ -68,8 +65,8 @@ public class Pen
     GraphicsContext g;
 
     /**
-     * Creates a new pen on the last created. Because of this, you first have to create
-     * a window and the a pen.
+     * Creates a new pen on the default window (see Window.getDefaultWindow()). So you first have
+     * to create a window and then the pen.
      */
     public Pen()
     {
@@ -79,7 +76,7 @@ public class Pen
     /**
      * Creates a new pen on the specified window.
      *
-     * @param pWindow The window for this pen.
+     * @param pWindow The window for this pen
      */
     public Pen(Window pWindow){
         if(pWindow == null){
@@ -91,54 +88,88 @@ public class Pen
     }
 
     /**
-     * Draws a line from the point (x1/y1) to the point (x2/y2). The line is also drawn, 
-     * when then pen is up.
-     *
-     * @param x1 The x-coordinate of the start point
-     * @param y1 The y-coordinate of the start point
-     * @param x2 The x-coordinate of the stop point
-     * @param y2 The y-coordinate of the stop point
+     * Draws a line from the point (x1|y1) to the point (x2|y2). The line is also drawn when the
+     * pen is up. (For internal use)
      */
     private void drawLine(double x1, double y1, double x2, double y2) 
     {
         if (this.g != null)
         {
             // All pens of a window share the same GraphicsContext, so the state of this pen
-            // has to be set before every drawing.
-            this.setState();
-            this.g.strokeLine(x1, y1, x2, y2);
+            // is set together with the drawing on the JavaFX thread.
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            FxThread.run(() -> {
+                    state.run();
+                    gc.strokeLine(x1, y1, x2, y2);
+                });
             this.x = x2;
             this.y = y2;
         }
     }
 
     /**
-     * For internal use. Sets all properties of this pen (font, colors, line width) for the
-     * underlying GraphicsContext. All pens of a window share one GraphicsContext, so this method
-     * has to be called before every drawing. Subclasses can override it (see ColoredPen).
-     * In erase mode stroke and fill get the background color of the window.
-     *
+     * Sets all properties of this pen (font, colors, line width) for the GraphicsContext of the window.
+     * All pens of a window share one GraphicsContext, so this method has to be called before every
+     * drawing. Subclasses can override it (see ColoredPen). In erase mode stroke and fill get the
+     * background color of the window. (For internal use)
      */
     protected void setState(){
         if(this.g != null){
-            this.g.setFont(this.font);
-            if(this.currentMode == DRAWINGMODE){
-                this.g.setStroke(this.lineColor);
-                this.g.setFill(this.lineColor); //else BOLD is not working
-                this.g.setLineWidth(this.lineWidth);
-            }
-            if(this.currentMode == ERASEMODE){
-                this.g.setStroke(this.myWindow.getColor());
-                this.g.setFill(this.myWindow.getColor());
-                this.g.setLineWidth(this.lineWidth+2);
-            }
+            FxThread.run(this.stateSnapshot());
         }
     }
 
     /**
-     * Delays the execution by the specified amount of milliseconds.
+     * Returns an action that sets the current properties of this pen (font, colors, line width,
+     * erase mode) for the GraphicsContext. The values are copied now, so later changes of the pen do
+     * not influence drawings that are still waiting for the JavaFX thread. In erase mode stroke and
+     * fill get the background color of the window. Subclasses can override it (see ColoredPen).
+     * (For internal use)
      *
-     * @param pMilliseconds The duration of delay in milliseconds
+     * @return The action that sets the state
+     */
+    protected Runnable stateSnapshot(){
+        final GraphicsContext gc = this.g;
+        final Font stateFont = this.font;
+        final boolean erase = (this.currentMode == ERASEMODE);
+        final Paint stateColor = erase ? this.myWindow.getColor() : this.lineColor;
+        final double stateWidth = erase ? this.lineWidth + 2 : this.lineWidth;
+        return () -> {
+            gc.setFont(stateFont);
+            gc.setStroke(stateColor);
+            gc.setFill(stateColor); //else BOLD is not working
+            gc.setLineWidth(stateWidth);
+        };
+    }
+
+    /**
+     * Sets the width of the lines drawn by this pen. The default width is 1.
+     *
+     * @param pWidth The new line width (greater than 0)
+     */
+    public void setLineWidth(double pWidth){
+        if(pWidth > 0){
+            this.lineWidth = pWidth;
+            this.setState();
+        }else{
+            System.out.println("jltk: Die Linienbreite muss größer als 0 sein.");
+        }
+    }
+
+    /**
+     * Returns the width of the lines drawn by this pen.
+     *
+     * @return The line width
+     */
+    public double getLineWidth(){
+        return this.lineWidth;
+    }
+
+    /**
+     * Pauses the program for the specified number of milliseconds.
+     *
+     * @param pMilliseconds The duration of the pause in milliseconds
      */
     public void delay(int pMilliseconds){
         try {
@@ -150,10 +181,10 @@ public class Pen
     
     
     /**
-     * Return the width of the giving text using the font settings of this pen
+     * Returns the width of the text in the current font of this pen.
      *
-     * @param pText The text of which to calculate the width
-     * @return the width of the text
+     * @param pText The text
+     * @return The width of the text in pixels
      */
     public double textWidth(String pText){
         Text text = new Text(pText);
@@ -162,10 +193,10 @@ public class Pen
     }
     
     /**
-     * Return the height of the giving text using the font settings of this pen
+     * Returns the height of the text in the current font of this pen.
      *
-     * @param pText The text of which to calculate the height
-     * @return the height of the text
+     * @param pText The text
+     * @return The height of the text in pixels
      */
     public double textHeight(String pText){
         Text text = new Text(pText);
@@ -174,10 +205,10 @@ public class Pen
     }
 
     /**
-     * Moves this pen to the position (x1/y1). If the pen is down, a line is drawn.
+     * Moves this pen to the point (pX|pY). If the pen is down, a line is drawn.
      *
-     * @param pX The x-coordinate
-     * @param pY The y-coordinate
+     * @param pX The new x-coordinate
+     * @param pY The new y-coordinate
      */
     public void setPosition(double pX, double pY){
         this.setState();
@@ -190,9 +221,10 @@ public class Pen
     }
 
     /**
-     * Moves this pen by the specified distance. If the pen is down, a line is drawn.
+     * Moves this pen in its direction by the specified distance. If the pen is down, a line is drawn.
+     * A negative distance moves the pen backwards.
      *
-     * @param pDistance The distance in pixel.
+     * @param pDistance The distance in pixels
      */
     public void move(double pDistance){
         this.setState();
@@ -208,10 +240,9 @@ public class Pen
     }
 
     /**
-     * Set the rotation of this pen. Rotation is expressed as a degree value. Zero degrees is to the east 
-     * (right-hand side of the window), and the angle increases clockwise.
+     * Sets the direction of this pen. 0 degrees means to the right (east), the angle increases clockwise.
      *
-     * @param pRotation The angle in degrees
+     * @param pAngle The angle in degrees
      * @see #turn(double)
      */
     public void setRotation(double pAngle){
@@ -222,9 +253,9 @@ public class Pen
     }
 
     /**
-     * Turn this pen by the specified amount (in degrees).
+     * Turns this pen by the specified angle.
      *
-     * @param pAmount The angle in degrees; positive values turn clockwise
+     * @param pAngle The angle in degrees; positive values turn clockwise
      */
     public void turn(double pAngle){
         this.rotation = this.rotation + pAngle%360;
@@ -235,10 +266,10 @@ public class Pen
     }
 
     /**
-     * Turn this pen to face towards the specified location.
+     * Turns this pen, so that it faces the point (pX|pY).
      *
-     * @param pX The x-coordinate
-     * @param pY The y-coordinate
+     * @param pX The x-coordinate of the point
+     * @param pY The y-coordinate of the point
      */
     public void turnTowards(double pX, double pY){
         if(pX != this.x || pY != this.y){
@@ -252,143 +283,145 @@ public class Pen
     }
 
     /**
-     * The pen draws a rectangle with the specified width and height. The position of the pen is the upper left
-     * corner. The rectangle is also drawn when then pen is up.
+     * Draws a rectangle with the specified width and height. The position of the pen is the upper left
+     * corner. The rectangle is also drawn when the pen is up. The position of the pen does not change.
      *
      * @param pWidth The width of the rectangle
      * @param pHeight The height of the rectangle
      */
     public void drawRect(double pWidth, double pHeight){
-        //GraphicsContext g = myWindow.g();
         if (this.g != null)
-        {          
-            this.setState();       
-            this.g.strokeRect(this.x,this.y,pWidth,pHeight);
-            //this.myWindow.gridToFront();
+        {
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            double left = this.x, top = this.y;
+            FxThread.run(() -> {
+                    state.run();
+                    gc.strokeRect(left, top, pWidth, pHeight);
+                });
         }
-
     }
 
     /**
-     * The pen draws a circle with the specified radius. The position of the pen is the center of 
-     * the circle. The circle is also drawn when then pen is up.
+     * Draws a circle with the specified radius. The position of the pen is the center of the circle.
+     * The circle is also drawn when the pen is up. The position of the pen does not change.
      *
      * @param pRadius The radius of the circle
      */
     public void drawCircle(double pRadius){
-        //GraphicsContext g = myWindow.g();
         if (this.g != null)
-        {   
-            //System.out.println(this.myWindow.canvas.getWidth()+"-"+this.myWindow.canvas.getHeight());
-            this.setState();       
-            this.g.strokeOval(this.x-pRadius,this.y-pRadius,2*pRadius, 2*pRadius);
-            //this.myWindow.gridToFront();
+        {
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            double centerX = this.x, centerY = this.y;
+            FxThread.run(() -> {
+                    state.run();
+                    gc.strokeOval(centerX - pRadius, centerY - pRadius, 2 * pRadius, 2 * pRadius);
+                });
         }
-
     }
 
     /**
-     * The pen writes the specified text. The lower left corner of the text is the current pen position. After
-     * writing the pen position is the lower right corner of the text.
+     * Writes the specified text. The current position of the pen is the lower left corner of the text.
+     * Afterwards the pen is at the lower right corner of the text, so the next text follows directly.
      *
      * @param pText The text
      */
     public void write(String pText){
         if (this.g != null)
-        {          
-            this.setState();
+        {
             Text text = new Text(pText);
             text.setFont(this.font);
             //https://stackoverflow.com/questions/13015698/how-to-calculate-the-pixel-width-of-a-string-in-javafx
-            if(this.currentMode == ERASEMODE){
-                // Overpaint the text with the background color. The additional outline also covers
-                // the antialiased edges of the letters, otherwise light borders would remain.
-                this.g.setFill(this.myWindow.getColor());
-                this.g.fillText(pText, this.x, this.y);
-                this.g.setLineWidth(1);
-                this.g.strokeText(pText, this.x, this.y);
-            }else{
-                // The text has the line color (a ColoredPen sets the fill color in setState).
-                this.g.setFill(this.lineColor);
-                this.g.fillText(pText, this.x, this.y);
-            }
-            this.x = this.x+text.getLayoutBounds().getWidth();
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            double left = this.x, baseline = this.y;
+            boolean erase = (this.currentMode == ERASEMODE);
+            Paint textColor = erase ? this.myWindow.getColor() : this.lineColor;
+            FxThread.run(() -> {
+                    state.run();
+                    // The text has the line color (a ColoredPen sets the fill color in its state).
+                    gc.setFill(textColor);
+                    gc.fillText(pText, left, baseline);
+                    if(erase){
+                        // The additional outline also covers the antialiased edges of the letters,
+                        // otherwise light borders would remain.
+                        gc.setLineWidth(1);
+                        gc.strokeText(pText, left, baseline);
+                    }
+                });
+            this.x = this.x + text.getLayoutBounds().getWidth();
         }
     }
 
     /**
-     * The pen writes the specified double value. The lower left corner of the double value is the current pen position. After
-     * writing the pen position is the lower right corner of the double value.
+     * Writes the specified number (see write(String)).
      *
-     * @param pText The double value
-     */ 
+     * @param pNumber The number
+     */
     public void write(double pNumber){
         this.write(""+pNumber);
     }
 
     /**
-     * The pen writes the specified integer. The lower left corner of the integer is the current pen position. After
-     * writing the pen position is the lower right corner of the integer.
+     * Writes the specified number (see write(String)).
      *
-     * @param pText The integer
-     */ 
+     * @param pNumber The number
+     */
     public void write(int pNumber){
         this.write(""+pNumber);
     }
 
     /**
-     * The pen writes the specified long integer. The lower left corner of the long integer is the current pen position. After
-     * writing the pen position is the lower right corner of the long integer.
+     * Writes the specified number (see write(String)).
      *
-     * @param pText The long integer
-     */ 
+     * @param pNumber The number
+     */
     public void write(long pNumber){
         this.write(""+pNumber);
     }
 
     /**
-     * The pen writes the specified float value. The lower left corner of the float value is the current pen position. After
-     * writing the pen position is the lower right corner of the float value.
+     * Writes the specified number (see write(String)).
      *
-     * @param pText The float value
-     */ 
+     * @param pNumber The number
+     */
     public void write(float pNumber){
         this.write(""+pNumber);
     }
 
     /**
-     * The pen writes the specified character. The lower left corner of the character is the current pen position. After
-     * writing the pen position is the lower right corner of the character.
+     * Writes the specified character (see write(String)).
      *
-     * @param pText The float value
-     */ 
+     * @param pCharacter The character
+     */
     public void write(char pCharacter){
         this.write(""+pCharacter);
     }
 
     /**
-     * Lifts the pen up. Moving the pen now has no visible effect, no line will be drawn.
+     * Lifts the pen up. Now the pen does not draw while moving.
      *
      * @see #move(double)
-     * @see #setPostion(double, double)
+     * @see #setPosition(double, double)
      */
     public void up(){
         this.isUp = true;
     }
 
     /**
-     * Lowers the pen down ("puts it on the paper"). Now, the pen draws a line while moving.
+     * Lowers the pen ("puts it on the paper"). Now the pen draws a line while moving.
      *
      * @see #move(double)
-     * @see #setPostion(double, double)
+     * @see #setPosition(double, double)
      */
     public void down(){
         this.isUp = false;
     }
 
     /**
-     * Puts the pen into drawing mode. In this mode, the pen draws a line while moving (if pen is down).
-     * 
+     * Puts the pen into draw mode. In this mode the pen draws a line while moving (if the pen is down).
+     *
      * @see #down()
      * @see #up()
      * @see #enableEraseMode()
@@ -416,18 +449,18 @@ public class Pen
     }
     
     /**
-     * Return true, if the pen is in erase mode, return false if the pen is in draw mode
+     * Returns true, if the pen is in erase mode, false if it is in draw mode.
      *
-     * @return true if erase mode is enabled, else false
+     * @return true, if erase mode is enabled
      */
     public boolean isEraseModeEnabled(){
         return this.currentMode == this.ERASEMODE;
     }
 
     /**
-     * Returns the x-coordinate of the pen's current location.
+     * Returns the x-coordinate of the current position of the pen.
      *
-     * @return Returns the x-coordinate of the pen's current location.
+     * @return The x-coordinate
      */
     public double getX()
     {
@@ -435,19 +468,19 @@ public class Pen
     }
 
     /**
-     * Returns the y-coordinate of the pen's current location.
+     * Returns the y-coordinate of the current position of the pen.
      *
-     * @return Returns the y-coordinate of the pen's current location.
+     * @return The y-coordinate
      */
     public double getY(){
         return this.y;
     }
 
     /**
-     * Returns the current rotation of this pen. Rotation is expressed as a degree value, range (0..359). 
-     * Zero degrees is towards the east, and the angle increases clockwise.
+     * Returns the current direction of this pen in degrees (0 to 359). 0 degrees means to the right
+     * (east), the angle increases clockwise.
      *
-     * @return The rotation in degrees.
+     * @return The direction in degrees
      */
     public double getRotation(){
         return this.rotation;
@@ -455,11 +488,11 @@ public class Pen
 
 
     /**
-     * Set the font, the pen should use. You can use every Font installed on your system. E.g.
-     * "Calibri", "Arial", "Times New Roman", "Deja Vu Sans". You can print all available fonts of 
-     * your system, if you run jltk.util.Misc.printAvailableFontNames().
+     * Sets the font for write(...). You can use every font installed on the computer, e.g. "Calibri",
+     * "Arial", "Times New Roman" or "DejaVu Sans". jltk.util.Misc.printAvailableFontNames() prints all
+     * available fonts.
      *
-     * @param pFontName Ein Parameter
+     * @param pFontName The name of the font
      * @see #getFont()
      * @see jltk.util.Misc#printAvailableFontNames()
      */
@@ -469,18 +502,17 @@ public class Pen
     }
 
     /**
-     * Return the name of the font, the pen currently use.
+     * Returns the name of the font, which the pen currently uses.
      *
-     * @return The font name
+     * @return The name of the font
      * @see #setFont(String)
-     * @see jltk.util.Misc#printAvailableFontNames()
      */
     public String getFont(){
         return this.font.getFamily();
     }
 
     /**
-     * Set the font size to the specified value.
+     * Sets the font size.
      *
      * @param pSize The font size
      */
@@ -490,10 +522,9 @@ public class Pen
     }
 
     /**
-     * Return the size of the font the pen currently use.
+     * Returns the current font size of the pen.
      *
      * @return The font size
-     * 
      * @see #setFontSize(double)
      */
     public double getFontSize(){
@@ -502,11 +533,10 @@ public class Pen
 
     
     /**
-     * Set the font style of the pen. 
+     * Sets the font style of the pen.
      *
-     * @param pBold true if bold, else false
-     * @param pItalic true if italic, else false
-     * 
+     * @param pBold true for bold text
+     * @param pItalic true for italic text
      * @see #write(String)
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
@@ -516,8 +546,7 @@ public class Pen
     }
 
     /**
-     * For internal use. Creates the font from family, size and style and passes it
-     * to the underlying GraphicsContext.
+     * Creates the font from family, size and style. (For internal use)
      */
     protected void updateFont(){
         this.font = Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);
@@ -525,8 +554,7 @@ public class Pen
     }
 
     /**
-     * Sets the standard values for this pen. (for internal use)
-     *
+     * Sets the default values for this pen. (For internal use)
      */
     protected void setDefault(){
         this.x = 0;

@@ -24,13 +24,15 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * The Button class represents a button in a gui. A button can be clicked and you can specify a method 
- * which should be invoke, if the button is clicked.
- * 
- * events: clicked
- * 
- * @author M.Schulte    
- * @version 07.12.2026
+ * A button, which can be clicked. You can specify a method, which is invoked when the button is clicked:
+ * <pre>
+ * Button start = new Button(10, 10, 100, 25, "Start");
+ * start.setOnButtonClicked("startGame");
+ * </pre>
+ * <p>Events (see the set-methods): clicked (setOnButtonClicked).</p>
+ *
+ * @author M. Schulte
+ * @version 09.12.2026
  */
 public class Button extends Labeled
 {
@@ -38,13 +40,13 @@ public class Button extends Labeled
     private String onButtonClicked ="";
     
     /**
-     * Creates the Button
+     * Creates a button on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the button
      * @param pHeight The height of the button
-     * @param pText The label of the button
+     * @param pText The text of the button
      */
     public Button(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -52,14 +54,14 @@ public class Button extends Labeled
     }
 
     /**
-     * Creates the Button
+     * Creates a button on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the button is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the button
      * @param pHeight The height of the button
-     * @param pWindow The window, the button should be placed
-     * @param pText The label of the button
+     * @param pText The text of the button
      */
     public Button(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -73,8 +75,9 @@ public class Button extends Labeled
     
     
     /**
-     * Set the name of the method, which will be invoked,
-     * if the button is clicked.
+     * Sets the name of the method, which is invoked when the button is clicked.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnButtonClicked(String pMethodName){
         this.onButtonClicked = pMethodName;

@@ -23,23 +23,21 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * 
- * Label is used to show some text.
- * 
- * events: <i>none</i>
- * 
+ * A label shows a text, which the user cannot change.
+ * <p>Events: <i>none</i></p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Label extends Labeled
 {
     protected javafx.scene.control.Label fxLabel;
     
     /**
-     * Creates the label on the specified postion.
+     * Creates a label on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the label
      * @param pHeight The height of the label
      * @param pText The text of the label
@@ -50,14 +48,14 @@ public class Label extends Labeled
     }
 
     /**
-     * Creates the label
+     * Creates a label on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the label is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the label
      * @param pHeight The height of the label
-     * @param pWindow The window, the label should be placed
-     * @param pText The label of the label
+     * @param pText The text of the label
      */
     public Label(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {

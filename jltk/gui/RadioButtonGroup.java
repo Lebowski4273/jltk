@@ -1,7 +1,7 @@
 package jltk.gui;
 /*
 This file is part of jltk (java learning toolkit). 
-Copyright (C) 2022 Martin Schulte
+Copyright (C) 2022-2026 Martin Schulte
 
 This program is free software; you can redistribute it and/or 
 modify it under the terms of the GNU General Public License 
@@ -22,21 +22,24 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * A radio button group can contain multiple radio buttons. In a radio button group only one 
- * radio button can be selected.
- * 
- * events: <i>none</i>
- * 
+ * A radio button group contains several radio buttons. Only one radio button of the group can be
+ * selected at a time: selecting one deselects the others.
+ * <pre>
+ * RadioButtonGroup group = new RadioButtonGroup();
+ * group.add(radioButtonYes);
+ * group.add(radioButtonNo);
+ * </pre>
+ * <p>Events: <i>none</i></p>
+ *
  * @author M. Schulte
- * @version 18.05.2022
+ * @version 09.12.2026
  */
 public class RadioButtonGroup extends javafx.scene.control.ToggleGroup
 {
 
     
     /**
-     * Creates a empty Radio button group
-     *
+     * Creates an empty radio button group.
      */
     public RadioButtonGroup()
     {
@@ -44,21 +47,21 @@ public class RadioButtonGroup extends javafx.scene.control.ToggleGroup
     }
     
     /**
-     * Add a radio button to this group.
+     * Adds a radio button to this group.
      *
-     * @param pRadioButton The RadioButton to be added to this group.
+     * @param pRadioButton The radio button to be added
      */
     public void add(RadioButton pRadioButton){
-        pRadioButton.fxRadioButton.setToggleGroup(this);
+        jltk.util.FxThread.run(() -> pRadioButton.fxRadioButton.setToggleGroup(this));
     }
     
     /**
-     * Remove a radio button from this group.
+     * Removes a radio button from this group.
      *
-     * @param pRadioButton The RadioButton to be removed from this group.
+     * @param pRadioButton The radio button to be removed
      */
     public void remove(RadioButton pRadioButton){
-        pRadioButton.fxRadioButton.setToggleGroup(null);
+        jltk.util.FxThread.run(() -> pRadioButton.fxRadioButton.setToggleGroup(null));
     }
 
 

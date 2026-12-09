@@ -48,7 +48,7 @@ import java.util.ArrayList;
  * Different from SaS, setColor and setTransparency change all parts.</p>
  *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class Sprite extends Shapes
 {
@@ -284,6 +284,29 @@ public class Sprite extends Shapes
             part.reset();
         }
         super.reset();
+    }
+
+    /**
+     * Moves the sprite with all its parts in front of all other shapes and gui elements of the window.
+     * The order of the parts does not change.
+     */
+    public void toFront()
+    {
+        for(Shapes part : this.getParts()){
+            part.toFront();
+        }
+    }
+
+    /**
+     * Moves the sprite with all its parts behind all other shapes and gui elements of the window.
+     * The order of the parts does not change.
+     */
+    public void toBack()
+    {
+        java.util.List<Shapes> parts = this.getParts();
+        for(int i = parts.size() - 1; i >= 0; i--){
+            parts.get(i).toBack();
+        }
     }
 
     /**

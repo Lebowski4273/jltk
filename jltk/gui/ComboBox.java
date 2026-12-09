@@ -23,22 +23,22 @@ LICENSE.txt file that accompanied this code.
 import jltk.*;
 
 /**
- * A Combobox holds different entries. One entry can be select.
- * 
- * events: itemSelected
- * 
+ * A combo box is a drop-down list: the user can open it and select one item. The items can be texts
+ * or any objects (shown with toString()). The first item has the index 0.
+ * <p>Events (see the set-methods): item selected (setOnItemSelected).</p>
+ *
  * @author Martin Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class ComboBox extends Control
 {
     protected javafx.scene.control.ComboBox fxComboBox;
     private String onItemSelected ="";
     /**
-     * Create the ComboBox. Put it on the window and set the actionlistener.
+     * Creates an empty combo box on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the combo box
      * @param pHeight The height of the combo box
      */
@@ -48,14 +48,13 @@ public class ComboBox extends Control
     }
 
     /**
-     * Create the combo box
+     * Creates an empty combo box on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the combo box is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the combo box
      * @param pHeight The height of the combo box
-     * @param pWindow The window, the combo box should be placed
-     * @param pText The label of the combo box
      */
     public ComboBox(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight)
     {
@@ -67,160 +66,239 @@ public class ComboBox extends Control
     }
 
     /**
-     * Append pText to the Combobox
+     * Appends a text as new last item.
      *
-     * @param pText The object to be append.
+     * @param pText The text to be appended
      */
     public void append(String pText){
-        this.fxComboBox.getItems().add(pText);
-
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().add(pText));
     }
 
     /**
-     * Append pObject to the Combobox
+     * Appends an object as new last item.
      *
-     * @param pObject The object to be append.
+     * @param pObject The object to be appended
      */
     public void append(Object pObject){
-        this.fxComboBox.getItems().add(pObject);
-
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().add(pObject));
     }
 
     /**
-     * Insert pText at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
+     * Appends all elements of the array as new items.
      *
-     * @param pText The text to be add.
+     * @param pArray The texts to be appended
      */
+    public void append(String[] pArray){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().addAll((Object[]) pArray));
+    }
+
+    /**
+     * Appends all elements of the array as new items.
+     *
+     * @param pArray The objects to be appended
+     */
+    public void append(Object[] pArray){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().addAll(pArray));
+    }
+
+    /**
+     * Inserts a text at the specified position. The item at this position and all following items
+     * move down by one.
+     *
+     * @param pIndex The position of the new item
+     * @param pText The text to be inserted
+     */
+    public void insert(int pIndex, String pText){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().add(pIndex, pText));
+    }
+
+    /**
+     * Inserts an object at the specified position. The item at this position and all following items
+     * move down by one.
+     *
+     * @param pIndex The position of the new item
+     * @param pObject The object to be inserted
+     */
+    public void insert(int pIndex, Object pObject){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().add(pIndex, pObject));
+    }
+
+    /**
+     * Inserts pText at the specified position in this combo box.
+     *
+     * @param pIndex The position of the new item
+     * @param pText The text to be inserted
+     * @deprecated Use insert(int, String) instead (as in ListView).
+     */
+    @Deprecated
     public void add(int pIndex, String pText){
-        this.fxComboBox.getItems().add(pIndex, pText);
-
+        this.insert(pIndex, pText);
     }
 
     /**
-     * Insert pObject at the specified position in this combobox. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
+     * Inserts pObject at the specified position in this combo box.
      *
-     * @param pObject The object to add.
+     * @param pIndex The position of the new item
+     * @param pObject The object to be inserted
+     * @deprecated Use insert(int, Object) instead (as in ListView).
      */
+    @Deprecated
     public void add(int pIndex, Object pObject){
-        this.fxComboBox.getItems().add(pIndex, pObject);
-
+        this.insert(pIndex, pObject);
     }
 
     /**
-     * Replace the item at the specified position in this combobox with pText (first item has index 0).
+     * Replaces the item at the specified position by a text.
      *
-     * @param pText The text to be set.
+     * @param pIndex The position of the item
+     * @param pText The new text
      */
     public void set(int pIndex, String pText){
-        this.fxComboBox.getItems().set(pIndex, pText);
-
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().set(pIndex, pText));
     }
 
     /**
-     * Replace the item at the specified position in this combobox with pObject (first item has index 0).
+     * Replaces the item at the specified position by an object.
      *
-     * @param pText The object to be set.
+     * @param pIndex The position of the item
+     * @param pObject The new object
      */
     public void set(int pIndex, Object pObject){
-        this.fxComboBox.getItems().set(pIndex, pObject);
-
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().set(pIndex, pObject));
     }
 
     /**
-     * Remove the item at the specified index (first item has index 0).
+     * Removes the item at the specified position.
      *
-     * @param pIndex the Index of the item, should be removed.
+     * @param pIndex The position of the item
      */
     public void remove(int pIndex){
-        this.fxComboBox.getItems().remove(pIndex);
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().remove(pIndex));
     }
 
     /**
-     * Remove all entries from the combobox
-     *
+     * Removes all items.
      */
-    public void clear(){
-        this.fxComboBox.getItems().clear();
-
+    public void removeAll(){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getItems().clear());
     }
 
     /**
-     * Selects (highlights) the item specified by pIndex
+     * Removes all items from the combo box.
      *
-     * @param pIndex 
+     * @deprecated Use removeAll() instead (as in ListView).
+     */
+    @Deprecated
+    public void clear(){
+        this.removeAll();
+    }
+
+    /**
+     * Selects (highlights) the item at the specified position.
+     *
+     * @param pIndex The position of the item
      */
     public void select(int pIndex){
-        this.fxComboBox.getSelectionModel().select(pIndex);
+        jltk.util.FxThread.run(() -> this.fxComboBox.getSelectionModel().select(pIndex));
     }
     
     /**
-     * Deselects the item specified by pIndex
+     * Deselects the item at the specified position.
      *
-     * @param pIndex 
+     * @param pIndex The position of the item
      */
     public void deselect(int pIndex){
-        this.fxComboBox.getSelectionModel().clearSelection(pIndex);
+        jltk.util.FxThread.run(() -> this.fxComboBox.getSelectionModel().clearSelection(pIndex));
     }
 
     /**
-     * Clears the selection of all selected indices. 
+     * Removes the selection.
      */
+    public void deselectAll(){
+        jltk.util.FxThread.run(() -> this.fxComboBox.getSelectionModel().clearSelection());
+    }
+
+    /**
+     * Removes the selection.
+     *
+     * @deprecated Use deselectAll() instead (as in ListView and Table).
+     */
+    @Deprecated
     public void clearSelection(){
-        this.fxComboBox.getSelectionModel().clearSelection();
+        this.deselectAll();
     }
     
      /**
-     * Returns true, if the given index is currently selected, otherwise false.
+     * Returns true, if the item at the specified position is selected.
      *
-     * @param pIndex The index to check as to whether it is currently selected or not
-     * @return True if the given index is selected, false otherwise
+     * @param pIndex The position of the item
+     * @return true, if the item is selected
      */
     public boolean isSelected(int pIndex){
-        return this.fxComboBox.getSelectionModel().isSelected(pIndex);
+        return jltk.util.FxThread.get(() -> this.fxComboBox.getSelectionModel().isSelected(pIndex));
     }
     
     /**
-     * Returns the index of the selected item (first item has index 0).
+     * Returns the position of the selected item. If no item is selected, -1 is returned.
      *
-     * @return The index of the selected item
+     * @return The position of the selected item or -1
      */
     public int getSelectedIndex(){
-        return this.fxComboBox.getSelectionModel().getSelectedIndex();
+        return jltk.util.FxThread.get(() -> this.fxComboBox.getSelectionModel().getSelectedIndex());
     }
 
     /**
-     * Returns the selected item as object.
+     * Returns the selected item as object (the object, which was appended). If no item is selected,
+     * null is returned. To get the text use getSelectedItemAsText().
      *
-     * @return The selected item
+     * @return The selected item or null
      */
     public Object getSelectedItem(){
-        return this.fxComboBox.getSelectionModel().getSelectedItem();
+        return jltk.util.FxThread.get(() -> this.fxComboBox.getSelectionModel().getSelectedItem());
     }
     
     /**
-     * Returns the number of items in this combobox.
+     * Returns the number of items.
      *
-     * @return The number of items.
+     * @return The number of items
      */
     public int getSize(){
-        return this.fxComboBox.getItems().size();
+        return jltk.util.FxThread.get(() -> this.fxComboBox.getItems().size());
     }
 
     /**
-     * Returns the selected item as string.
+     * Returns all items as string array (text representation of each item).
      *
-     * @return The string representation of the item.
+     * @return All items
+     */
+    public String[] getAllItems(){
+        return jltk.util.FxThread.<String[]>get(() -> {
+            String[] items = new String[this.fxComboBox.getItems().size()];
+            for(int i = 0; i < items.length; i++){
+                Object item = this.fxComboBox.getItems().get(i);
+                items[i] = item == null ? "" : item.toString();
+            }
+            return items;
+            });
+    }
+
+    /**
+     * Returns the selected item as text. If no item is selected, an empty string is returned.
+     *
+     * @return The selected item as text
      */
     public String getSelectedItemAsText(){
-        Object item = this.fxComboBox.getSelectionModel().getSelectedItem();
-        return item == null ? "" : item.toString();
+        return jltk.util.FxThread.<String>get(() -> {
+            Object item = this.fxComboBox.getSelectionModel().getSelectedItem();
+            return item == null ? "" : item.toString();
+            });
     }
     
     
     /**
-     * Sets the name of the method, which should be invoke,
-     * if an item of the combobox is selected.
+     * Sets the name of the method, which will be invoked, if an item of the combo box is selected.
      *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnItemSelected(String pMethodName){
         this.onItemSelected = pMethodName;

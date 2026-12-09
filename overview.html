@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>jltk</title></head>
+<body>
+<p><b>jltk (java learning toolkit)</b> is a library for learning Java with BlueJ. It provides a window with
+turtle-like pens, simple gui elements with absolute positioning, shapes and sprites like the library
+"Shapes and Sprites", and the classes of the NRW Zentralabitur (data structures, network, database).</p>
+<p>A first program:</p>
+<pre>
+import jltk.*;
+import jltk.gui.*;
+
+public class MyApp extends App
+{
+    private Pen pen;
+    private Button button;
+
+    public MyApp()
+    {
+        super(400, 300);
+        this.pen = new Pen();
+        this.button = new Button(10, 10, 100, 25, "Draw");
+        this.button.setOnButtonClicked("draw");
+    }
+
+    public void draw()
+    {
+        this.pen.setPosition(200, 150);
+        this.pen.drawCircle(50);
+    }
+}
+</pre>
+<p>Start with the classes App, Window and Pen in the package jltk.</p>
+</body>
+</html>

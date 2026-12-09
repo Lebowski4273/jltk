@@ -1,0 +1,12 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+
+# Tests
+sample-5s.mp4

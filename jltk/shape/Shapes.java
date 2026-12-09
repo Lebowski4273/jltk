@@ -56,7 +56,7 @@ import javafx.scene.input.MouseEvent;
  * </p>
  *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public abstract class Shapes
 {
@@ -291,7 +291,8 @@ public abstract class Shapes
     }
 
     /**
-     * Sets the transparency of this shape: 1 means opaque, 0 means completely transparent.
+     * Sets the transparency of this shape: 1 means opaque, 0 means completely transparent (as in the
+     * library Shapes and Sprites). Attention: ColoredPen.setTransparency() has the opposite meaning.
      * Values outside this range are set to 0 or 1.
      *
      * @param pAlpha The new transparency between 0 and 1
@@ -302,6 +303,28 @@ public abstract class Shapes
             this.transparency = Math.max(0f, Math.min(1f, pAlpha));
         }
         this.requestUpdate();
+    }
+
+    /**
+     * Sets the opacity of this shape: 1 means opaque, 0 means completely transparent. This is the
+     * same as setTransparency(float) and has the same meaning as ColoredPen.setOpacity(double).
+     *
+     * @param pOpacity The new opacity between 0 and 1
+     */
+    public void setOpacity(double pOpacity)
+    {
+        this.setTransparency((float) pOpacity);
+    }
+
+    /**
+     * Returns the opacity of this shape: 1 means opaque, 0 means completely transparent.
+     * This is the same as getTransparency().
+     *
+     * @return The opacity between 0 and 1
+     */
+    public double getOpacity()
+    {
+        return this.getTransparency();
     }
 
     /**
@@ -353,6 +376,34 @@ public abstract class Shapes
         unregisterForMouse(this);
         if(this.fxNode != null){
             this.window.removeComponent(this.fxNode);
+        }
+    }
+
+    /**
+     * Moves this shape in front of all other shapes and gui elements of the window.
+     * (Not part of the library Shapes and Sprites.)
+     */
+    public void toFront()
+    {
+        if(this.fxNode != null){
+            javafx.scene.Node node = this.fxNode;
+            FxThread.run(() -> node.toFront());
+        }
+    }
+
+    /**
+     * Moves this shape behind all other shapes and gui elements of the window. It is still drawn
+     * in front of the drawings of a pen. (Not part of the library Shapes and Sprites.)
+     */
+    public void toBack()
+    {
+        if(this.fxNode != null){
+            javafx.scene.Node node = this.fxNode;
+            javafx.scene.Node canvas = this.window.canvas;
+            FxThread.run(() -> {
+                node.toBack();
+                canvas.toBack(); // the drawings of the pens stay in the background
+            });
         }
     }
 

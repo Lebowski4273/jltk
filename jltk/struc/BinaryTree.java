@@ -30,8 +30,9 @@ LICENSE.txt file that accompanied this code.
  * </p>
  * <p>The behaviour corresponds to the class BinaryTree of the NRW Zentralabitur.</p>
  *
+ * @param <ContentType> The type of the managed objects
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class BinaryTree<ContentType>
 {

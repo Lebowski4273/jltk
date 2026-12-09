@@ -23,12 +23,12 @@ LICENSE.txt file that accompanied this code.
 
 import jltk.*;
 /**
- * In a textfield you can put one single line of text.
- * 
-* events: confirmed, selectionChanged, contentChanged
- * 
+ * A text field for one line of text.
+ * <p>Events (see the set-methods): content changed (setOnContentChanged), selection changed
+ * (setOnSelectionChanged), enter pressed (setOnConfirmed).</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class TextField extends TextComponent
 {
@@ -37,10 +37,10 @@ public class TextField extends TextComponent
 
     
     /**
-     * Creates an empty text field on the specified postion on the default window.
+     * Creates an empty text field on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the text field
      * @param pHeight The height of the text field
      */
@@ -50,13 +50,13 @@ public class TextField extends TextComponent
     }
     
     /**
-     * Creates an text field on the specified postion on the default window.
+     * Creates a text field with the specified text on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the text field
      * @param pHeight The height of the text field
-     * @param pText The text of the text field
+     * @param pText The text at the beginning
      */
     public TextField(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -64,14 +64,14 @@ public class TextField extends TextComponent
     }
 
     /**
-     * Creates an text field on the specified postion.
+     * Creates a text field with the specified text on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the text field is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the text field
      * @param pHeight The height of the text field
-     * @param pWindow The window, the text field should be placed
-     * @param pText The label of the text field
+     * @param pText The text at the beginning
      */
     public TextField(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -85,12 +85,12 @@ public class TextField extends TextComponent
     
 
     /**
-     * The text field gets a new String as content
+     * Replaces the content by the specified text.
      *
-     * @param pText The new char for the text component.
+     * @param pContent The new text
      */
     public void setContent(String pContent){
-        this.fxTextField.setText(pContent);
+        jltk.util.FxThread.run(() -> this.fxTextField.setText(pContent));
     }
     
     

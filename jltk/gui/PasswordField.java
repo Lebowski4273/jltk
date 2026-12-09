@@ -22,13 +22,12 @@ This file is subject to the Classpath exception as provided in the
 LICENSE.txt file that accompanied this code.
  */
 /**
- * A passwordfield is a special textfield. If you write a text in a password field, the text will
- * mask.
- * 
- * events: confirmed, selectionChanged, contentChanged
- * 
+ * A password field is a text field, which hides the typed characters (e.g. for passwords).
+ * <p>Events (see the set-methods): content changed (setOnContentChanged), selection changed
+ * (setOnSelectionChanged), enter pressed (setOnConfirmed).</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class PasswordField extends TextComponent
 {
@@ -37,10 +36,10 @@ public class PasswordField extends TextComponent
 
     
     /**
-     * Creates an empty password field on the specified postion on the default window.
+     * Creates an empty password field on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the password field
      * @param pHeight The height of the password field
      */
@@ -50,13 +49,13 @@ public class PasswordField extends TextComponent
     }
     
     /**
-     * Creates an text field on the specified postion on the default window.
+     * Creates a password field with the specified text on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the password field
      * @param pHeight The height of the password field
-     * @param pText The text of the password field
+     * @param pText The text at the beginning
      */
     public PasswordField(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -64,14 +63,14 @@ public class PasswordField extends TextComponent
     }
 
     /**
-     * Creates an text field on the specified postion.
+     * Creates a password field with the specified text on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the password field is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the password field
      * @param pHeight The height of the password field
-     * @param pWindow The window, the password field should be placed
-     * @param pText The label of the password field
+     * @param pText The text at the beginning
      */
     public PasswordField(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -81,7 +80,7 @@ public class PasswordField extends TextComponent
     }
 
     public void setContent(String pContent){
-        this.fxPasswordField.setText(pContent);
+        jltk.util.FxThread.run(() -> this.fxPasswordField.setText(pContent));
     }
     
     

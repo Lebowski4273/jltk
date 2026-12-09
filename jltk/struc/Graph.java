@@ -29,7 +29,7 @@ LICENSE.txt file that accompanied this code.
  * <p>The behaviour corresponds to the class Graph of the NRW Zentralabitur.</p>
  *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Graph
 {
@@ -104,8 +104,8 @@ public class Graph
     /**
      * Adds the vertex pVertex to the graph, if pVertex is not null, has an identifier and
      * there is no other vertex with the same identifier in the graph. Otherwise nothing happens.
-     * (addVertex(new Vertex(null)) is ignored, this differs to thr original class from the 
-     * NRW Zentralabitur classes)
+     * (addVertex(new Vertex(null)) is ignored; this differs from the original class of the
+     * NRW Zentralabitur.)
      *
      * @param pVertex The vertex to be added
      */

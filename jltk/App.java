@@ -1,57 +1,97 @@
 package jltk;
 
+/*
+This file is part of jltk (java learning toolkit).
+Copyright (C) 2022-2026 Martin Schulte
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+This file is subject to the Classpath exception as provided in the
+LICENSE.txt file that accompanied this code.
+ */
+
 
 
 /**
- * The class App is a prototype of an eventhandler, which handles basic mouse and keyboard events. It also 
- * provides a window (object of class Window), on which you can draw with an Pen or where you can place
- * gui components like button, textfields, ... <br/>
- * To use this class you have to create a subclass of it, like
- *        <center><code>public class myClass extends App{ ...}</code></center><br/>
- * For each event (mouse moved, mouse pressed, et cetera) there is an method (eventhandler), which will be
- * called, if this event occurs. E.g. the method <i>onMouseMoved(int pX, int pY)</i> is called, if the mouse moved.
- * The Parameter will be set to the current x- and y-coordinates. In your subclass you have to overwrite this
- * method and fit it to your needs.<br/>
- * <br/>
- * To use gui-components like buttons or textfields, you only have to create an object of the corresponding class
- * and pass the coordinates and size to the constructor. Remember, the origin of the coorinate system is the 
- * upper left corner of the window. The x-axis points to the right, the y-axis points down.<br/>
- * For example: <code>btn = new Button(60,80,100,25,"Hello World")</code> creates a button with width 100 and 
- * height 25. The upper left corner of the button has the coordinates (60/80). The button is labled with "Hello
- * World". Dont forget to import <i>jltk.gui.*</i>.
- * To handle a button pressed event, you can define a method, which will be called, if the button is pressed. 
- * For example: If you add
- * <br/>
- *         <center><code>btn.setOnButtonClicked("doSomething");</code></center><br/>
- * the method <i>doSomething()</i> is called, every time the button is clicked. Of course, you have to implement the method 
- * <i>doSomething()</i> in your subclass of App.<br/>
- * There are a lot of gui components, check the package jltk.gui for all components.<br/>
- * <br/>
- * Mention: The can be only on subclass of App in each project.
- * 
- * 
+ * The class App handles mouse and keyboard events. It also provides a window (object of the class
+ * Window), on which you can draw with a pen or place gui components like buttons, text fields, ...
+ * <p>To use this class, create a subclass of it:</p>
+ * <pre>
+ * public class MyApp extends App
+ * {
+ *     public MyApp()
+ *     {
+ *         super(600, 400);   // width and height of the window
+ *     }
+ * }
+ * </pre>
+ * <p>For each event (mouse moved, mouse pressed, key pressed, ...) there is a method, which is called
+ * when the event occurs. For example, the method <i>onMouseMoved(int pX, int pY)</i> is called when the
+ * mouse moves; the parameters are the current x- and y-coordinates of the mouse. In your subclass you
+ * override this method and fill it with your own code.</p>
+ * <p>To use gui components like buttons or text fields, create an object of the corresponding class and pass
+ * the coordinates and the size to the constructor. The origin of the coordinate system is the upper left
+ * corner of the window, the x-axis points to the right, the y-axis points down. For example,
+ * <code>btn = new Button(60, 80, 100, 25, "Hello World");</code> creates a button with width 100 and height 25.
+ * The upper left corner of the button is at (60|80), the button is labeled with "Hello World".
+ * Don't forget to import <i>jltk.gui.*</i>.</p>
+ * <p>To react to a click on the button, write a method without parameters in your subclass of App and pass its
+ * name to the button:</p>
+ * <pre>
+ * btn.setOnButtonClicked("doSomething");
+ * </pre>
+ * <p>Now the method <i>doSomething()</i> is called every time the button is clicked. See the package jltk.gui
+ * for all gui components.</p>
+ * <p>Normally there is only one object of a subclass of App. If you create a second one, it gets its own
+ * window: each window invokes the event methods of its own app.</p>
+ *
  * @author Martin Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class App 
 {
+    /** The window of this app. */
     public Window window;
-    private Thread jltkThread;
-    public static App theApp; 
-    private boolean running = false;
 
+    /** The last created app. gui elements created without a window are placed on its window. */
+    public static volatile App theApp;
+
+    /**
+     * Creates the app and its window with the specified size. Call this constructor in the
+     * constructor of your subclass with super(width, height).
+     *
+     * @param pWidth The width of the window
+     * @param pHeight The height of the window
+     */
     public App(int pWidth, int pHeight)
     {
-        theApp = this;
+        App previous = App.theApp;
+        if(previous != null){
+            System.out.println("jltk: Es gibt schon ein Objekt der Klasse " + previous.getClass().getSimpleName()
+                + ". Jedes Fenster ruft die Ereignismethoden seiner eigenen App auf. "
+                + "Neue gui-Elemente ohne Fensterangabe erscheinen im Fenster der neuen App.");
+        }
+        App.theApp = this;
         this.window = new Window(pWidth, pHeight);
         this.window.setAppInstance(this);
     }
 
     /**
-     * Return the window object which belongs to this app instance. You also can use this.window
-     * to get this object.
+     * Returns the window of this app. You can also use the attribute <code>this.window</code>.
      *
-     * @return The window object.
+     * @return The window of this app
      */
     public Window getWindow(){
         return this.window;
@@ -61,7 +101,7 @@ public class App
     // Overwrite this methods in your subclass of App
 
     /**
-     * Will be called, if the mouse was moved. You have to overwrite this method in your subclass
+     * Is called when the mouse is moved over the window. Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -70,7 +110,7 @@ public class App
     }
 
     /**
-     * Will be called, if the mouse was clicked. You have to overwrite this method in your subclass
+     * Is called when a mouse button is clicked (pressed and released). Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -79,7 +119,7 @@ public class App
     }
 
     /**
-     * Will be called, if the mouse was pressed. You have to overwrite this method in your subclass
+     * Is called when a mouse button is pressed. Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -88,7 +128,7 @@ public class App
     }
 
     /**
-     * Will be called, if the mouse was released. You have to overwrite this method in your subclass
+     * Is called when a mouse button is released. Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -97,7 +137,7 @@ public class App
     }
 
     /**
-     * Will be called, if the mouse was dragged (pressed and moved). You have to overwrite this method in your subclass
+     * Is called when the mouse is moved while a button is pressed. Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -106,7 +146,7 @@ public class App
     }
     
     /**
-     * Will be called, if the mouse was double clicked. You have to overwrite this method in your subclass
+     * Is called when the mouse is double-clicked. Override this method in your subclass.
      *
      * @param pX The x-coordinate of the mouse position
      * @param pY The y-coordinate of the mouse position
@@ -115,17 +155,16 @@ public class App
     }
 
     /**
-     * Will be called, if a key on the keyboard was pressed. The parameter pKey is the corresponding
-     * key name. 
-     * <p>The following key names are recognized:<p>
+     * Is called when a key is pressed. The parameter pKey is the name of the key.
+     * <p>The following key names are recognized:</p>
      * <ul>
-     *    <li> a-z</li>
-     *    <li> 0-1</li>
-     *    <li> up, down, left, right (cursor keys)</li>
-     *    <li> enter, space, tab, escape, backspace</li>
-     *    <li> F1-F12 (function keys)</li>
+     *    <li>a-z, 0-9</li>
+     *    <li>up, down, left, right (cursor keys)</li>
+     *    <li>enter, space, tab, escape, backspace, delete</li>
+     *    <li>shift, control, alt</li>
+     *    <li>f1-f12 (function keys)</li>
      * </ul>
-     * <p>You have to overwrite this method in your subclass.</p>
+     * <p>Override this method in your subclass.</p>
      *
      * @param pKey The name of the pressed key
      */
@@ -133,54 +172,49 @@ public class App
     }
 
     /**
-     * Will be called, if a key on the keyboard was released. The parameter pKey is the corresponding
-     * key name
-     * <p>The following key names are recognized:<p>
+     * Is called when a key is released. The parameter pKey is the name of the key.
+     * <p>The following key names are recognized:</p>
      * <ul>
-     *    <li> a-z</li>
-     *    <li> 0-1</li>
-     *    <li> up, down, left, right (cursor keys)</li>
-     *    <li> enter, space, tab, escape, backspace</li>
-     *    <li> F1-F12 (function keys)</li>
+     *    <li>a-z, 0-9</li>
+     *    <li>up, down, left, right (cursor keys)</li>
+     *    <li>enter, space, tab, escape, backspace, delete</li>
+     *    <li>shift, control, alt</li>
+     *    <li>f1-f12 (function keys)</li>
      * </ul>
-     * <p>You have to overwrite this method in your subclass.</p>
+     * <p>Override this method in your subclass.</p>
      *
-     * @param pKey The name of the pressed key
+     * @param pKey The name of the released key
      */
     public void onKeyReleased(String pKey){
     }
 
     /**
-     * This method is called, every time no other eventhandler is called (on idle). You have to overwrite
-     * this method in your subclass.
-     *
+     * Is called again and again, about 60 times per second (once per frame of the window). Use it for
+     * animations and games. Override this method in your subclass. Keep it short: while act() is running,
+     * the window is not redrawn and no other event method is called.
      */
     public void act(){
 
     }
 
     /**
-     * This method is called if the window of this app get the focus. You have to overwrite
-     * this method in your subclass.
-     *
+     * Is called when the window of this app gets the focus. Override this method in your subclass.
      */
     public void onFocusGained(){
 
     }
 
     /**
-     * This method is called if the window of this app lost the focus. You have to overwrite
-     * this method in your subclass.
-     *
+     * Is called when the window of this app loses the focus. Override this method in your subclass.
      */
     public void onFocusLost(){
 
     }
 
      /**
-     * Delays the execution by the specified amount of milliseconds.
+     * Pauses the program for the specified number of milliseconds.
      *
-     * @param pMilliseconds The duration of delay in milliseconds
+     * @param pMilliseconds The duration of the pause in milliseconds
      */
     public void delay(int pMilliseconds){
         try {

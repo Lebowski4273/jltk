@@ -27,7 +27,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import java.awt.Dimension;
 
-// Everything in the JFrame ist from JavaFX
+// Everything inside the JFrame is JavaFX
 import javax.swing.JPanel;
 import javafx.collections.ObservableList;
 import javafx.application.Platform;
@@ -57,57 +57,59 @@ import javafx.scene.input.*;
 import javafx.animation.*;
 
 // Utils
-import java.util.ArrayList;
-import java.util.Vector;
 
 /**
- * A object of this class represents a window of an graphical user interface (gui). On this window you can draw
- * with a pen or you can place gui elements like button, textfields, et cetera. (See class App for more information
- * how to use gui elements).<br/>
- * For this purpose the window use a coordination system. The origin of the coordinate system is the upper left corner 
- * of the window. The x-axis points to the right, the y-axis points down. 
- * 
+ * An object of this class is a window of a graphical user interface (gui). On this window you can draw
+ * with a pen or place gui elements like buttons, text fields, ... (see the class App for more information
+ * on how to use gui elements).
+ * <p>The window uses a coordinate system: the origin is the upper left corner of the window, the x-axis
+ * points to the right, the y-axis points down.</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Window
 {
     // Attribute
-    public static Window firstWindow;
-    public static Window topWindow;
-    protected App appInstance;
+    // volatile: these attributes are written by the JavaFX thread or the main thread and read by the other one
+    /** The first created window. */
+    public static volatile Window firstWindow;
+    /** The window, which was created or focused last (used by Mouse). */
+    public static volatile Window topWindow;
+    protected volatile App appInstance;
     protected static int windowID;
 
     private JFrame jFrame ;
     private JPanel jPanel;
 
     private Scene scene;
+    /** The canvas, on which the pens draw. */
     public Canvas canvas;
     private Pane rootPane;
 
     protected static String defaultFrameTitle = "jltk-window";
 
     // Mouse, Keyboard
-    protected double mouseX, mouseY;
-    protected boolean isMouseButtonDown = false;
-    protected int buttonNumber;
-    protected boolean wasDoubleClick = false;
-    protected Vector<String> keyboardBuffer;
+    protected volatile double mouseX, mouseY;
+    protected volatile boolean isMouseButtonDown = false;
+    protected volatile int buttonNumber;
+    protected volatile boolean wasDoubleClick = false;
 
-    protected boolean hasFocus = false;
+    protected volatile boolean hasFocus = false;
 
     private AnimationTimer timer;
 
-    private Color bgColor = Color.WHITE;
+    private volatile Color bgColor = Color.WHITE;
 
     //Grid
+    /** The horizontal distance between two lines of the grid (see showGrid()). */
     public int gridXTicks = 25;
+    /** The vertical distance between two lines of the grid (see showGrid()). */
     public int gridYTicks = 25;
-    ArrayList<Node>grid; // all lines and lables of the grid
+    private Group grid; // all lines and labels of the grid (null, if the grid was never shown)
 
     /**
-     * Creates a window that fills the entire screen
-     *
+     * Creates a window that fills the entire screen.
      */
     public Window()
     {
@@ -143,45 +145,24 @@ public class Window
      * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the window
      * @param pHeight The height of the window
-     * @param pTitle The window title
+     * @param pName The window title
      */
     public  Window(int pLeft, int pTop, int pWidth, int pHeight, String pName){
         Platform.setImplicitExit(false);
-        if (this.firstWindow == null){
-            this.firstWindow = this; 
+        if (Window.firstWindow == null){
+            Window.firstWindow = this; 
         }
-        this.keyboardBuffer = new Vector<String>();
         // Init JFrame, then init FX
         this.initSwing(pLeft, pTop, pWidth, pHeight, pName);
-        //final CountDownLatch doneLatch = new CountDownLatch(1);
-        //SwingUtilities.invokeLater(new Runnable() {
-        //        @Override
-        //        public void run() {
-        //            try{
-        //System.out.println("before initSwing");
-        //                initSwing(pLeft, pTop, pWidth, pHeight, pName);
-        //System.out.println("After initSwing");
-        //           }finally{
-        //               doneLatch.countDown();
-        //           }
-        //       }
-        //   });
-        //try {
-        //    doneLatch.await();
-        //} catch (InterruptedException e) { 
-        // ignore exception
-        //}
         windowID++;
-        this.topWindow = Window.this;
-        grid = new ArrayList();
+        Window.topWindow = this;
     }
 
     // 
     /**
-     * Generates a jFrame with the specified size and name. This frame is used to hold the javaFX
-     * canvas (and everything inside the canvas). This is necessary to avoid to run this as 
-     * javaFX-Application. We want to generate a Window the mor object-oriented way like new Window().
-     *
+     * Creates a JFrame with the specified position, size and title. The frame holds the JavaFX
+     * content of the window. So the window can be created like every other object (new Window())
+     * and the program does not have to be a JavaFX application. (For internal use)
      */
     private void initSwing(int pLeft, int pTop, int pWidth, int pHeight, String pName){
         jFrame = new JFrame(pName);
@@ -204,9 +185,7 @@ public class Window
         this.jFrame.setLocation(pLeft,pTop);
 
         this.jFrame.setVisible(true);
-        //System.out.println("getWidth: "+this.getWidth()+" panelWidth: "+jPanel.getVisibleRect().width +"pWidth:"+ pWidth);
         //jFrame.setSize(this.getWidth() - panel.getVisibleRect().width + pWidth, this.getHeight() - panel.getVisibleRect().height + pHeight);
-        //System.out.println("PanelWidth:"+jPanel.getVisibleRect().width);
         this.jFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE );
         // set JFrame events
         this.jFrame.addWindowListener(new java.awt.event.WindowAdapter(){
@@ -225,107 +204,107 @@ public class Window
                  */
                 @Override
                 public void focusGained(java.awt.event.FocusEvent e) {
-                    topWindow = Window.this;
-                    hasFocus = true;
-                    if(appInstance != null){
-                        appInstance.onFocusGained();
+                    Window.topWindow = Window.this;
+                    Window.this.hasFocus = true;
+                    // Like all other events, onFocusGained runs on the JavaFX thread.
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        jltk.util.FxThread.run(() -> app.onFocusGained());
                     }
                 }
 
                 public void focusLost(java.awt.event.FocusEvent e)
                 {
-                    topWindow = Window.this;
-                    hasFocus = false;
-                    if(appInstance != null){
-                        appInstance.onFocusLost();
+                    Window.topWindow = Window.this;
+                    Window.this.hasFocus = false;
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        jltk.util.FxThread.run(() -> app.onFocusLost());
                     }
                 }
             });
-        jFXPanel.addComponentListener( new java.awt.event.ComponentAdapter(){
-                public void componentResized(java.awt.event.ComponentEvent e)
-                {
-                    canvas.setWidth(jFrame.getWidth());
-                    canvas.setHeight(jFrame.getHeight());
-                   // System.out.println(scene.getWidth()+"");
-                   double w = canvas.getWidth();
-                   //System.out.println(canvas.getWidth()+"-"+canvas.getHeight());
-                   
-                    
-                    
-                }
-            }
-        );
         // Start init for fx components and wait until ready. FxThread.runAndWait also works,
         // if the window is created inside an event method (JavaFX application thread).
         jltk.util.FxThread.runAndWait(() -> this.initFx(jFXPanel));
     }
 
     /**
-     * Generates the fx components.
+     * Creates the JavaFX components of the window. (For internal use)
      */
     private void initFx(JFXPanel pPanel){
         pPanel.setOpaque(false); //non Transparent
         this.rootPane = new Pane();
         this.canvas = new Canvas(this.jFrame.getWidth(), this.jFrame.getHeight());
-        GraphicsContext gc = this.canvas.getGraphicsContext2D();
         this.scene = new Scene(this.rootPane, this.jFrame.getWidth(), this.jFrame.getHeight());
+        // The canvas (drawings of the pens) always has the size of the inner area of the window.
+        this.canvas.widthProperty().bind(this.scene.widthProperty());
+        this.canvas.heightProperty().bind(this.scene.heightProperty());
+        // A visible grid is rebuilt, if the size of the window changes.
+        this.scene.widthProperty().addListener((observable, oldValue, newValue) -> this.rebuildGridIfVisible());
+        this.scene.heightProperty().addListener((observable, oldValue, newValue) -> this.rebuildGridIfVisible());
         this.setColor(this.bgColor);
         // set JavaFX events
         // Mouse: Set Mouse properties and invoke methods, if there is an object of a subclass of
         // app class.
         this.scene.setOnMousePressed(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
-                    setMousePosition(mouseEvent);
-                    setMouseButton(mouseEvent);
-                    isMouseButtonDown = true;
-                    if(appInstance != null){
-                        appInstance.onMousePressed((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                    Window.this.setMousePosition(mouseEvent);
+                    Window.this.setMouseButton(mouseEvent);
+                    Window.this.isMouseButtonDown = true;
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        app.onMousePressed((int) mouseEvent.getX(), (int) mouseEvent.getY());
                     }
                 }
             });
         this.scene.setOnMouseReleased(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
-                    setMousePosition(mouseEvent);   
-                    isMouseButtonDown = false;
-                    if(appInstance != null){
-                        appInstance.onMouseReleased((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                    Window.this.setMousePosition(mouseEvent);   
+                    Window.this.isMouseButtonDown = false;
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        app.onMouseReleased((int) mouseEvent.getX(), (int) mouseEvent.getY());
                     }
                 }
             });
         this.scene.setOnMouseClicked(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
                     if (mouseEvent.getClickCount()%2 == 0) {
-                        wasDoubleClick = true;
-                        if(appInstance != null){
-                            appInstance.onMouseDoubleClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                        Window.this.wasDoubleClick = true;
+                        App app = Window.this.appInstance;
+                        if(app != null){
+                            app.onMouseDoubleClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
                         }
                     }else{
-                        wasDoubleClick = false;
-                        if(appInstance != null){
-                            appInstance.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                        Window.this.wasDoubleClick = false;
+                        App app = Window.this.appInstance;
+                        if(app != null){
+                            app.onMouseClicked((int) mouseEvent.getX(), (int) mouseEvent.getY());
                         }
                     }
-                    setMousePosition(mouseEvent);
-                    setMouseButton(mouseEvent);
-                    isMouseButtonDown = false;  
+                    Window.this.setMousePosition(mouseEvent);
+                    Window.this.setMouseButton(mouseEvent);
+                    Window.this.isMouseButtonDown = false;  
                 }
             });
         this.scene.setOnMouseDragged(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
-                    setMousePosition(mouseEvent);
-                    setMouseButton(mouseEvent);
-                    isMouseButtonDown = true;
-                    if(appInstance != null){
-                        appInstance.onMouseDragged((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                    Window.this.setMousePosition(mouseEvent);
+                    Window.this.setMouseButton(mouseEvent);
+                    Window.this.isMouseButtonDown = true;
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        app.onMouseDragged((int) mouseEvent.getX(), (int) mouseEvent.getY());
                     }
                 }
             });
         this.scene.setOnMouseMoved(new EventHandler<MouseEvent>(){
                 public void handle (MouseEvent mouseEvent) {
-                    setMousePosition(mouseEvent);
-                    isMouseButtonDown = false;
-                    if(appInstance != null){
-                        appInstance.onMouseMoved((int) mouseEvent.getX(), (int) mouseEvent.getY());
+                    Window.this.setMousePosition(mouseEvent);
+                    Window.this.isMouseButtonDown = false;
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        app.onMouseMoved((int) mouseEvent.getX(), (int) mouseEvent.getY());
                     }
                 }
             });
@@ -333,8 +312,9 @@ public class Window
         this.scene.setOnKeyPressed(new EventHandler<KeyEvent>(){
                 public void handle(KeyEvent keyEvent){
                     String key = Keyboard.keyPressed(keyEvent.getCode());
-                    if(appInstance != null){
-                        appInstance.onKeyPressed(key);
+                    App app = Window.this.appInstance;
+                    if(app != null){
+                        app.onKeyPressed(key);
                     }
                 }
             });
@@ -346,11 +326,8 @@ public class Window
                     }
                 }
             });
-        // Create a AnimationTimer. If you use this Window instance through an instance of subclass of App, you
-        // can overwrite the act method. This will run all the time, again and again.
-        // The purpose of this, is something like "buffered drawing". If you have  heavy/complex drawing,
-        // every action inside the act method will put to GraphicContext in the background and will just be 
-        // make visible and the end of the act method.
+        // The AnimationTimer calls act() of the app once per frame (about 60 times per second).
+        // Everything drawn inside act() becomes visible together at the end of act() ("buffered drawing").
         this.timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -362,19 +339,17 @@ public class Window
 
             }
         };
-        if(this.timer != null){  // No instance of app used
-            timer.start();
-        }
+        this.timer.start();
         // Put all together
-        ((Pane)scene.getRoot()).getChildren().add(canvas);
+        this.rootPane.getChildren().add(this.canvas);
         pPanel.setScene(scene);
         pPanel.requestFocusInWindow();
     }
 
     /**
-     * Delays the execution by the specified amount of milliseconds.
+     * Pauses the program for the specified number of milliseconds.
      *
-     * @param pMilliseconds The duration of delay in milliseconds
+     * @param pMilliseconds The duration of the pause in milliseconds
      */
     public void delay(long pMilliseconds)
     {
@@ -382,40 +357,30 @@ public class Window
         {
             Thread.sleep(pMilliseconds);
         }
-        catch (Exception e)
+        catch (InterruptedException e)
         {
-            System.out.println(e.toString());
+            Thread.currentThread().interrupt();
         }
     }
 
     /**
-     * Add a component to the window. This method is mostlx for internal use but you can also
-     * add any javafx.scene.Node object to the windows, too.
+     * Adds a JavaFX node to the window. This method is mainly for internal use, but you can add
+     * any javafx.scene.Node object to the window.
      *
-     * @param pComponent The object, which should place on the window.
+     * @param pComponent The node to be placed on the window
      */
     public void addComponent(Node pComponent){
-        Platform.runLater(
-            () -> {
-                this.rootPane.getChildren().add(pComponent); 
-                //this.gridToFront();
-            }
-        );
-
+        jltk.util.FxThread.run(() -> this.rootPane.getChildren().add(pComponent));
     }
 
     /**
-     * Removes a component from the window. This method is mostly for internal use (e.g. by the
-     * shapes of the package jltk.shape). If the component is not on the window, nothing happens.
+     * Removes a JavaFX node from the window. This method is mainly for internal use (e.g. by the
+     * shapes of the package jltk.shape). If the node is not on the window, nothing happens.
      *
-     * @param pComponent The object, which should be removed from the window.
+     * @param pComponent The node to be removed from the window
      */
     public void removeComponent(Node pComponent){
-        Platform.runLater(
-            () -> {
-                this.rootPane.getChildren().remove(pComponent);
-            }
-        );
+        jltk.util.FxThread.run(() -> this.rootPane.getChildren().remove(pComponent));
     }
 
     //////////////////////////////////
@@ -441,7 +406,7 @@ public class Window
     ///////////////////////////////   
 
     /**
-     * Return the height of this window.
+     * Returns the height of this window.
      *
      * @return The height of this window
      */
@@ -451,7 +416,7 @@ public class Window
     }
 
     /**
-     * Return the width of this window.
+     * Returns the width of this window.
      *
      * @return The width of this window
      */
@@ -461,7 +426,7 @@ public class Window
     }
 
     /**
-     * Return the current x-coordinate of the mouse.
+     * Returns the current x-coordinate of the mouse.
      *
      * @return The x-coordinate of the mouse
      */
@@ -470,7 +435,7 @@ public class Window
     }
 
     /**
-     * Return the current y-coordinate of the mouse.
+     * Returns the current y-coordinate of the mouse.
      *
      * @return The y-coordinate of the mouse
      */
@@ -478,7 +443,7 @@ public class Window
         return this.mouseY;
     }
 
-    // Called by a mouse event. Sets the instance varaible to the current mouse position.
+    // Called by a mouse event. Sets the instance variable to the current mouse position.
     private void setMousePosition(MouseEvent pMouseEvent){
         this.mouseX = pMouseEvent.getX();
         this.mouseY = pMouseEvent.getY();
@@ -493,21 +458,24 @@ public class Window
     }
 
     /**
-     *  The background color of the window will be changed to specified color
+     * Changes the background color of the window to the specified color.
      *
      * @param pColor The new background color
      */
     public void setColor(Color pColor){
-        ((Pane)scene.getRoot()).setBackground(new Background(new BackgroundFill(pColor, CornerRadii.EMPTY, Insets.EMPTY)));
+        if(pColor == null){
+            return;
+        }
         this.bgColor = pColor;
+        jltk.util.FxThread.run(() -> this.rootPane.setBackground(new Background(new BackgroundFill(pColor, CornerRadii.EMPTY, Insets.EMPTY))));
     }
 
     /**
-     * The background color of the window will be changed to specified rgb-color
+     * Changes the background color of the window to the specified RGB color.
      *
-     * @param pRed the red proportion (must be between 0 and 1)
-     * @param pGreen the green proportion (must be between 0 and 1)
-     * @param pBlue the blue proportion (must be between 0 and 1)
+     * @param pRed The red part (between 0 and 1)
+     * @param pGreen The green part (between 0 and 1)
+     * @param pBlue The blue part (between 0 and 1)
      */
     public void setColor(double pRed, double pGreen, double pBlue)
     {
@@ -515,28 +483,26 @@ public class Window
     }
 
     /**
-    The background color of the window will be changed. As parameter you can use the color name 
-    from the javafx.scene.paint.Color field https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html#field.summary
-    For example setColor("ALICEBLUE") or setColor("blue").
-
-    @param pColor the new background color color
+     * Changes the background color of the window. As parameter you can use the name of a color, e.g. "blue", "red", "lightgreen" or "aliceblue"
+     * (all color names of the JavaFX class javafx.scene.paint.Color), or a web color like "#ff8800".
+     *
+     * @param pColor The new background color
      */
     public void setColor(String pColor)
     {
         try{ 
-            // Get static (.get(null)) field from javafx.scene.paint.Color and convert it to Color. 
-            Color lColor = (Color) javafx.scene.paint.Color.class.getDeclaredField(pColor.toUpperCase()).get(null);
+            Color lColor = javafx.scene.paint.Color.web(pColor.trim()); // color name or web color like "#ff8800"
             if(lColor != null){
                 this.setColor(lColor);
 
             }
         }catch(Exception e){
-            System.out.println("setColor: "+pColor+" is not a valid color.");
+            System.out.println("jltk: \"" + pColor + "\" ist keine gültige Farbe (setColor).");
         }
     }
 
     /**
-     * Return the current Backgroundcolor of this window
+     * Returns the current background color of this window.
      *
      * @return The background color
      */
@@ -550,21 +516,21 @@ public class Window
     }
 
     /**
-     * Return true, if this windows currently has the focus.
+     * Returns true, if this window currently has the focus.
      *
-     * @return Der Rückgabewert
+     * @return true, if this window has the focus
      */
     public boolean hasFocus(){
         return this.hasFocus;
     }
 
     /**
-     * Specify if this window is always on top of every other window.
+     * Specifies whether this window always stays in front of all other windows.
      *
-     * @param true: always on top is activate, false: always on top is deactivate
+     * @param pOnTop true: the window always stays in front, false: normal behaviour
      */
     public void alwaysOnTop(boolean pOnTop){
-        jFrame.setAlwaysOnTop(pOnTop);
+        SwingUtilities.invokeLater(() -> this.jFrame.setAlwaysOnTop(pOnTop));
     }
 
     /**
@@ -572,8 +538,10 @@ public class Window
      *
      */
     public void toFront(){
-        this.jFrame.toFront();
-        this.jFrame.repaint();
+        SwingUtilities.invokeLater(() -> {
+                this.jFrame.toFront();
+                this.jFrame.repaint();
+            });
     }
 
     /**
@@ -581,11 +549,11 @@ public class Window
      *
      */
     public void clear(){
-        canvas.getGraphicsContext2D().clearRect(0, 0, this.getWidth(), this.getHeight());
+        jltk.util.FxThread.run(() -> this.canvas.getGraphicsContext2D().clearRect(0, 0, this.canvas.getWidth(), this.canvas.getHeight()));
     }
 
     /**
-     * The GraphicsOCntext of the canvas. Used by the pen.
+     * Returns the GraphicsContext of the canvas. Used by the pens. (For internal use)
      *
      */
     protected GraphicsContext g(){
@@ -593,8 +561,9 @@ public class Window
     }  
 
     /**
-     * Set the attribute appInstance to an instance of a subclass of App, which use this screen.
+     * Sets the app (object of a subclass of App), which uses this window. (For internal use)
      *
+     * @param pInstance The app
      */
     protected void setAppInstance(App pInstance){
         this.appInstance = pInstance;
@@ -619,33 +588,22 @@ public class Window
     }
 
     /**
-     * Showing a grid for this windows. You can change the width between two ticks by changing the
-     * attribute gridXTicks and gridYTicks.
+     * Shows a grid with labeled lines on this window, which helps to find coordinates. You can change
+     * the distance between two lines with the attributes gridXTicks and gridYTicks (before calling
+     * this method). The grid does not react to the mouse, so gui elements below it can still be used.
      *
      */
     public void showGrid(){
-        for(int i = 0;i<this.getWidth();i=i+this.gridXTicks){
-            Line vLine = new Line(i, 0, i, this.getHeight());
-            vLine.setStroke(Color.GRAY);
-            Text label = new Text(i+1, 10,i+"");
-            label.setFont(Font.font(Font.getDefault().getFamily(),FontWeight.LIGHT,10));
-            this.addComponent(vLine);
-            this.addComponent(label);
-            this.grid.add(vLine);
-            this.grid.add(label);
-        }
-        for(int i = this.gridYTicks;i<this.getHeight();i=i+this.gridYTicks){
-            Line hLine = new Line(0, i, this.getWidth(),i);
-            hLine.setStroke(Color.GRAY);
-            Text label = new Text(0, i+10,i+"");
-            label.setFont(Font.font(Font.getDefault().getFamily(),FontWeight.LIGHT,10));
-            this.addComponent(hLine);
-            this.addComponent(label);
-            this.grid.add(hLine);
-            this.grid.add(label);
-        }
-        this.gridToFront();
-
+        jltk.util.FxThread.run(() -> {
+                if(this.grid == null){
+                    this.grid = new Group();
+                    this.grid.setMouseTransparent(true);
+                    this.rootPane.getChildren().add(this.grid);
+                }
+                this.buildGrid();
+                this.grid.setVisible(true);
+                this.grid.toFront();
+            });
     }
 
     /**
@@ -653,35 +611,68 @@ public class Window
      *
      */
     public void hideGrid(){
-        for(Node node : this.grid){
-            node.setVisible(false);
-        }
+        jltk.util.FxThread.run(() -> {
+                if(this.grid != null){
+                    this.grid.setVisible(false);
+                }
+            });
     }
 
     /**
-     * Put the grid in the foreground.
+     * Puts the grid in the foreground. (For internal use)
      *
      */
     protected void gridToFront(){
-        if(!this.grid.isEmpty()){
-            for(Node node: this.grid){
-                Platform.runLater(
-                    () -> {
-                        node.toFront();
-                    }
-                );
+        jltk.util.FxThread.run(() -> {
+                if(this.grid != null){
+                    this.grid.toFront();
+                }
+            });
+    }
 
-            }
+    /**
+     * Creates the lines and labels of the grid for the current size of the window.
+     * Must be called on the JavaFX thread. (For internal use)
+     */
+    private void buildGrid(){
+        this.grid.getChildren().clear();
+        double width = this.scene.getWidth();
+        double height = this.scene.getHeight();
+        int xTicks = Math.max(5, this.gridXTicks);
+        int yTicks = Math.max(5, this.gridYTicks);
+        Font font = Font.font(Font.getDefault().getFamily(), FontWeight.LIGHT, 10);
+        for(int i = 0; i < width; i = i + xTicks){
+            Line vLine = new Line(i, 0, i, height);
+            vLine.setStroke(Color.GRAY);
+            Text label = new Text(i + 1, 10, i + "");
+            label.setFont(font);
+            this.grid.getChildren().addAll(vLine, label);
+        }
+        for(int i = yTicks; i < height; i = i + yTicks){
+            Line hLine = new Line(0, i, width, i);
+            hLine.setStroke(Color.GRAY);
+            Text label = new Text(0, i + 10, i + "");
+            label.setFont(font);
+            this.grid.getChildren().addAll(hLine, label);
         }
     }
 
     /**
-     * Set the title of this window to the specified name.
+     * Rebuilds the grid after the size of the window has changed, if it is visible. (For internal use)
+     */
+    private void rebuildGridIfVisible(){
+        if(this.grid != null && this.grid.isVisible()){
+            this.buildGrid();
+        }
+    }
+
+    /**
+     * Sets the title of this window.
      *
      * @param pTitle The new window title
      */
     public void setTitle(String pTitle){
-        this.jFrame.setTitle(pTitle);
+        SwingUtilities.invokeLater(() -> this.jFrame.setTitle(pTitle));
     }
 
 }

@@ -28,13 +28,14 @@ LICENSE.txt file that accompanied this code.
  * access. If there is no current object, hasAccess() returns false.
  * <p>The behaviour corresponds to the class List of the NRW Zentralabitur.</p>
  *
+ * @param <ContentType> The type of the managed objects
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class List<ContentType>
 {
     private Node first, last, current;
-    public String seperator = ";";
+    private String separator = ";";
 
     // Inner class Node. It uses ContentType of the surrounding class List,
     // so it needs no own type parameter.
@@ -331,9 +332,24 @@ public class List<ContentType>
     }
 
     /**
-     * Returns the string representation of this list. To represent an object, its
-     * toString() method is used. The objects are separated by the value of the attribute
-     * seperator (default: semicolon). (Not part of the NRW specification.)
+     * Sets the string which separates the objects in the string representation
+     * of this list (see toString()). The default is a semicolon.
+     * (Not part of the NRW specification.)
+     *
+     * @param pSeparator The new separator
+     */
+    public void setSeparator(String pSeparator)
+    {
+        if (pSeparator != null)
+        {
+            this.separator = pSeparator;
+        }
+    }
+
+    /**
+     * Returns the string representation of this list, starting with the first object. To
+     * represent an object, its toString() method is used. The objects are separated by a
+     * semicolon (see setSeparator(String)). (Not part of the NRW specification.)
      *
      * @return The string representation of this list.
      */
@@ -343,7 +359,11 @@ public class List<ContentType>
         Node tmp = this.first;
         while (tmp != null)
         {
-            text.append(tmp.getContent().toString()).append(this.seperator);
+            text.append(tmp.getContent().toString());
+            if (tmp.getNext() != null)
+            {
+                text.append(this.separator);
+            }
             tmp = tmp.getNext();
         }
         return text.toString();

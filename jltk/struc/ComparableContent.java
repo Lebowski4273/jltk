@@ -40,8 +40,9 @@ LICENSE.txt file that accompanied this code.
  * </pre>
  * <p>The behaviour corresponds to the interface ComparableContent of the NRW Zentralabitur.</p>
  *
+ * @param <ContentType> The type of the objects, with which this object is compared
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public interface ComparableContent<ContentType>
 {

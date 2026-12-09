@@ -23,10 +23,15 @@ LICENSE.txt file that accompanied this code.
 import jltk.*;
 
 /**
- * The Video class represents a video in the gui. You can use a video from file or web.
- * 
+ * Shows and plays a video (e.g. mp4) or plays a sound (e.g. mp3) from a file or from the web.
+ * <pre>
+ * Video video = new Video(10, 10, 320, "film.mp4");
+ * video.play();
+ * </pre>
+ * <p>Events: <i>none</i></p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Video extends Component
 {
@@ -36,14 +41,13 @@ public class Video extends Component
     private double width, height;
 
     /**
-     * Creates a video view with the specified size. As video path you can use a 
-     * file path or an url.
+     * Creates a video with the specified size on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the Video
-     * @param pHeight The height of the Video
-     * @param pVideoPath A file or url
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the video
+     * @param pHeight The height of the video
+     * @param pVideoPath The file name (relative to the project folder or absolute) or web address of the video (e.g. mp4)
      */
     public Video(double pLeft, double pTop, double pWidth, double pHeight, String pVideoPath)
     {
@@ -51,13 +55,13 @@ public class Video extends Component
     }
 
     /**
-     * Creates a video view with the specified width. The height is scaled to preserve ratio. 
-     * As video path you can use a file path or an url.
+     * Creates a video with the specified width on the default window (see Window.getDefaultWindow()).
+     * The height keeps the aspect ratio.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the Video
-     * @param pVideoPath A file or url
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the video
+     * @param pVideoPath The file name (relative to the project folder or absolute) or web address of the video (e.g. mp4)
      */
     public Video(double pLeft, double pTop, double pWidth, String pVideoPath)
     {
@@ -65,13 +69,13 @@ public class Video extends Component
     }
 
      /**
-     * Creates a video view on the specified window with the specified width. The height 
-     * is scaled to preserve ratio. As video path you can use a file path or an url.
+     * Creates a video with the specified width on the specified window. The height keeps the aspect ratio.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the Video
-     * @param pVideoPath A file or url
+     * @param pWindow The window, on which the video is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the video
+     * @param pVideoPath The file name (relative to the project folder or absolute) or web address of the video (e.g. mp4)
      */
     public Video(Window pWindow, double pLeft, double pTop, double pWidth, String pVideoPath)
     {
@@ -79,14 +83,14 @@ public class Video extends Component
     }
 
     /**
-     * Creates a video view on the specified window with the specified size. As video path
-     * you can use a file path or an url. 
+     * Creates a video with the specified size on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the Video
-     * @param pHeight The height of the Video
-     * @param pVideoPath A file or url
+     * @param pWindow The window, on which the video is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the video
+     * @param pHeight The height of the video
+     * @param pVideoPath The file name (relative to the project folder or absolute) or web address of the video (e.g. mp4)
      */
     public Video(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pVideoPath)
     {
@@ -110,111 +114,117 @@ public class Video extends Component
 
     }
     /**
-     * Set the new width of this media to the specified value.
+     * Sets the width of the video.
      *
-     * @param pWidth The new width of this component
+     * @param pWidth The new width
      */
     public void setWidth(double pWidth){
-        this.fxMediaView.setFitWidth(pWidth);
-        this.width= pWidth;
+        jltk.util.FxThread.run(() -> {
+            this.fxMediaView.setFitWidth(pWidth);
+            this.width= pWidth;
+            });
     }
 
     /**
-     * Set the new height of this media to the specified value.
+     * Sets the height of the video.
      *
-     * @param pHeight The new height of this component
+     * @param pHeight The new height
      */
     public void setHeight(double pHeight){
-        this.fxMediaView.setFitHeight(pHeight);
-        this.height = pHeight;
+        jltk.util.FxThread.run(() -> {
+            this.fxMediaView.setFitHeight(pHeight);
+            this.height = pHeight;
+            });
     }
 
     /**
-    Sets the new size of the media.
-    @param pWidth the new width
-    @param pHeight the new height
+     * Sets the size of the video.
+     *
+     * @param pWidth The new width
+     * @param pHeight The new height
      */
     public void setSize(double pWidth, double pHeight)
     {
-        this.setWidth(pWidth);
-        this.setHeight(pHeight);
-        this.width = pWidth;
-        this.height = pHeight;
+        jltk.util.FxThread.run(() -> {
+            this.setWidth(pWidth);
+            this.setHeight(pHeight);
+            this.width = pWidth;
+            this.height = pHeight;
+            });
     }
     
     
     /**
-     * Return the Duration of this video in seconds
-     * 
-     * @return The video duration in second
+     * Returns the duration of the video in seconds. While the video is still loading, the value may be unknown (NaN).
+     *
+     * @return The duration in seconds
      */
     public double getDuration(){
-        return this.fxMedia.getDuration().toSeconds();
+        return jltk.util.FxThread.get(() -> this.fxMedia.getDuration().toSeconds());
     }
     
     /**
-     * Return the current time in seconds
+     * Returns the current playing position in seconds.
      *
-     * @return The current time
+     * @return The current time in seconds
      */
     public double getCurrentTime(){
-        return this.fxMediaPlayer.getCurrentTime().toSeconds();
+        return jltk.util.FxThread.get(() -> this.fxMediaPlayer.getCurrentTime().toSeconds());
     }
     
     /**
-     * Return the current video playback volume.
+     * Returns the volume (between 0 and 1).
      *
-     * @return The video playback volume
+     * @return The volume
      */
     public double getVolume(){
-        return this.fxMediaPlayer.getVolume();
+        return jltk.util.FxThread.get(() -> this.fxMediaPlayer.getVolume());
     }
     
     /**
-     * Starts playing the video.
-     *
+     * Starts or continues playing the video.
      */
     public void play(){
-        this.fxMediaPlayer.play();
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.play());
     }
-    
-    public void autoplay(){
-        this.fxMediaPlayer.setAutoPlay(true);
-    }
-    
-     /**
-     * Stops playing the video. (Reset everything to start)
-     *
-     */
-    public void stop(){
-        this.fxMediaPlayer.stop();
-    }
-    
-     /**
-     * Pauses playing the video.
-     *
-     */
-    public void pause(){
-        this.fxMediaPlayer.pause();
-    }
-    
-    // /**
-     // * Sets the current time of the video (seek)
-     // *
-     // * @param pStartTime The current time
-     // */
-    // public void setTime(double pTime){
-        // this.fxMediaPlayer.seek(new javafx.util.Duration(pTime*1000));
-    // }
-    
     
     /**
-     * Set the video playback volume. By default volume is 1.0.
+     * The video starts playing automatically as soon as it is loaded.
+     */
+    public void autoplay(){
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.setAutoPlay(true));
+    }
+    
+     /**
+     * Stops the video and goes back to the beginning.
+     */
+    public void stop(){
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.stop());
+    }
+    
+     /**
+     * Pauses the video. play() continues at the same position.
+     */
+    public void pause(){
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.pause());
+    }
+    
+    /**
+     * Jumps to the specified time of the video.
      *
-     * @param pVolume The video playback volume
+     * @param pSeconds The time in seconds from the beginning of the video
+     */
+    public void setCurrentTime(double pSeconds){
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.seek(javafx.util.Duration.seconds(Math.max(0, pSeconds))));
+    }
+
+    /**
+     * Sets the volume between 0 (silent) and 1 (maximum, default).
+     *
+     * @param pVolume The volume
      */
     public void setVolume(double pVolume){
-        this.fxMediaPlayer.setVolume(pVolume);
+        jltk.util.FxThread.run(() -> this.fxMediaPlayer.setVolume(pVolume));
     }
     
     

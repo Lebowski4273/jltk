@@ -23,12 +23,12 @@ LICENSE.txt file that accompanied this code.
 import jltk.*;
 
 /**
- * A slider ist used to select a numeric value  from a continuous or discrete range.
- * 
- * events: changed
- * 
+ * A slider to choose a number from a range by moving a knob. If the width is smaller than the height,
+ * the slider is vertical.
+ * <p>Events (see the set-methods): value changed (setOnChanged).</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Slider extends Control
 {
@@ -36,15 +36,15 @@ public class Slider extends Control
     private String onChanged ="";
 
     /**
-     * Creates the slider on the specified postion.
+     * Creates a slider on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the slider
      * @param pHeight The height of the slider
-     * @param pMin The minimal value of the slider
-     * @param pMax The maximal value of the slider
-     * @param pStep The amount to step by
+     * @param pMin The minimum value
+     * @param pMax The maximum value
+     * @param pInitialValue The value at the beginning
      */
     public Slider(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue)
     {
@@ -52,16 +52,16 @@ public class Slider extends Control
     }
 
     /**
-     * Creates the spinner on the specified postion.
+     * Creates a slider on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the spinner
-     * @param pHeight The height of the spinner
-     * @param pMin The minimal value of the spinner
-     * @param pMax The maximal value of the spinner
-     * @param pInitialValue  Value shown on start.
-     * @param pStep The amount to step by
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the slider
+     * @param pHeight The height of the slider
+     * @param pMin The minimum value
+     * @param pMax The maximum value
+     * @param pInitialValue The value at the beginning
+     * @param pStep The step for increment() and decrement() (and the arrow keys)
      */
     public Slider(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue, double pStep)
     {
@@ -69,17 +69,16 @@ public class Slider extends Control
     }
 
     /**
-     * Creates the spinner at the specified position
+     * Creates a slider on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the spinner
-     * @param pHeight The height of the spinner
-     * @param pWindow The window, the spinner should be placed
-     * @param pMin The minimal value of the spinner
-     * @param pMax The maximal value of the spinner
-     * @param pInitialValue  Value shown on start.
-     * @param pStep The amount to step by
+     * @param pWindow The window, on which the slider is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the slider
+     * @param pHeight The height of the slider
+     * @param pMin The minimum value
+     * @param pMax The maximum value
+     * @param pInitialValue The value at the beginning
      */
     public Slider(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue)
     {
@@ -94,17 +93,17 @@ public class Slider extends Control
     }
 
     /**
-     * Creates the spinner at the specified position
+     * Creates a slider on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the spinner
-     * @param pHeight The height of the spinner
-     * @param pWindow The window, the spinner should be placed
-     * @param pMin The minimal value of the spinner
-     * @param pMax The maximal value of the spinner
-     * @param pInitialValue  Value shown on start.
-     * @param pStep The amount to step by
+     * @param pWindow The window, on which the slider is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the slider
+     * @param pHeight The height of the slider
+     * @param pMin The minimum value
+     * @param pMax The maximum value
+     * @param pInitialValue The value at the beginning
+     * @param pStep The step for increment() and decrement() (and the arrow keys)
      */
     public Slider(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax, double pInitialValue, double pStep)
     {
@@ -116,157 +115,191 @@ public class Slider extends Control
     }
 
     /**
-     * Sets the name of the method, which will be invoked,
-     * if the slider is changed
+     * Sets the name of the method, which is invoked when the value of the slider changes.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnChanged(String pMethodName){
         this.onChanged = pMethodName;
     }
 
     /**
-     * Attempts to increment the slider by one step.
-     *
+     * Increases the value by one step.
      */
     public void increment(){
-        this.fxSlider.increment();
+        jltk.util.FxThread.run(() -> this.fxSlider.increment());
     }
 
     /**
-     * Attempts to increment the slider by one step.
-     *
+     * Decreases the value by one step.
      */
     public void decrement(){
-        this.fxSlider.decrement();
+        jltk.util.FxThread.run(() -> this.fxSlider.decrement());
     }
 
     /**
-     * Returns the current value as integer
+     * Returns the current value as integer (the decimal places are cut off).
      *
-     * @return the current value of the slider
+     * @return The current value
      */
     public int getValueAsInteger(){
-        return (int) this.fxSlider.getValue();
+        return jltk.util.FxThread.get(() -> (int) this.fxSlider.getValue());
     }
 
     /**
-     * Returns the current value as double
+     * Returns the current value.
      *
-     * @return the current value of the slider
+     * @return The current value
      */
     public double getValueAsDouble(){
-        return  this.fxSlider.getValue();
+        return jltk.util.FxThread.get(() -> this.fxSlider.getValue());
     }
 
     /**
-     * Sets the value of the slider to the specified value.
+     * Sets the value of the slider.
      *
-     * @param pValue New value of the slider
+     * @param pValue The new value
      */
     public void setValue(double pValue){
-        this.fxSlider.adjustValue(pValue);
+        jltk.util.FxThread.run(() -> this.fxSlider.adjustValue(pValue));
     }
 
     /**
-     * Show tick marks. 
-     *
+     * Shows tick marks.
      */
     public void showTickMarks(){
-        this.fxSlider.setShowTickMarks(true);
+        jltk.util.FxThread.run(() -> this.fxSlider.setShowTickMarks(true));
     }
 
     /**
-     * Hide tick marks. 
-     *
+     * Hides the tick marks.
      */
     public void hideTickMarks(){
-        this.fxSlider.setShowTickMarks(false);
+        jltk.util.FxThread.run(() -> this.fxSlider.setShowTickMarks(false));
     }
 
     /**
-     * Show tick labels. 
-     *
+     * Shows the numbers at the labeled ticks.
      */
     public void showTickLabels(){
-        this.fxSlider.setShowTickLabels(true);
+        jltk.util.FxThread.run(() -> this.fxSlider.setShowTickLabels(true));
     }
 
     /**
-     * Hide tick labels. 
-     *
+     * Hides the numbers at the labeled ticks.
      */
     public void hideTickLabels(){
-        this.fxSlider.setShowTickLabels(false);
+        jltk.util.FxThread.run(() -> this.fxSlider.setShowTickLabels(false));
     }
 
     /**
-     * Sets the ditance between two labled ticks.
+     * Sets the distance between two labeled ticks (in units of the slider value).
      *
-     * @param pDistance The distance between two labled ticks.
+     * @param pDistance The distance between two labeled ticks
      */
+    public void setLabeledTickDistance(double pDistance){
+        jltk.util.FxThread.run(() -> this.fxSlider.setMajorTickUnit(pDistance));
+    }
+
+    /**
+     * Sets the number of unlabeled ticks between two labeled ticks.
+     *
+     * @param pCount The number of unlabeled ticks
+     */
+    public void setUnlabeledTickCount(int pCount){
+        jltk.util.FxThread.run(() -> this.fxSlider.setMinorTickCount(pCount));
+    }
+
+    /**
+     * Enables "snap to ticks": the value of the slider is always the value of a tick.
+     */
+    public void enableSnapping(){
+        jltk.util.FxThread.run(() -> this.fxSlider.setSnapToTicks(true));
+    }
+
+    /**
+     * Disables "snap to ticks": the slider can be moved continuously.
+     */
+    public void disableSnapping(){
+        jltk.util.FxThread.run(() -> this.fxSlider.setSnapToTicks(false));
+    }
+
+    /**
+     * Sets the distance between two labeled ticks.
+     *
+     * @param pDistance The distance between two labeled ticks
+     * @deprecated Use setLabeledTickDistance(double) instead.
+     */
+    @Deprecated
     public void setLabledTickDistance(double pDistance){
-        this.fxSlider.setMajorTickUnit(pDistance);
+        this.setLabeledTickDistance(pDistance);
     }
 
     /**
-     * Set the amount of unlabled ticks between two labled
-     * ticks.
+     * Sets the number of unlabeled ticks between two labeled ticks.
      *
-     * @param pCount The number of unlabled ticks.
+     * @param pCount The number of unlabeled ticks
+     * @deprecated Use setUnlabeledTickCount(int) instead.
      */
+    @Deprecated
     public void setUnlabledTickCount(int pCount){
-        this.fxSlider.setMinorTickCount(pCount);
+        this.setUnlabeledTickCount(pCount);
     }
 
     /**
-     * Enables "snap to tick. The value of the slider will
-     * be align to a tick.
-     */
-    public void enableSnaping(){
-        this.fxSlider.setSnapToTicks(true);
-    }
-
-    /**
-     * Disables "snap to tick". The slider can be move
-     * continously.
-     */
-    public void disableSnaping(){
-        this.fxSlider.setSnapToTicks(false);
-    }
-
-    /**
-     * Sets the minimum value represented by this slider
+     * Enables "snap to ticks".
      *
-     * @param pMin Slider minium value
+     * @deprecated Use enableSnapping() instead.
+     */
+    @Deprecated
+    public void enableSnaping(){
+        this.enableSnapping();
+    }
+
+    /**
+     * Disables "snap to ticks".
+     *
+     * @deprecated Use disableSnapping() instead.
+     */
+    @Deprecated
+    public void disableSnaping(){
+        this.disableSnapping();
+    }
+
+    /**
+     * Sets the minimum value of the slider.
+     *
+     * @param pMin The minimum value
      */
     public void setMinValue(double pMin){
-        this.fxSlider.setMin(pMin);
+        jltk.util.FxThread.run(() -> this.fxSlider.setMin(pMin));
     }
 
     /**
-     * Sets the maximal value represented by this slider
+     * Sets the maximum value of the slider.
      *
-     * @param pMax Slider maximum value
+     * @param pMax The maximum value
      */
     public void setMaxValue(double pMax){
-        this.fxSlider.setMax(pMax);
+        jltk.util.FxThread.run(() -> this.fxSlider.setMax(pMax));
     }
 
     /**
-     * Gets the minimum value represented by this slider
+     * Returns the minimum value of the slider.
      *
-     * @return Slider minimum value
+     * @return The minimum value
      */
     public double getMinValue(){
-        return this.fxSlider.getMin();
+        return jltk.util.FxThread.get(() -> this.fxSlider.getMin());
     }
 
     /**
-     * Gets the maximal value represented by this slider
+     * Returns the maximum value of the slider.
      *
-     * @return Slider maximal value
+     * @return The maximum value
      */
     public double getMaxValue(){
-        return this.fxSlider.getMax();
+        return jltk.util.FxThread.get(() -> this.fxSlider.getMax());
     }
 
 }

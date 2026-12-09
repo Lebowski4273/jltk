@@ -23,12 +23,12 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * A ListView contains objects line by line
- * 
- * events: itemSelected, itemEdited
- * 
+ * A list shows items (texts) line by line. The user can select one or more items and, if enabled,
+ * edit them. The first item has the index 0.
+ * <p>Events (see the set-methods): item selected (setOnItemSelected), item edited (setOnItemEdited).</p>
+ *
  * @author Martin Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class ListView extends Control
 {
@@ -36,12 +36,12 @@ public class ListView extends Control
     private String onItemSelected ="";
     private String onItemEdited ="";
     /**
-     * Create the ListView on the main View
+     * Creates an empty list on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
-     * @param pWidth The width of the combo box
-     * @param pHeight The height of the combo box
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
+     * @param pWidth The width of the list
+     * @param pHeight The height of the list
      */
     public ListView(double pLeft, double pTop, double pWidth, double pHeight)
     {
@@ -49,13 +49,13 @@ public class ListView extends Control
     }
 
     /**
-     * Creates the ListView
+     * Creates an empty list on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the list is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the list
      * @param pHeight The height of the list
-     * @param pWindow The window, the list should be placed
      */
     public ListView(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight)
     {
@@ -73,260 +73,257 @@ public class ListView extends Control
     }
 
     /**
-     * Appends pText to the ListView
+     * Appends a text as new last item.
      *
-     * @param pText The object to be append.
+     * @param pText The text to be appended
      */
     public void append(String pText){
-        this.fxListView.getItems().add(pText);
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().add(pText));
     }
 
     /**
-     * Appends pObject to the ListView
+     * Appends an object as new last item.
      *
-     * @param pObject The object to be append.
+     * @param pObject The object to be appended
      */
     public void append(Object pObject){
-        this.fxListView.getItems().add(pObject.toString());
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().add(pObject.toString()));
     }
 
     /**
-     * Appends the given String array to the ListView
+     * Appends all elements of the array as new items.
      *
-     * @param pArray a one-dimensiol string array
+     * @param pArray The texts to be appended
      */
     public void append(String[] pArray){
-        for(String item : pArray){
-            this.append(item);
-        }
+        jltk.util.FxThread.run(() -> {
+            for(String item : pArray){
+                this.append(item);
+            }
+            });
     }
 
     /**
-     * Appends the given array of objects to the ListView
+     * Appends all elements of the array as new items.
      *
-     * @param pArray a one-dimensiol array
+     * @param pArray The objects to be appended
      */
     public void append(Object[] pArray){
-        for(Object item : pArray){
-            this.append(item.toString());
-        }
+        jltk.util.FxThread.run(() -> {
+            for(Object item : pArray){
+                this.append(item.toString());
+            }
+            });
     }
 
     /**
-     * Inserts pText at the specified position in this ListView. Shifts the item currently at that position (if any) and any subsequent item to the bottom (adds one to their indices, first item has index 0).
+     * Inserts a text at the specified position. The item at this position and all following items
+     * move down by one.
      *
-     * @param pText The text to be add.
+     * @param pIndex The position of the new item
+     * @param pText The text to be inserted
      */
     public void insert(int pIndex, String pText){
-        this.fxListView.getItems().add(pIndex, pText);
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().add(pIndex, pText));
     }
 
     /**
-     * Inserts the string representation of pObject (.toString()) at the specified position 
-     * in this ListView. Shifts the item currently at that position (if any) and any subsequent 
-     * item to the bottom (adds one to their indices, first item has index 0).
+     * Inserts an object at the specified position. The item at this position and all following items
+     * move down by one.
      *
-     * @param pObject The object to add.
+     * @param pIndex The position of the new item
+     * @param pObject The object to be inserted
      */
     public void insert(int pIndex, Object pObject){
-        this.fxListView.getItems().add(pIndex, pObject.toString());
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().add(pIndex, pObject.toString()));
     }
 
     /**
-     * Replaces the item at the specified position in this ListView with pText (first item has index 0).
+     * Replaces the item at the specified position by a text.
      *
-     * @param pText The text to be set.
+     * @param pIndex The position of the item
+     * @param pText The new text
      */
     public void set(int pIndex, String pText){
-        this.fxListView.getItems().set(pIndex, pText);
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().set(pIndex, pText));
     }
 
     /**
-     * Replaces the item at the specified position in this ListView with the string representation 
-     * of pObject (.toString(), first item has index 0).
+     * Replaces the item at the specified position by an object.
      *
-     * @param pText The object to be set.
+     * @param pIndex The position of the item
+     * @param pObject The new object
      */
     public void set(int pIndex, Object pObject){
-        this.fxListView.getItems().set(pIndex, pObject.toString());
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().set(pIndex, pObject.toString()));
     }
 
     /**
-     * Remove the item at the specified index (first item has index 0).
+     * Removes the item at the specified position.
      *
-     * @param pIndex the Index of the item, should be removed.
+     * @param pIndex The position of the item
      */
     public void remove(int pIndex){
-        this.fxListView.getItems().remove(pIndex);
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().remove(pIndex));
     }
 
     /**
-     * Removes all entries from the ListView
-     *
+     * Removes all items.
      */
     public void removeAll(){
-        this.fxListView.getItems().clear();
-
+        jltk.util.FxThread.run(() -> this.fxListView.getItems().clear());
     }
 
     /**
-     * Selects (highlights) the item specified by pIndex
+     * Selects (highlights) the item at the specified position.
      *
-     * @param pIndex 
+     * @param pIndex The position of the item
      */
     public void select(int pIndex){
-        this.fxListView.getSelectionModel().select(pIndex);
+        jltk.util.FxThread.run(() -> this.fxListView.getSelectionModel().select(pIndex));
     }
 
     /**
-     * Deselects the item specified by pIndex
+     * Deselects the item at the specified position.
      *
-     * @param pIndex 
+     * @param pIndex The position of the item
      */
     public void deselect(int pIndex){
-        this.fxListView.getSelectionModel().clearSelection(pIndex);
+        jltk.util.FxThread.run(() -> this.fxListView.getSelectionModel().clearSelection(pIndex));
     }
 
     /**
-     * Clears the selection of all selected indices. 
+     * Removes the selection.
      */
     public void deselectAll(){
-        this.fxListView.getSelectionModel().clearSelection();
+        jltk.util.FxThread.run(() -> this.fxListView.getSelectionModel().clearSelection());
     }
 
     /**
-     * Returns true, if the given index is currently selected, otherwise false.
+     * Returns true, if the item at the specified position is selected.
      *
-     * @param pIndex The index to check as to whether it is currently selected or not
-     * @return True if the given index is selected, false otherwise
+     * @param pIndex The position of the item
+     * @return true, if the item is selected
      */
     public boolean isSelected(int pIndex){
-        return this.fxListView.getSelectionModel().isSelected(pIndex);
+        return jltk.util.FxThread.get(() -> this.fxListView.getSelectionModel().isSelected(pIndex));
     }
 
     /**
-     * Returns the index of the selected item (first item has index 0).
+     * Returns the position of the selected item. If no item is selected, -1 is returned.
      *
-     * @return The index of the selected item
+     * @return The position of the selected item or -1
      */
     public int getSelectedIndex(){
-        return this.fxListView.getSelectionModel().getSelectedIndex();
+        return jltk.util.FxThread.get(() -> this.fxListView.getSelectionModel().getSelectedIndex());
     }
 
     /**
-     * Returns an int array containing all indices of the selected items (first item has index 0).
+     * Returns the positions of all selected items (see enableMultiselect()).
      *
-     * @return int array with indices of the selected items.
+     * @return The positions of the selected items
      */
     public int[] getSelectedIndices(){
-
-        javafx.collections.ObservableList<Integer> lIndices = this.fxListView.getSelectionModel().getSelectedIndices();
-        int[] lSelectedIndices = new int[lIndices.size()];
-        for(int i = 0; i<lSelectedIndices.length;i++){
-            lSelectedIndices[i] = lIndices.get(i).intValue();
-        }
-        return lSelectedIndices;
+        return jltk.util.FxThread.<int[]>get(() -> {
+            javafx.collections.ObservableList<Integer> lIndices = this.fxListView.getSelectionModel().getSelectedIndices();
+            int[] lSelectedIndices = new int[lIndices.size()];
+            for(int i = 0; i<lSelectedIndices.length;i++){
+                lSelectedIndices[i] = lIndices.get(i).intValue();
+            }
+            return lSelectedIndices;
+            });
     }
 
     /**
-     * Returns the number of items in this ListView.
+     * Returns the number of items.
      *
-     * @return The number of items.
+     * @return The number of items
      */
     public int getSize(){
-        return this.fxListView.getItems().size();
+        return jltk.util.FxThread.get(() -> this.fxListView.getItems().size());
     }
 
     /**
-     * Returns the selected item as string.
+     * Returns the selected item as text. If no item is selected, an empty string is returned.
      *
-     * @return The string representation of the item.
+     * @return The selected item
      */
     public String getSelectedItem(){
-        try{
-            return this.fxListView.getSelectionModel().getSelectedItem().toString();
-        }catch(Exception e){
-            return "";
-        }
+        return jltk.util.FxThread.<String>get(() -> {
+            try{
+                return this.fxListView.getSelectionModel().getSelectedItem().toString();
+            }catch(Exception e){
+                return "";
+            }
+            });
     }
 
     /**
-     * Return selected items as String array
+     * Returns all selected items as string array (see enableMultiselect()).
      *
-     * @return Selected items as String array
+     * @return The selected items
      */
     public String[] getSelectedItems(){
-        //see https://docs.oracle.com/javase/8/docs/api/java/util/List.html?is-external=true#toArray-T:A-
-        return this.fxListView.getSelectionModel().getSelectedItems().toArray(new String[0]);
+        return jltk.util.FxThread.get(() -> this.fxListView.getSelectionModel().getSelectedItems().toArray(new String[0]));
     }
 
     /**
-     * Return all items as String array
+     * Returns all items as string array (text representation of each item).
      *
-     * @return All items as String array
+     * @return All items
      */
     public String[] getAllItems(){
-        //see https://docs.oracle.com/javase/8/docs/api/java/util/List.html?is-external=true#toArray-T:A-
-        return this.fxListView.getItems().toArray(new String[0]);
+        return jltk.util.FxThread.get(() -> this.fxListView.getItems().toArray(new String[0]));
     }
 
     /**
-     * Set the name of the method, which should be invoke,
-     * if an item of the ListView is selected.
+     * Sets the name of the method, which will be invoked, if an item of the list is selected.
      *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnItemSelected(String pMethodName){
         this.onItemSelected = pMethodName;
     }
 
     /**
-     * Set the name of the method, which should be invoke,
-     * if the edit of an item of the ListView is comitted.
+     * Sets the name of the method, which will be invoked, if the user has edited an item
+     * (see enableEditable()).
      *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnItemEdited(String pMethodName){
         this.onItemEdited = pMethodName;
     }
 
-    //public void select()
-
     /**
-     * Allows one or more items to be selected at a time.
-     *
+     * The user can select several items (with the control or shift key).
      */
     public void enableMultiselect(){
-        this.fxListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE);
+        jltk.util.FxThread.run(() -> this.fxListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE));
     }
 
     /**
-     * Allows one item to be selected at a time.
-     *
+     * The user can select only one item (default).
      */
     public void disableMultiselect(){
-        this.fxListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.SINGLE);
+        jltk.util.FxThread.run(() -> this.fxListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.SINGLE));
     }
 
     /**
-     * Makes the ListView editable
-     *
+     * The user can change an item with a double click (see setOnItemEdited(String)).
      */
     public void enableEditable(){
-        this.fxListView.setEditable(true);
-        this.fxListView.setCellFactory(javafx.scene.control.cell.TextFieldListCell.forListView());
+        jltk.util.FxThread.run(() -> {
+            this.fxListView.setEditable(true);
+            this.fxListView.setCellFactory(javafx.scene.control.cell.TextFieldListCell.forListView());
+            });
     }
 
     /**
-     * Makes the LiestView read-only
-     *
+     * The user cannot change the items (default).
      */
     public void disableEditable(){
-        this.fxListView.setEditable(false);
+        jltk.util.FxThread.run(() -> this.fxListView.setEditable(false));
     }
 
 }

@@ -1,20 +1,44 @@
 package jltk.util;
 
+/*
+This file is part of jltk (java learning toolkit).
+Copyright (C) 2022-2026 Martin Schulte
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+This file is subject to the Classpath exception as provided in the
+LICENSE.txt file that accompanied this code.
+ */
+
 import javafx.scene.text.*;
 import java.util.List;
 
 /**
- * Miscellaneous static helper functions
+ * Miscellaneous static helper methods, e.g. printAvailableFontNames() to print all fonts of the computer.
  *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Misc
 {
 
-    public Misc()
+    /**
+     * There are no objects of this class, all methods are static.
+     */
+    private Misc()
     {
-
     }
 
 
@@ -59,7 +83,7 @@ public class Misc
      */
     public static String toUrl(String pPath){
         if(pPath == null){
-            System.out.println("jltk: No file specified (null).");
+            System.out.println("jltk: Es wurde keine Datei angegeben (null).");
             return "";
         }
         String lower = pPath.trim().toLowerCase();
@@ -69,7 +93,7 @@ public class Misc
         }
         java.io.File file = new java.io.File(pPath);
         if(!file.exists()){
-            System.out.println("jltk: File \"" + file.getAbsolutePath() + "\" not found.");
+            System.out.println("jltk: Die Datei \"" + file.getAbsolutePath() + "\" wurde nicht gefunden.");
         }
         return file.toURI().toString();
     }

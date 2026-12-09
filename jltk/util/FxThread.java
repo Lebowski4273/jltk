@@ -35,7 +35,7 @@ import java.util.concurrent.CountDownLatch;
  * </p>
  *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class FxThread
 {
@@ -68,6 +68,36 @@ public class FxThread
         }catch(InterruptedException ie){
             Thread.currentThread().interrupt();
         }
+    }
+
+    /**
+     * Executes pSupplier on the JavaFX application thread, waits for it and returns its result.
+     * Used by get methods, which read values of visible JavaFX elements. If this method is already
+     * called on the JavaFX application thread, pSupplier is executed immediately. Because all actions
+     * are executed in the order they were requested, a get method called after a set method returns
+     * the new value. An exception thrown by pSupplier is thrown again in the calling thread.
+     *
+     * @param <T> The type of the value
+     * @param pSupplier The code that computes the result
+     * @return The result of pSupplier
+     */
+    public static <T> T get(java.util.function.Supplier<T> pSupplier){
+        if(Platform.isFxApplicationThread()){
+            return pSupplier.get();
+        }
+        final java.util.concurrent.atomic.AtomicReference<T> result = new java.util.concurrent.atomic.AtomicReference<T>();
+        final java.util.concurrent.atomic.AtomicReference<RuntimeException> error = new java.util.concurrent.atomic.AtomicReference<RuntimeException>();
+        runAndWait(() -> {
+                try{
+                    result.set(pSupplier.get());
+                }catch(RuntimeException e){
+                    error.set(e);
+                }
+            });
+        if(error.get() != null){
+            throw error.get();
+        }
+        return result.get();
     }
 
     /**

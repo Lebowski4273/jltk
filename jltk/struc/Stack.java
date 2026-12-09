@@ -28,8 +28,9 @@ LICENSE.txt file that accompanied this code.
  * is the first one that can be read (top()) and removed (pop()).
  * <p>The behaviour corresponds to the class Stack of the NRW Zentralabitur.</p>
  *
+ * @param <ContentType> The type of the managed objects
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class Stack<ContentType>
 {

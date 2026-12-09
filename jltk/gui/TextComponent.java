@@ -24,12 +24,13 @@ LICENSE.txt file that accompanied this code.
 import javafx.scene.text.*;
 
 /**
- * A abstract class for all text components
- * 
- * events: confirmed, selectionChanged, contentChanged
- * 
+ * The abstract class TextComponent is the base class of all components for text input (TextField,
+ * TextArea, PasswordField). It provides methods to set and read the content, also as numbers.
+ * <p>Events (see the set-methods): content changed (setOnContentChanged), selection changed
+ * (setOnSelectionChanged), enter pressed (setOnConfirmed).</p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public abstract class TextComponent extends Control
 {
@@ -68,233 +69,278 @@ public abstract class TextComponent extends Control
     }
 
     /**
-     * The text component gets a new text as content
-     *
-     * @param pText The new text for the text component.
+     * Constructor for the subclasses.
      */
-    public void setContent(String pText){
-        this.fxTextInputControl.setText(pText);
+    protected TextComponent()
+    {
     }
 
     /**
-     * The text component gets a new char as content
+     * Replaces the content by the specified text.
      *
-     * @param pText The new char for the text component.
+     * @param pText The new text
+     */
+    public void setContent(String pText){
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.setText(pText));
+    }
+
+    /**
+     * Replaces the content by the specified character.
+     *
+     * @param pChar The new character
      */
     public void setContent(char pChar)
     {
-        this.setContent("" + pChar);
+        jltk.util.FxThread.run(() -> this.setContent("" + pChar));
     }
 
     /**
-     * The text component gets a new integer as content
+     * Replaces the content by the specified number.
      *
-     * @param pText The new integer for the text component.
+     * @param pNumber The new number
      */
     public void setContent(int pNumber)
     {
-        this.setContent("" + pNumber);
+        jltk.util.FxThread.run(() -> this.setContent("" + pNumber));
     }
 
     /**
-     * The text component gets a new long integer as content
+     * Replaces the content by the specified number.
      *
-     * @param pText The new long integer for the text component.
+     * @param pNumber The new number
      */
     public void setContent(long pNumber)
     {
-        this.setContent("" + pNumber);
+        jltk.util.FxThread.run(() -> this.setContent("" + pNumber));
     }
 
     /**
-     * The text component gets a new decimal number (double) as content
+     * Replaces the content by the specified number.
      *
-     * @param pText The new decimal number for the text component.
+     * @param pNumber The new number
      */
     public void setContent(double pNumber)
     {
-        this.setContent("" + pNumber);
+        jltk.util.FxThread.run(() -> this.setContent("" + pNumber));
     }
 
     /**
-     * The text component gets a new decimal number (float) as content
+     * Replaces the content by the specified number.
      *
-     * @param pText The new decimal number for the text component.
+     * @param pNumber The new number
      */
     public void setContent(float pNumber)
     {
-        this.setContent("" + pNumber);
+        jltk.util.FxThread.run(() -> this.setContent("" + pNumber));
     }
     
     /**
-     * The text component gets the text representation of the given object (pObject.toString()) as content
+     * Replaces the content by the text representation of the object (pObject.toString()).
+     *
+     * @param pObject The object
      */
     public void setContent(Object pObject)
     {
-        this.setContent(pObject.toString());
+        jltk.util.FxThread.run(() -> this.setContent(pObject.toString()));
     }
 
     /**
-     * The text will be append to the end of the text component. 
+     * Appends the text to the end of the content.
      *
-     * @param pText The text, that will be append.
+     * @param pText The text to be appended
      */
     public void append(String pText){
-        this.fxTextInputControl.appendText(pText);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(pText));
     }
 
     /**
-     * The character (char) will be append to the end of the text component. 
+     * Appends the character to the end of the content.
      *
-     * @param pText The character (char), that will be append.
+     * @param pChar The character to be appended
      */
     public void append(char pChar){
-        this.fxTextInputControl.appendText(""+pChar);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(""+pChar));
     }
 
     /**
-     * The integer will be append to the end of the text component. 
+     * Appends the number to the end of the content.
      *
-     * @param pText The integer, that will be append.
+     * @param pNumber The number to be appended
      */
     public void append(int pNumber){
-        this.fxTextInputControl.appendText(""+pNumber);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(""+pNumber));
     }
 
     /**
-     * The long integer will be append to the end of the text component. 
+     * Appends the number to the end of the content.
      *
-     * @param pText The long integer, that will be append.
+     * @param pNumber The number to be appended
      */
     public void append(long pNumber){
-        this.fxTextInputControl.appendText(""+pNumber);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(""+pNumber));
     }
 
     /**
-     * The decimal number (double) will be append to the end of the text component. 
+     * Appends the number to the end of the content.
      *
-     * @param pText The double, that will be append.
+     * @param pNumber The number to be appended
      */
     public void append(double pNumber){
-        this.fxTextInputControl.appendText(""+pNumber);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(""+pNumber));
     }
 
     /**
-     * The float number will be append to the end of the text component. 
+     * Appends the number to the end of the content.
      *
-     * @param pText The float number, that will be append.
+     * @param pNumber The number to be appended
      */
     public void append(float pNumber){
-        this.fxTextInputControl.appendText(""+pNumber);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(""+pNumber));
     }
     
     /**
-     * The float number will be append to the end of the text component. 
+     * Appends the text representation of the object (pObject.toString()) to the end of the content.
      *
-     * @param pText The float number, that will be append.
+     * @param pObject The object to be appended
      */
     public void append(Object pObject){
-        this.fxTextInputControl.appendText(pObject.toString());
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.appendText(pObject.toString()));
     }
 
     /**
-     * Check, if content of this text component is an integer.
-     * 
+     * Returns the content without spaces at the beginning and the end. For decimal numbers
+     * a comma is replaced by a point (e.g. "3,5" becomes "3.5"). (For internal use)
+     *
+     * @param pDecimal true for decimal numbers (double, float)
+     * @return The prepared content
+     */
+    private String numberText(boolean pDecimal){
+        String text = this.getContentAsString();
+        if(text == null){
+            return "";
+        }
+        text = text.trim();
+        return pDecimal ? text.replace(',', '.') : text;
+    }
+
+    /**
+     * Checks, if the content of this text component is an integer (int). Spaces at the beginning
+     * and the end are ignored.
+     *
      * @return true, if the content is an integer
      */
     public boolean contentIsInteger()
     {
-        try { 
-            Integer.parseInt(this.getContentAsString()); 
-        } catch(NumberFormatException e) { 
-            return false; 
-        } catch(NullPointerException e) {
+        try{
+            Integer.parseInt(this.numberText(false));
+            return true;
+        }catch(NumberFormatException e){
             return false;
         }
-        return true;
     }
 
     /**
-     * Check, if content of this text component is an long integer.
-     * 
-     * @return true, if the content is an long integer
+     * Checks, if the content of this text component is a long integer (long). Spaces at the
+     * beginning and the end are ignored.
+     *
+     * @return true, if the content is a long integer
      */
     public boolean contentIsLongInteger()
     {
-        try { 
-            Long.parseLong(this.getContentAsString()); 
-        } catch(NumberFormatException e) { 
-            return false; 
-        } catch(NullPointerException e) {
+        try{
+            Long.parseLong(this.numberText(false));
+            return true;
+        }catch(NumberFormatException e){
             return false;
         }
-        return true;
     }
 
     /**
-     * Check, if content of this text component is an double.
-     * 
-     * @return true, if the content is an double
+     * Checks, if the content of this text component is a decimal number (double). Spaces at the
+     * beginning and the end are ignored, a decimal comma is allowed (e.g. "3,5").
+     *
+     * @return true, if the content is a double
      */
     public boolean contentIsDouble()
     {
-        try { 
-            Double.parseDouble(this.getContentAsString()); 
-        } catch(NumberFormatException e) { 
-            return false; 
-        } catch(NullPointerException e) {
+        try{
+            Double.parseDouble(this.numberText(true));
+            return true;
+        }catch(NumberFormatException e){
             return false;
         }
-        return true;
     }
 
     /**
-     * Check, if content of this text component is an float.
-     * 
-     * @return true, if the content is an float
+     * Checks, if the content of this text component is a decimal number (float). Spaces at the
+     * beginning and the end are ignored, a decimal comma is allowed (e.g. "3,5").
+     *
+     * @return true, if the content is a float
      */
     public boolean contentIsFloat()
     {
-        try { 
-            Float.parseFloat(this.getContentAsString()); 
-        } catch(NumberFormatException e) { 
-            return false; 
-        } catch(NullPointerException e) {
+        try{
+            Float.parseFloat(this.numberText(true));
+            return true;
+        }catch(NumberFormatException e){
             return false;
         }
-        return true;
     }
 
     /**
-     * Removes the current content of the text component.
+     * Removes the whole content.
      */
     public void clear(){
-        this.fxTextInputControl.setText("");
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.setText(""));
     }
 
     /**
-     * Returns the selected text in this text component
+     * Returns the selected text.
      *
-     * @return the selected text
+     * @return The selected text (empty, if nothing is selected)
      */
     public String getSelectedText(){
-        return this.fxTextInputControl.getSelectedText();
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.getSelectedText());
     }
 
-    
     /**
-     * Selects the whole text
-     *
+     * Selects the whole text.
      */
     public void selectAll(){
-        this.fxTextInputControl.selectAll();
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.selectAll());
+    }
+
+    /**
+     * Selects the characters from index pStart to index pEnd (both included). The first character
+     * has the index 0, so select(0, 2) selects the first three characters (see getSelectionStart()
+     * and getSelectionEnd()). Indices outside the text are adjusted to the text.
+     *
+     * @param pStart The index of the first selected character
+     * @param pEnd The index of the last selected character
+     */
+    public void select(int pStart, int pEnd){
+        jltk.util.FxThread.run(() -> {
+            int length = this.fxTextInputControl.getLength();
+            int start = Math.max(0, Math.min(length, pStart));
+            int end = Math.max(start, Math.min(length, pEnd + 1));
+            this.fxTextInputControl.selectRange(start, end);
+        });
+    }
+
+    /**
+     * Removes the selection. The text does not change.
+     */
+    public void deselect(){
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.deselect());
     }
 
     /**
      * Returns the number of characters in this text component.
+     *
+     * @return The number of characters
      */
     public int getLength(){
-        return this.fxTextInputControl.getLength();
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.getLength());
     }
 
     /**
@@ -303,7 +349,7 @@ public abstract class TextComponent extends Control
      * @return The index of the first selected character
      */
     public int getSelectionStart(){
-        return this.fxTextInputControl.getSelection().getStart();
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.getSelection().getStart());
     }
 
     /**
@@ -313,199 +359,245 @@ public abstract class TextComponent extends Control
      * @return The index of the last selected character
      */
     public int getSelectionEnd(){
-        return this.fxTextInputControl.getSelection().getEnd()-1;
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.getSelection().getEnd()-1);
     }
 
     /**
-     * Make the text component editable
-     *
+     * The user can change the text (default).
      */
     public void enableEdit(){
-        this.fxTextInputControl.setEditable(true);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.setEditable(true));
     }
     
     /**
-     * Make the text component read-only
-     *
+     * The user cannot change the text (read-only). The program can still change it.
      */
     public void disableEdit(){
-        this.fxTextInputControl.setEditable(false);
+        jltk.util.FxThread.run(() -> this.fxTextInputControl.setEditable(false));
     }
 
     /**
-     * Returns true if the textcomponent is editable, else false.
+     * Returns true, if the user can change the text.
+     *
+     * @return true, if the text component is editable
      */
     public boolean isEditable(){
-        return this.fxTextInputControl.isEditable();
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.isEditable());
     }
 
     /**
-     * Returns the content of the text component
-     * as string.
-     * @return The content of the textcomponent as string
+     * Returns the content as string.
+     *
+     * @return The content
      */
     public String getContentAsString(){
-        return this.fxTextInputControl.getText();
+        return jltk.util.FxThread.get(() -> this.fxTextInputControl.getText());
     }
 
     /**
-     * Returns the content of the text component as integer.
-     * @return The content of the textcomponent as integer
+     * Returns the content of the text component as integer (int). Spaces at the beginning and
+     * the end are ignored.
+     *
+     * @return The content of the text component as integer
+     * @throws NumberFormatException If the content is not an integer (see contentIsInteger())
      */
-    public int getContentAsInteger() throws ArithmeticException
+    public int getContentAsInteger()
     {
-        if (this.contentIsInteger())
-            return Integer.parseInt(this.getContentAsString());
-        else
-            throw new ArithmeticException("getContentAsInteger: "+this.getContentAsString()+" is not an integer.");
-    }
-
-    /**
-     * Returns the content of the text component as long integer.
-     * @return The content of the textcomponent as long
-     */
-    public long getContentAsLongInteger() throws ArithmeticException
-    {
-        if (this.contentIsLongInteger())
-            return Long.parseLong(this.getContentAsString());
-        else
-            throw new ArithmeticException("getContentAsLongInteger: "+this.getContentAsString()+" is not an long integer.");
-    }
-
-    /**
-     * Returns the content of the text component as double.
-     * @return The content of the textcomponent as double
-     */
-    public double getContentAsDouble() throws ArithmeticException
-    {
-        if (this.contentIsDouble())
-            return Double.parseDouble(this.getContentAsString());
-        else
-            throw new ArithmeticException("getContentAsDouble: "+this.getContentAsString()+" is not an double.");
-    }
-
-    /**
-    Returns the content of the text component as float.
-    @return The content of the textcomponent as float
-     */
-    public float getContentAsFloat() throws ArithmeticException
-    {
-        if (this.contentIsFloat())
-            return Float.parseFloat(this.getContentAsString());
-        else
-            throw new ArithmeticException("getContentAsFloat: "+this.getContentAsString()+" is not an float.");
-    }
-
-    public void setFontColor(javafx.scene.paint.Color pColor){
-        this.fxTextInputControl.setStyle("-fx-text-fill: "+pColor.toString()+";");
-    }
-
-    public void setFontColor(String pColor){
-        try{ 
-            // Get static (.get(null)) field from javafx.scene.paint.Color and convert it to Color. 
-            javafx.scene.paint.Color lColor = (javafx.scene.paint.Color) javafx.scene.paint.Color.class.getDeclaredField(pColor.toUpperCase()).get(null);
-            if(lColor != null){
-                this.setFontColor(lColor);
-            }
-        }catch(Exception e){
-            System.out.println("setFontColor: "+pColor+" is not a valid color.");
+        String text = this.numberText(false);
+        try{
+            return Integer.parseInt(text);
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("jltk: \"" + text + "\" ist keine ganze Zahl (int).");
         }
     }
 
     /**
-     * The font color of the text component will be changed to specified rgb-color
+     * Returns the content of the text component as long integer (long). Spaces at the beginning
+     * and the end are ignored.
      *
-     * @param pRed the red proportion (must be between 0 and 1)
-     * @param pGreen the green proportion (must be between 0 and 1)
-     * @param pBlue the blue proportion (must be between 0 and 1)
+     * @return The content of the text component as long
+     * @throws NumberFormatException If the content is not a long integer (see contentIsLongInteger())
+     */
+    public long getContentAsLongInteger()
+    {
+        String text = this.numberText(false);
+        try{
+            return Long.parseLong(text);
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("jltk: \"" + text + "\" ist keine ganze Zahl (long).");
+        }
+    }
+
+    /**
+     * Returns the content of the text component as decimal number (double). Spaces at the
+     * beginning and the end are ignored, a decimal comma is allowed (e.g. "3,5").
+     *
+     * @return The content of the text component as double
+     * @throws NumberFormatException If the content is not a number (see contentIsDouble())
+     */
+    public double getContentAsDouble()
+    {
+        String text = this.numberText(true);
+        try{
+            return Double.parseDouble(text);
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("jltk: \"" + text + "\" ist keine Zahl (double).");
+        }
+    }
+
+    /**
+     * Returns the content of the text component as decimal number (float). Spaces at the
+     * beginning and the end are ignored, a decimal comma is allowed (e.g. "3,5").
+     *
+     * @return The content of the text component as float
+     * @throws NumberFormatException If the content is not a number (see contentIsFloat())
+     */
+    public float getContentAsFloat()
+    {
+        String text = this.numberText(true);
+        try{
+            return Float.parseFloat(text);
+        }catch(NumberFormatException e){
+            throw new NumberFormatException("jltk: \"" + text + "\" ist keine Zahl (float).");
+        }
+    }
+
+    /**
+     * Changes the color of the text.
+     *
+     * @param pColor The new font color, e.g. javafx.scene.paint.Color.RED
+     */
+    public void setFontColor(javafx.scene.paint.Color pColor){
+        jltk.util.FxThread.run(() -> {
+            this.fxTextInputControl.setStyle("-fx-text-fill: "+pColor.toString()+";");
+            });
+    }
+
+    /**
+     * Changes the color of the text. As parameter you can use the name of a color, e.g. "blue", "red", "lightgreen" or "aliceblue"
+     * (all color names of the JavaFX class javafx.scene.paint.Color), or a web color like "#ff8800".
+     *
+     * @param pColor The new font color
+     */
+    public void setFontColor(String pColor){
+        jltk.util.FxThread.run(() -> {
+            try{ 
+                javafx.scene.paint.Color lColor = javafx.scene.paint.Color.web(pColor.trim()); // color name or web color like "#ff8800"
+                if(lColor != null){
+                    this.setFontColor(lColor);
+                }
+            }catch(Exception e){
+                System.out.println("jltk: \"" + pColor + "\" ist keine gültige Farbe (setFontColor).");
+            }
+            });
+    }
+
+    /**
+     * Changes the color of the text to the specified RGB color.
+     *
+     * @param pRed The red part (between 0 and 1)
+     * @param pGreen The green part (between 0 and 1)
+     * @param pBlue The blue part (between 0 and 1)
      */
     public void setFontColor(double pRed, double pGreen, double pBlue)
     {
-        javafx.scene.paint.Color lColor = javafx.scene.paint.Color.color(pRed, pGreen, pBlue);
-        this.setFontColor(lColor);
+        jltk.util.FxThread.run(() -> {
+            javafx.scene.paint.Color lColor = javafx.scene.paint.Color.color(pRed, pGreen, pBlue);
+            this.setFontColor(lColor);
+            });
     }
 
     /**
-     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS,
-     * Impact, Lucida Sans Unicode. You can print all available fonts of your system, if you run 
-     * jltk.util.Misc.printAvailableFontNames().
+     * Sets the font family, e.g. "Verdana", "Helvetica", "Times New Roman" or "Comic Sans MS".
+     * Which fonts exist depends on the computer: jltk.util.Misc.printAvailableFontNames() prints all
+     * available fonts.
      *
-     * @param pFont The font family
+     * @param pFontName The font family
      */
     public void setFont(String pFontName)
     {
-        this.fontFamily = pFontName;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontFamily = pFontName;
+            this.updateFont();
+            });
     }
 
     /**
-     * Returns the name of the font family (also see. setFont()).
+     * Returns the name of the font family (see setFont(String)).
      *
      * @return The font family
      * @see #setFont(String)
      * @see jltk.util.Misc#printAvailableFontNames()
      */
     public String getFont(){
-        return this.font.getFamily();
+        return jltk.util.FxThread.get(() -> this.font.getFamily());
     }
 
     /**
-     * Sets the size of the text
+     * Sets the size of the text.
      *
      * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.fontSize = pSize;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontSize = pSize;
+            this.updateFont();
+            });
     }
 
     /**
-     * Returns the currently used font size.
+     * Returns the font size.
      *
-     * @return The font size.
+     * @return The font size
      */
     public double getFontSize(){
-        return this.font.getSize();
+        return jltk.util.FxThread.get(() -> this.font.getSize());
     }
 
      /**
-     * Set the font style of this text component. 
+     * Sets the font style of the text.
      *
-     * @param pBold true if bold, else false
-     * @param pItalic true if italic, else false
-     * 
+     * @param pBold true for bold text
+     * @param pItalic true for italic text
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
-        this.fontBold = pBold;
-        this.fontItalic = pItalic;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontBold = pBold;
+            this.fontItalic = pItalic;
+            this.updateFont();
+            });
     }
     
     /**
-     * Set the name of the method which will be invoked,
-     * if the content of the text component changed .
+     * Sets the name of the method, which is invoked when the user presses enter in this component.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnConfirmed(String pMethodName){
         this.onConfirmed = pMethodName;
     }    
     
     /**
-     * Set the name of the method, which will be invoked,
-     * it the user confirms change (Enter pressed).
+     * Sets the name of the method, which is invoked when the content changes (by the user or by
+     * the program).
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnContentChanged(String pMethodName){
         this.onContentChanged = pMethodName;
     }
 
     /**
-     * Set the name of the method, which will be invoked,
-     * it the user confirms change (Enter pressed).
+     * Sets the name of the method, which is invoked when the selection changes (by the mouse,
+     * the keyboard or the program).
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnSelectionChanged(String pMethodName){
         this.onSelectionChanged = pMethodName;
     }
     /**
-     * For internal use. Creates the font from family, size and style and sets it.
+     * Creates the font from family, size and style and sets it. (For internal use)
      */
     protected void updateFont(){
         this.font = jltk.util.Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);

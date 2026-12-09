@@ -23,10 +23,11 @@ LICENSE.txt file that accompanied this code.
 import jltk.*;
 
 /**
- * A circular control which is used for indicating progress. 
+ * A circular control which is used for indicating progress. A new progress indicator shows
+ * an endless animation (see start()). With setValue(double) it shows a progress between 0 and 1.
  * 
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 08.12.2026
  */
 public class ProgressIndicator extends Control
 {
@@ -44,9 +45,6 @@ public class ProgressIndicator extends Control
     {
         this(Window.getDefaultWindow(), pLeft, pTop, pWidth, pHeight);
     }
-    
-
-  
 
     /**
      * Creates the progress indicator at the specified position
@@ -56,20 +54,56 @@ public class ProgressIndicator extends Control
      * @param pTop The vertical coordinate
      * @param pWidth The width of the progress indicator
      * @param pHeight The height of the progress indicator
-     * @param pWindow The window, the progress indicator should be placed
      */
     public ProgressIndicator(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight)
     {
         this.fxProgressIndicator = new javafx.scene.control.ProgressIndicator();
         this.init(pLeft, pTop, pWidth, pHeight, pWindow, this.fxProgressIndicator);
     }
-    
-    
-    /**public void stop(){
-         this.fxProgressIndicator.setProgress(-1);
-    }
-    
+
+    /**
+     * Shows an endless animation (spinning circle). Use it, if you do not know how long a task
+     * takes. The animation runs until setValue(...) or stop() is called.
+     */
     public void start(){
-        this.fxProgressIndicator.setProgress(1);
-    }**/
+        jltk.util.FxThread.run(() -> this.fxProgressIndicator.setProgress(javafx.scene.control.ProgressIndicator.INDETERMINATE_PROGRESS));
+    }
+
+    /**
+     * Stops the endless animation and shows an empty progress indicator (value 0).
+     */
+    public void stop(){
+        jltk.util.FxThread.run(() -> this.fxProgressIndicator.setProgress(0));
+    }
+
+    /**
+     * Returns true, if the endless animation is running (see start()).
+     *
+     * @return true, if the animation is running
+     */
+    public boolean isRunning(){
+        return jltk.util.FxThread.get(() -> this.fxProgressIndicator.isIndeterminate());
+    }
+
+    /**
+     * Sets the progress: 0 means nothing done, 1 means finished (100 %). Values below 0 are
+     * set to 0, values above 1 are set to 1. An endless animation stops.
+     *
+     * @param pValue The progress between 0 and 1
+     */
+    public void setValue(double pValue){
+        double value = Math.max(0, Math.min(1, pValue));
+        jltk.util.FxThread.run(() -> this.fxProgressIndicator.setProgress(value));
+    }
+
+    /**
+     * Returns the progress between 0 (nothing done) and 1 (finished). During the endless
+     * animation -1 is returned.
+     *
+     * @return The progress between 0 and 1, or -1
+     */
+    public double getValue(){
+        return jltk.util.FxThread.get(() -> this.fxProgressIndicator.getProgress());
+    }
+
 }

@@ -23,11 +23,11 @@ LICENSE.txt file that accompanied this code.
 import jltk.*;
 
 /**
- * A linear control which is used for indicating progress.  
- * Often used to indicate the progress of a task.
- * 
+ * A bar, which shows the progress of a task (e.g. a download or a countdown).
+ * <p>Events: <i>none</i></p>
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public class ProgressBar extends Control
 {
@@ -35,10 +35,10 @@ public class ProgressBar extends Control
     private double min, max, value;
 
     /**
-     * Creates the progress bar on the specified postion. The minimal value is 0 and the maximal value is 1.
+     * Creates a progress bar with the range 0 to 1 on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the progress bar
      * @param pHeight The height of the progress bar
      */
@@ -48,14 +48,14 @@ public class ProgressBar extends Control
     }
 
     /**
-     * Creates the progress bar on the specified postion.
+     * Creates a progress bar on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the progress bar
      * @param pHeight The height of the progress bar
-     * @param pMin The minimal value of the progress bar
-     * @param pMax The maximal value of the progress bar
+     * @param pMin The value for an empty bar
+     * @param pMax The value for a full bar
      */
     public ProgressBar(double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax)
     {
@@ -63,16 +63,15 @@ public class ProgressBar extends Control
     }
 
     /**
-     * Creates the progress bar at the specified position
+     * Creates a progress bar on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the progress bar is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the progress bar
      * @param pHeight The height of the progress bar
-     * @param pWindow The window, the progress bar should be placed
-     * @param pMin The minimal value of the progress bar
-     * @param pMax The maximal value of the progress bar
-
+     * @param pMin The value for an empty bar
+     * @param pMax The value for a full bar
      */
     public ProgressBar(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, double pMin, double pMax)
     {
@@ -83,85 +82,81 @@ public class ProgressBar extends Control
     }
 
     /**
-     * Attempts to increment the progress bar by the given value
+     * Increases the value by pValue (not above the maximum).
      *
+     * @param pValue The amount to add
      */
     public void increment(double pValue){
-        this.setValue(this.getValue()+pValue);
+        jltk.util.FxThread.run(() -> this.setValue(this.getValue()+pValue));
     }
 
     /**
-     * Attempts to decrement the progress bar by the given value.
+     * Decreases the value by pValue (not below the minimum).
      *
+     * @param pValue The amount to subtract
      */
     public void decrement(double pValue){
-        this.setValue(this.getValue()-pValue);
+        jltk.util.FxThread.run(() -> this.setValue(this.getValue()-pValue));
     }
 
     /**
-     * Returns the current value of the progress bar
+     * Returns the current value.
      *
-     * @return the current value of the progress bar
+     * @return The current value
      */
     public double getValue(){
-        return value;
+        return jltk.util.FxThread.get(() -> value);
     }
 
     /**
-     * Sets the value of the progress bar to the specified value. 
-     * The value mus between the minimal and maximal value of the progress bar.
-     * A value smaller than the minmal value is interpreted as minimal value. 
-     * A value greater than the maximum value is interpreted as maximum value.
+     * Sets the value. Values below the minimum are set to the minimum, values above the maximum to the maximum.
      *
-     * @param pValue New value of the progress bar.
+     * @param pValue The new value
      */
     public void setValue(double pValue){
         this.value = Math.max(this.min, Math.min(this.max, pValue));
         double progress = this.mapValue(this.value);
         javafx.application.Platform.runLater(() ->this.fxProgressBar.setProgress(progress));
-        //System.out.println("Value: "+pValue +" Map: "+this.mapValue(pValue)+" Progress: "+this.fxProgressBar.getProgress()+"!!!");
-        //javafx.application.Platform.runLater(() ->System.out.println("$$$"+this.fxProgressBar.getProgress()));
     }
 
     /**
-     * Sets the minimum value represented by this progress bar
+     * Sets the value for an empty bar.
      *
-     * @param pMin ProgressBar minium value
+     * @param pMin The minimum value
      */
     public void setMinValue(double pMin){
-        this.min = pMin;
+        jltk.util.FxThread.run(() -> this.min = pMin);
     }
 
     /**
-     * Sets the maximal value represented by this progress bar
+     * Sets the value for a full bar.
      *
-     * @param pMax ProgressBar maximum value
+     * @param pMax The maximum value
      */
     public void setMaxValue(double pMax){
-        this.max = pMax;
+        jltk.util.FxThread.run(() -> this.max = pMax);
     }
 
     /**
-     * Gets the minimum value represented by this progress bar
+     * Returns the value for an empty bar.
      *
-     * @return ProgressBar minimum value
+     * @return The minimum value
      */
     public double getMinValue(){
-        return this.min;
+        return jltk.util.FxThread.get(() -> this.min);
     }
 
     /**
-     * Gets the maximal value represented by this progress bar
+     * Returns the value for a full bar.
      *
-     * @return ProgressBar maximal value
+     * @return The maximum value
      */
     public double getMaxValue(){
-        return this.max;
+        return jltk.util.FxThread.get(() -> this.max);
     }
 
     /**
-     * Maps a value between min and max value of this progress bar
-     * to the corresponding value between 0 and 1
+     * Maps a value between minimum and maximum to the corresponding value between 0 and 1. (For internal use)
      */
     private double mapValue(double pValue){
         if(this.max <= this.min){

@@ -23,15 +23,17 @@ LICENSE.txt file that accompanied this code.
  */
 
 import javafx.scene.canvas.GraphicsContext;
+import jltk.util.FxThread;
 import javafx.scene.paint.*;
 import javafx.scene.text.*;
 
 /**
- * A ColoredPen is a pen (see Pen), which can also fill circles and rectangles with a fill color
- * (see enableFill(), setFillColor(...)) and use a transparent fill color (see setTransparency(double)).
- * 
- * @author M. Schulte 
- * @version 08.12.2026
+ * A ColoredPen is a pen (see Pen), which can also draw colored lines (see setLineColor(...)), fill
+ * circles and rectangles (see enableFill(), setFillColor(...)) and use a transparent fill color
+ * (see setOpacity(double)).
+ *
+ * @author M. Schulte
+ * @version 09.12.2026
  */
 public class ColoredPen extends Pen
 {
@@ -40,8 +42,8 @@ public class ColoredPen extends Pen
     protected Paint fillColor=Color.WHITE;
 
     /**
-     * Creates a new colored pen on the last created. Because of this, you first have to create
-     * a window and the a pen.
+     * Creates a new colored pen on the default window (see Window.getDefaultWindow()). So you first
+     * have to create a window and then the pen.
      */
     public ColoredPen()
     {
@@ -51,7 +53,7 @@ public class ColoredPen extends Pen
     /**
      * Creates a new colored pen on the specified window.
      *
-     * @param pWindow The window for this pen.
+     * @param pWindow The window for this pen
      */
     public ColoredPen(Window pWindow){
         if(pWindow == null){
@@ -62,85 +64,99 @@ public class ColoredPen extends Pen
     }
 
     /**
-     * The colored pen draws a rectangle with the specified width and height. If fill is enabled 
-     * (see enableFill()), the rectangle is filled with the fill color of this pen.
-     * The position of the pen is the upper left corner. The rectangle is also drawn when then pen is up.
+     * Draws a rectangle with the specified width and height. If fill is enabled (see enableFill()),
+     * the rectangle is filled with the fill color of this pen. The position of the pen is the upper left
+     * corner. The rectangle is also drawn when the pen is up.
      *
      * @param pWidth The width of the rectangle
      * @param pHeight The height of the rectangle
-     * 
      * @see #enableFill()
-     * @see #setFillColor()
+     * @see #setFillColor(Color)
      */
     public void drawRect(double pWidth, double pHeight){
         if (this.g != null)
-        {   
-            this.setState(); 
-            if(this.fillEnabled){
-                this.g.fillRect(this.x,this.y,pWidth,pHeight);
-            }else{
-                this.g.strokeRect(this.x,this.y,pWidth,pHeight);
-            }
+        {
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            double left = this.x, top = this.y;
+            boolean fill = this.fillEnabled;
+            FxThread.run(() -> {
+                    state.run();
+                    if(fill){
+                        gc.fillRect(left, top, pWidth, pHeight);
+                    }else{
+                        gc.strokeRect(left, top, pWidth, pHeight);
+                    }
+                });
         }
     }
 
     /**
-     * The colored pen draws a circle with the specified width and height. If fill is enabled 
-     * (see enableFill()), the circle is filled with the fill color of this pen.
-     * The position of the pen is the center of the circle. The circle is also drawn when then pen is up.
+     * Draws a circle with the specified radius. If fill is enabled (see enableFill()), the circle is
+     * filled with the fill color of this pen. The position of the pen is the center of the circle.
+     * The circle is also drawn when the pen is up.
      *
      * @param pRadius The radius of the circle
-     * 
      * @see #enableFill()
-     * @see #setFillColor()
+     * @see #setFillColor(Color)
      */
     public void drawCircle(double pRadius){
-        //GraphicsContext g = myWindow.g();
         if (this.g != null)
-        {   
-            this.setState(); 
-            if(this.fillEnabled){
-                this.g.fillOval(this.x-pRadius,this.y-pRadius,2*pRadius, 2*pRadius);
-            }else{
-                this.g.strokeOval(this.x-pRadius,this.y-pRadius,2*pRadius, 2*pRadius);
-            }       
-
+        {
+            Runnable state = this.stateSnapshot();
+            GraphicsContext gc = this.g;
+            double centerX = this.x, centerY = this.y;
+            boolean fill = this.fillEnabled;
+            FxThread.run(() -> {
+                    state.run();
+                    if(fill){
+                        gc.fillOval(centerX - pRadius, centerY - pRadius, 2 * pRadius, 2 * pRadius);
+                    }else{
+                        gc.strokeOval(centerX - pRadius, centerY - pRadius, 2 * pRadius, 2 * pRadius);
+                    }
+                });
         }
-
     }
 
     /**
-     * For internal use. Sets all properties for the underlying GraphicsContext
+     * Returns an action that sets the current properties of this pen for the GraphicsContext
+     * (see Pen.stateSnapshot()), additionally the fill color. (For internal use)
      *
+     * @return The action that sets the state
      */
-    protected void setState(){
+    protected Runnable stateSnapshot(){
         // Pen sets font, line color, line width and the erase mode. A colored pen additionally
-        // fills with the fill color.
-        super.setState();
-        if(this.g != null && this.currentMode == DRAWINGMODE){
-            this.g.setFill(this.fillColor);
-        }
+        // fills with the fill color (copied now, see Pen.stateSnapshot()).
+        final Runnable penState = super.stateSnapshot();
+        final GraphicsContext gc = this.g;
+        final boolean drawing = (this.currentMode == DRAWINGMODE);
+        final Paint stateFill = this.fillColor;
+        return () -> {
+            penState.run();
+            if(drawing){
+                gc.setFill(stateFill);
+            }
+        };
     }
 
     /**
-     * Enable fill mode for this pen
-     *
+     * Circles and rectangles are filled with the fill color from now on.
      */
     public void enableFill(){
         this.fillEnabled = true;
     }
 
     /**
-     * Disable fill mode for this pen
-     *
+     * Circles and rectangles are not filled from now on.
      */
     public void disableFill(){
         this.fillEnabled = false;
     }
 
     /**
-     * Return true, if the filling is enabled for this pen.
+     * Returns true, if filling is enabled for this pen.
      *
+     * @return true, if filling is enabled
      * @see #enableFill()
      * @see #disableFill()
      */
@@ -149,9 +165,9 @@ public class ColoredPen extends Pen
     }
 
     /**
-    The line color of the pen will be changed to specified color
-
-    @param pColor the new line color
+     * Changes the line color (also the color of texts).
+     *
+     * @param pColor The new line color, e.g. javafx.scene.paint.Color.RED
      */
     public void setLineColor(Color pColor){
         this.lineColor = pColor;
@@ -159,11 +175,11 @@ public class ColoredPen extends Pen
     }
 
     /**
-     * The line color of the component will be changed to specified rgb-color
+     * Changes the line color to the specified RGB color.
      *
-     * @param pRed the red proportion (must be between 0 and 1)
-     * @param pGreen the green proportion (must be between 0 and 1)
-     * @param pBlue the blue proportion (must be between 0 and 1)
+     * @param pRed The red part (between 0 and 1)
+     * @param pGreen The green part (between 0 and 1)
+     * @param pBlue The blue part (between 0 and 1)
      */
     public void setLineColor(double pRed, double pGreen, double pBlue)
     {
@@ -172,31 +188,29 @@ public class ColoredPen extends Pen
     }
 
     /**
-    The line color of the pen will be changed. As parameter you can use the color name 
-    from the javafx.scene.paint.Color field https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html#field.summary
-    For example setLineColor("ALICEBLUE") or setLineColor("blue").
-
-    @param pColor the new line color
+     * Changes the line color. As parameter you can use the name of a color, e.g. "blue", "red", "lightgreen" or "aliceblue"
+     * (all color names of the JavaFX class javafx.scene.paint.Color), or a web color like "#ff8800".
+     *
+     * @param pColor The new line color
      */
     public void setLineColor(String pColor)
     {
         try{ 
-            // Get static (.get(null)) field from javafx.scene.paint.Color and convert it to Color. 
-            javafx.scene.paint.Color lColor = (javafx.scene.paint.Color) javafx.scene.paint.Color.class.getDeclaredField(pColor.toUpperCase()).get(null);
+            javafx.scene.paint.Color lColor = javafx.scene.paint.Color.web(pColor.trim()); // color name or web color like "#ff8800"
             if(lColor != null){
                 this.setLineColor(lColor);
 
             }
         }catch(Exception e){
-            System.out.println("setLineColor: "+pColor+" is not a valid color.");
+            System.out.println("jltk: \"" + pColor + "\" ist keine gültige Farbe (setLineColor).");
         }
     }
     
     
     /**
-     * Return the current line color as Color object.
+     * Returns the current line color.
      *
-     * @return The current line color.
+     * @return The current line color
      */
     public Color getLineColor(){
         try{
@@ -207,11 +221,11 @@ public class ColoredPen extends Pen
     }
 
     /**
-     * The fillcolor of the component will be changed to specified rgb-color
+     * Changes the fill color to the specified RGB color.
      *
-     * @param pRed the red proportion (must be between 0 and 1)
-     * @param pGreen the green proportion (must be between 0 and 1)
-     * @param pBlue the blue proportion (must be between 0 and 1)
+     * @param pRed The red part (between 0 and 1)
+     * @param pGreen The green part (between 0 and 1)
+     * @param pBlue The blue part (between 0 and 1)
      */
     public void setFillColor(double pRed, double pGreen, double pBlue)
     {
@@ -221,31 +235,29 @@ public class ColoredPen extends Pen
     }
 
     /**
-    * The fill color of the pen will be changed to the specified color. As parameter you can use the color 
-    * name from the javafx.scene.paint.Color field https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html#field.summary
-    * For example setFillColor("ALICEBLUE") or setFillColor("blue").
-    * 
-    * @param pColor the new fill color
+     * Changes the fill color. As parameter you can use the name of a color, e.g. "blue", "red", "lightgreen" or "aliceblue"
+     * (all color names of the JavaFX class javafx.scene.paint.Color), or a web color like "#ff8800".
+     *
+     * @param pColor The new fill color
      */
     public void setFillColor(String pColor)
     {
         try{ 
-            // Get static (.get(null)) field from javafx.scene.paint.Color and convert it to Color. 
-            javafx.scene.paint.Color lColor = (javafx.scene.paint.Color) javafx.scene.paint.Color.class.getDeclaredField(pColor.toUpperCase()).get(null);
+            javafx.scene.paint.Color lColor = javafx.scene.paint.Color.web(pColor.trim()); // color name or web color like "#ff8800"
             if(lColor != null){
                 this.fillColor = lColor;
                 this.enableFill();
                 this.setState();
             }
         }catch(Exception e){
-            System.out.println("setFillColor: "+pColor+" is not a valid color.");
+            System.out.println("jltk: \"" + pColor + "\" ist keine gültige Farbe (setFillColor).");
         }
     }
 
     /**
-     * Return the current fill color as Color object.
+     * Returns the current fill color.
      *
-     * @return The current fill color.
+     * @return The current fill color
      */
     public Color getFillColor(){
         try{
@@ -256,9 +268,9 @@ public class ColoredPen extends Pen
     }
 
     /**
-    The fill color of the component will be changed to the specified color
-
-    @param pColor the new fill color
+     * Changes the fill color.
+     *
+     * @param pColor The new fill color, e.g. javafx.scene.paint.Color.RED
      */
     public void setFillColor(Color pColor){
         this.fillColor = pColor;
@@ -266,27 +278,55 @@ public class ColoredPen extends Pen
         this.setState();
     }
 
-    public void setTransparency(double pValue){
-        // Create a new color from current color and set opaque (1-transparency)
-        try{
-            this.fillColor = Color.color(
-                ((Color)(this.fillColor)).getRed(),
-                ((Color)(this.fillColor)).getGreen(),
-                ((Color)(this.fillColor)).getBlue(),
-                1-pValue);
-        }catch(Exception e){
-            // Skip Exception
-            e.printStackTrace();
+    /**
+     * Sets the opacity of the fill color: 1 means opaque, 0 means completely transparent (invisible).
+     * Values outside this range are set to 0 or 1. This is the same meaning as in
+     * jltk.shape.Shapes.setTransparency() and setOpacity().
+     *
+     * @param pOpacity The opacity between 0 (transparent) and 1 (opaque)
+     */
+    public void setOpacity(double pOpacity){
+        double opacity = Math.max(0, Math.min(1, pOpacity));
+        if(this.fillColor instanceof Color){
+            Color color = (Color) this.fillColor;
+            this.fillColor = Color.color(color.getRed(), color.getGreen(), color.getBlue(), opacity);
+            this.setState();
         }
-        this.setState();
     }
 
-    public double getTransparency(){
-        try{
-            return 1-((Color)(this.fillColor)).getOpacity();
-        }catch(Exception e){
-            return 0;
+    /**
+     * Returns the opacity of the fill color: 1 means opaque, 0 means completely transparent.
+     *
+     * @return The opacity between 0 (transparent) and 1 (opaque)
+     */
+    public double getOpacity(){
+        if(this.fillColor instanceof Color){
+            return ((Color) this.fillColor).getOpacity();
         }
+        return 1;
+    }
+
+    /**
+     * Sets the transparency of the fill color: 0 means opaque, 1 means completely transparent
+     * (invisible). Values outside this range are set to 0 or 1.
+     * <p><b>Attention:</b> In jltk.shape.Shapes.setTransparency() (as in the library Shapes and Sprites)
+     * the value has the opposite meaning (1 = opaque). To avoid confusion use setOpacity().</p>
+     *
+     * @param pValue The transparency between 0 (opaque) and 1 (transparent)
+     * @see #setOpacity(double)
+     */
+    public void setTransparency(double pValue){
+        this.setOpacity(1 - pValue);
+    }
+
+    /**
+     * Returns the transparency of the fill color: 0 means opaque, 1 means completely transparent.
+     *
+     * @return The transparency between 0 (opaque) and 1 (transparent)
+     * @see #getOpacity()
+     */
+    public double getTransparency(){
+        return 1 - this.getOpacity();
     }
 
 }

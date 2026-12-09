@@ -24,10 +24,11 @@ LICENSE.txt file that accompanied this code.
 import javafx.scene.text.*;
 
 /**
- * Abstract class Labled - A class for all components having a label (Button, Checkbox, Label)
-
+ * The abstract class Labeled is the base class of all components with a text (Button, CheckBox,
+ * Label, RadioButton). It provides methods to change the text and its font.
+ *
  * @author M. Schulte
- * @version 07.12.2026
+ * @version 09.12.2026
  */
 public abstract class Labeled extends Control
 {
@@ -48,159 +49,175 @@ public abstract class Labeled extends Control
     }
 
     /**
-     * Set the text of the labled component.
+     * Constructor for the subclasses.
+     */
+    protected Labeled()
+    {
+    }
+
+    /**
+     * Sets the text of this component.
      *
-     * @param pText 
+     * @param pText The new text
      */
     public void setText(String pText){
-        this.fxLabledComponent.setText(pText);
+        jltk.util.FxThread.run(() -> this.fxLabledComponent.setText(pText));
     }
 
     /**
-     * Returns the text of the labled component.
+     * Returns the text of this component.
      *
-     * @return 
+     * @return The text
      */
     public String getText(){
-        return this.fxLabledComponent.getText();
+        return jltk.util.FxThread.get(() -> this.fxLabledComponent.getText());
     }
 
     /**
-     * If the parameter ist true, the text of this component will be underline.
+     * Underlines the text (true) or removes the underline (false).
      *
-     * @param pUnderline true if text should be underline, false if not.
+     * @param pUnderline true, if the text should be underlined
      */
     public void setUnderline(boolean pUnderline){
-        this.fxLabledComponent.setUnderline(pUnderline);
+        jltk.util.FxThread.run(() -> this.fxLabledComponent.setUnderline(pUnderline));
     }
 
     /**
-     * Returns wether the component is underline or not.
+     * Returns true, if the text is underlined.
      *
-     * @return 
+     * @return true, if the text is underlined
      */
     public boolean isUnderline(){
-        return this.fxLabledComponent.isUnderline();
+        return jltk.util.FxThread.get(() -> this.fxLabledComponent.isUnderline());
     }
     
      /**
-     * Set the font style of this labled component. 
+     * Sets the font style of the text.
      *
-     * @param pBold true if bold, else false
-     * @param pItalic true if italic, else false
-     * 
+     * @param pBold true for bold text
+     * @param pItalic true for italic text
      */
     public void setFontStyle(boolean pBold, boolean pItalic){
-        this.fontBold = pBold;
-        this.fontItalic = pItalic;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontBold = pBold;
+            this.fontItalic = pItalic;
+            this.updateFont();
+            });
     }
 
      /**
-     * Sets the font family, as parameter you can use e.g. Verdana, Helvetica, Times New Roman, Comic Sans MS,
-     * Impact, Lucida Sans Unicode. You can print all available fonts of your system, if you run 
-     * jltk.util.Misc.printAvailableFontNames().
+     * Sets the font family, e.g. "Verdana", "Helvetica", "Times New Roman" or "Comic Sans MS".
+     * Which fonts exist depends on the computer: jltk.util.Misc.printAvailableFontNames() prints all
+     * available fonts.
      *
-     * @param pFont The font family
+     * @param pFontName The font family
      */
     public void setFont(String pFontName){
-        this.fontFamily = pFontName;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontFamily = pFontName;
+            this.updateFont();
+            });
     }
 
     /**
-     * Returns the name of the font family (also see setFont()).
+     * Returns the name of the font family (see setFont(String)).
      *
      * @return The font family
      */
     public String getFont(){
-        return this.font.getFamily();
+        return jltk.util.FxThread.get(() -> this.font.getFamily());
     }
 
     /**
-     * Sets the size of the text
+     * Sets the size of the text.
      *
      * @param pSize The font size
      */
     public void setFontSize(double pSize){
-        this.fontSize = pSize;
-        this.updateFont();
+        jltk.util.FxThread.run(() -> {
+            this.fontSize = pSize;
+            this.updateFont();
+            });
     }
 
     /**
      * Returns the font size.
      *
-     * @return the font size.
+     * @return The font size
      */
     public double getFontSize(){
-        return this.fxLabledComponent.getFont().getSize();
+        return jltk.util.FxThread.get(() -> this.fxLabledComponent.getFont().getSize());
     }
     
      /**
-     * The font color of the component will be changed to specified rgb-color
+     * Changes the color of the text to the specified RGB color.
      *
-     * @param pRed the red proportion (must be between 0 and 1)
-     * @param pGreen the green proportion (must be between 0 and 1)
-     * @param pBlue the blue proportion (must be between 0 and 1)
+     * @param pRed The red part (between 0 and 1)
+     * @param pGreen The green part (between 0 and 1)
+     * @param pBlue The blue part (between 0 and 1)
      */
     public void setFontColor(double pRed, double pGreen, double pBlue)
     {
-        javafx.scene.paint.Color lColor = javafx.scene.paint.Color.color(pRed, pGreen, pBlue);
-        this.setFontColor(lColor);
+        jltk.util.FxThread.run(() -> {
+            javafx.scene.paint.Color lColor = javafx.scene.paint.Color.color(pRed, pGreen, pBlue);
+            this.setFontColor(lColor);
+            });
     }
     
    
      /**
-     * The font color of the component will be changed to specified color
+     * Changes the color of the text.
      *
-     * @param The new font color
+     * @param pColor The new font color, e.g. javafx.scene.paint.Color.RED
      */
     public void setFontColor(javafx.scene.paint.Color pColor)
     {
-        this.fxLabledComponent.setTextFill(pColor);
+        jltk.util.FxThread.run(() -> this.fxLabledComponent.setTextFill(pColor));
     }
     
     /**
-    The font color of the component will be changed. As Parameter you can use the color name 
-    from the javafx.scene.paint.Color field https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html#field.summary
-    For example setFontColor("ALICEBLUE") or setFontColor("blue").
-    
-    @param pColor the new font color
+     * Changes the color of the text. As parameter you can use the name of a color, e.g. "blue", "red", "lightgreen" or "aliceblue"
+     * (all color names of the JavaFX class javafx.scene.paint.Color), or a web color like "#ff8800".
+     *
+     * @param pColor The new font color
      */
     public void setFontColor(String pColor)
     {
-        try{ 
-            // Get static (.get(null)) field from javafx.scene.paint.Color and convert it to Color. 
-            javafx.scene.paint.Color lColor = (javafx.scene.paint.Color) javafx.scene.paint.Color.class.getDeclaredField(pColor.toUpperCase()).get(null);
-            if(lColor != null){
-                this.setFontColor(lColor);
+        jltk.util.FxThread.run(() -> {
+            try{ 
+                javafx.scene.paint.Color lColor = javafx.scene.paint.Color.web(pColor.trim()); // color name or web color like "#ff8800"
+                if(lColor != null){
+                    this.setFontColor(lColor);
                 
+                }
+            }catch(Exception e){
+                System.out.println("jltk: \"" + pColor + "\" ist keine gültige Farbe (setFontColor).");
             }
-        }catch(Exception e){
-            System.out.println("setFontColor: "+pColor+" is not a valid color.");
-        }
+            });
     }
     
     
      
     /**
-     * Aligns the text to the specified position
+     * Aligns the text inside the component: "left", "center" or "right". Other values align the text left.
      *
-     * @param pAlignment Alignment can be left, center, right
+     * @param pAlignment The alignment: "left", "center" or "right"
      */
     public void setTextAlignment(String pAlignment){
-        javafx.geometry.Pos lAlignment = javafx.geometry.Pos.CENTER_LEFT;
-        switch(pAlignment.toLowerCase()){
-            case "right": lAlignment = javafx.geometry.Pos.CENTER_RIGHT; break;
-            case "center": lAlignment = javafx.geometry.Pos.CENTER; break;
-        }
-        this.fxLabledComponent.setAlignment(lAlignment);
+        jltk.util.FxThread.run(() -> {
+            javafx.geometry.Pos lAlignment = javafx.geometry.Pos.CENTER_LEFT;
+            switch(pAlignment.toLowerCase()){
+                case "right": lAlignment = javafx.geometry.Pos.CENTER_RIGHT; break;
+                case "center": lAlignment = javafx.geometry.Pos.CENTER; break;
+            }
+            this.fxLabledComponent.setAlignment(lAlignment);
+            });
     }
 
  
 
     /**
-     * For internal use. Creates the font from family, size and style and sets it.
+     * Creates the font from family, size and style and sets it. (For internal use)
      */
     protected void updateFont(){
         this.font = jltk.util.Misc.createFont(this.fontFamily, this.fontSize, this.fontBold, this.fontItalic);

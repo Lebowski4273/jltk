@@ -23,13 +23,13 @@ LICENSE.txt file that accompanied this code.
  */
 
 /**
- * A radio button can be checked or unchecked. If you create a serie of radio buttons and place them in
- * a radio button group, only one radio button ca be selected at a time.
- * 
- * events: clicked, selcted, deselected
- * 
- * @author M.Schulte    
- * @version 07.12.2026
+ * A radio button can be selected or deselected. If you put several radio buttons into a
+ * RadioButtonGroup, only one of them can be selected at a time.
+ * <p>Events (see the set-methods): clicked (setOnRadiobuttonClicked), selected (setOnSelected),
+ * deselected (setOnDeselected).</p>
+ *
+ * @author M. Schulte
+ * @version 09.12.2026
  */
 public class RadioButton extends Labeled
 {
@@ -39,13 +39,13 @@ public class RadioButton extends Labeled
     private String onRadiobuttonClicked ="";
     
     /**
-     * Creates the radio button
+     * Creates a radio button on the default window (see Window.getDefaultWindow()).
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the radio button
      * @param pHeight The height of the radio button
-     * @param pText The label of the check radio butotn
+     * @param pText The text of the radio button
      */
     public RadioButton(double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -53,14 +53,14 @@ public class RadioButton extends Labeled
     }
 
      /**
-     * Creates the check box
+     * Creates a radio button on the specified window.
      *
-     * @param pLeft The horizontal coordinate
-     * @param pTop The vertical coordinate
+     * @param pWindow The window, on which the radio button is placed
+     * @param pLeft The x-coordinate of the upper left corner
+     * @param pTop The y-coordinate of the upper left corner
      * @param pWidth The width of the radio button
      * @param pHeight The height of the radio button
-     * @param pWindow The window, the radio button should be placed
-     * @param pText The label of the radio button
+     * @param pText The text of the radio button
      */
     public RadioButton(Window pWindow, double pLeft, double pTop, double pWidth, double pHeight, String pText)
     {
@@ -83,25 +83,28 @@ public class RadioButton extends Labeled
     
        
     /**
-     * Sets the name of the method, which will be invoked,
-     * if the radio button is selected.      *
+     * Sets the name of the method, which is invoked when the radio button is selected.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnSelected(String pMethodName){
         this.onSelected = pMethodName;
     }
     
     /**
-     * Sets the name of the method, which will be invoked,
-     * if the radio button is deselected. This also happens, if another
-     * radio button of the same group is selected.
+     * Sets the name of the method, which is invoked when the radio button is deselected. This also happens, when
+     * another radio button of the same group is selected.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnDeselected(String pMethodName){
         this.onDeselected = pMethodName;
     }
     
     /**
-     * Sets the name of the method, which will be invoked
-     * if the radio button is clicked.
+     * Sets the name of the method, which is invoked when the radio button is clicked.
+     *
+     * @param pMethodName The name of a method without parameters in the subclass of App
      */
     public void setOnRadiobuttonClicked(String pMethodName){
         this.onRadiobuttonClicked = pMethodName;
@@ -111,10 +114,10 @@ public class RadioButton extends Labeled
     /**
      * Returns true, if the radio button is selected.
      *
-     * @return 
+     * @return true, if the radio button is selected
      */
     public boolean isSelected(){
-        return this.fxRadioButton.isSelected();
+        return jltk.util.FxThread.get(() -> this.fxRadioButton.isSelected());
     }
     
     /**
@@ -122,7 +125,7 @@ public class RadioButton extends Labeled
      *
      */
     public void select(){
-        this.fxRadioButton.setSelected(true);
+        jltk.util.FxThread.run(() -> this.fxRadioButton.setSelected(true));
     }
     
     /**
@@ -130,7 +133,7 @@ public class RadioButton extends Labeled
      *
      */
     public void deselect(){
-        this.fxRadioButton.setSelected(false);
+        jltk.util.FxThread.run(() -> this.fxRadioButton.setSelected(false));
     }
     
     /**
@@ -139,7 +142,7 @@ public class RadioButton extends Labeled
      *
      */
     public void toggle(){
-        this.fxRadioButton.setSelected(!this.fxRadioButton.isSelected());
+        jltk.util.FxThread.run(() -> this.fxRadioButton.setSelected(!this.fxRadioButton.isSelected()));
     }
     
 }
