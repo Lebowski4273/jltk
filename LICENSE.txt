@@ -1,7 +1,7 @@
-jltk (JAVA learning toolkit)
+jltk (java learning toolkit)
 
-The use of Greenfoot is governed by the terms of the GNU General 
-Public License Version 3.
+The use of jltk is governed by the terms of the GNU General Public
+License Version 3 or (at your option) any later version.
 
 
 *********************************************************************

@@ -6,22 +6,18 @@ import jltk.Component;
 This file is part of jltk (java learning toolkit). 
 Copyright (C) 2022-2026 Martin Schulte
 
-This program is free software; you can redistribute it and/or 
-modify it under the terms of the GNU General Public License 
-as published by the Free Software Foundation; either version 2 
-of the License, or (at your option) any later version. 
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-This program is distributed in the hope that it will be useful, 
-but WITHOUT ANY WARRANTY; without even the implied warranty of 
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the 
-GNU General Public License for more details. 
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License 
-along with this program; if not, write to the Free Software 
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA. 
-
-This file is subject to the Classpath exception as provided in the  
-LICENSE.txt file that accompanied this code.
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 /**
@@ -43,10 +39,12 @@ LICENSE.txt file that accompanied this code.
  * <p>See the documentation of the classes in the package jltk.gui for detailed information.</p>
  *
  * @author M. Schulte
- * @version 09.12.2026
+ * @version 10.12.2026
  */
 public abstract class Control extends Component
 {
+    // Set when the component is clicked, reset by clicked()
+    protected volatile boolean wasClicked = false;
     protected javafx.scene.control.Control fxControl; // The corresponing node/component from Javafx
     protected javafx.scene.paint.Color color;
     private double width, height;
@@ -77,8 +75,27 @@ public abstract class Control extends Component
         this.setPosition(pX, pY);
         this.setSize(pWidth, pHeight);
         this.fxControl.setOpacity(100);
-        
+        this.fxControl.addEventHandler(javafx.scene.input.MouseEvent.MOUSE_CLICKED, event -> this.wasClicked = true);
         this.myWindow.addComponent(this.fxControl);
+    }
+
+    /**
+     * Returns true, if the component was clicked since the last call of this method. With this
+     * method a program can ask in a loop, whether the component was clicked (polling, like in the
+     * library "Shapes and Sprites"):
+     * <pre>
+     * while(!button.clicked()){
+     *     window.delay(10);
+     * }
+     * </pre>
+     * Instead you can also set an event method, e.g. with setOnButtonClicked(...).
+     *
+     * @return true, if the component was clicked since the last call
+     */
+    public boolean clicked(){
+        boolean result = this.wasClicked;
+        this.wasClicked = false;
+        return result;
     }
 
     /**

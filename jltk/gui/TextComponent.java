@@ -3,22 +3,18 @@ package jltk.gui;
 This file is part of jltk (java learning toolkit). 
 Copyright (C) 2022-2026 Martin Schulte
 
-This program is free software; you can redistribute it and/or 
-modify it under the terms of the GNU General Public License 
-as published by the Free Software Foundation; either version 2 
-of the License, or (at your option) any later version. 
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-This program is distributed in the hope that it will be useful, 
-but WITHOUT ANY WARRANTY; without even the implied warranty of 
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the 
-GNU General Public License for more details. 
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License 
-along with this program; if not, write to the Free Software 
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA. 
-
-This file is subject to the Classpath exception as provided in the  
-LICENSE.txt file that accompanied this code.
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 import javafx.scene.text.*;
@@ -30,7 +26,7 @@ import javafx.scene.text.*;
  * (setOnSelectionChanged), enter pressed (setOnConfirmed).</p>
  *
  * @author M. Schulte
- * @version 09.12.2026
+ * @version 10.12.2026
  */
 public abstract class TextComponent extends Control
 {
@@ -39,6 +35,8 @@ public abstract class TextComponent extends Control
     protected String onContentChanged = "";
     protected String onSelectionChanged = "";
     protected String onConfirmed = "";
+    // Set when enter is pressed, reset by enterPressed()
+    protected volatile boolean wasEnterPressed = false;
     // JavaFX text controls always use \n as line separator, on every operating system.
     protected String newLine = "\n";
     protected Font font = Font.getDefault();
@@ -63,6 +61,7 @@ public abstract class TextComponent extends Control
             });
         this.fxTextInputControl.setOnKeyPressed(event -> {
                 if( event.getCode() == javafx.scene.input.KeyCode.ENTER ) {
+                    this.wasEnterPressed = true;
                     this.runMethodByName(this.onConfirmed);
                 }
                 });
@@ -73,6 +72,35 @@ public abstract class TextComponent extends Control
      */
     protected TextComponent()
     {
+    }
+
+    /**
+     * Returns true, if the user pressed enter in this component since the last call of this
+     * method. With this method a program can ask in a loop, whether the input is finished
+     * (polling, like in the library "Shapes and Sprites"):
+     * <pre>
+     * while(!textField.enterPressed()){
+     *     window.delay(10);
+     * }
+     * String name = textField.getText();
+     * </pre>
+     * Instead you can also set an event method with setOnConfirmed(...).
+     *
+     * @return true, if enter was pressed since the last call
+     */
+    public boolean enterPressed(){
+        boolean result = this.wasEnterPressed;
+        this.wasEnterPressed = false;
+        return result;
+    }
+
+    /**
+     * Returns the content as string. Same as getContentAsString().
+     *
+     * @return The content
+     */
+    public String getText(){
+        return this.getContentAsString();
     }
 
     /**
